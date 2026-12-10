@@ -91,11 +91,11 @@ function gather(){return new Promise(r=>{if(pc.iceGatheringState==='complete')re
 function mk(){pc=new RTCPeerConnection(cfg);
  pc.onconnectionstatechange=()=>{const ok=pc.connectionState==='connected';
   $('dot').classList.toggle('on',ok);$('st').textContent=ok?'bağlı':pc.connectionState;
-  if(ok)$('conn').classList.add('hide');
+  if(ok){$('conn').classList.add('hide');if(dc&&dc.readyState==='open')ready()}
   if(pc.connectionState==='disconnected'||pc.connectionState==='failed')log('Bağlantı koptu','sys')}}
-function setup(ch){dc=ch;ch.onopen=()=>{$('msg').disabled=$('bSend').disabled=false;log('Bağlandınız! 🎉','sys')};
- ch.onmessage=e=>recv(JSON.parse(e.data))}
-function send(o){if(dc&&dc.readyState==='open')dc.send(JSON.stringify(o))}
+let opened=false;function ready(){if(opened)return;opened=true;$('msg').disabled=$('bSend').disabled=false;log('Bağlandınız! 🎉','sys')}
+function setup(ch){dc=ch;ch.onopen=ready;ch.onmessage=e=>recv(JSON.parse(e.data));if(ch.readyState==='open')ready()}
+function send(o){if(dc&&dc.readyState==='open'){dc.send(JSON.stringify(o));return true}return false}
 
 $('bHost').onclick=async()=>{$('hostBox').classList.remove('hide');$('joinBox').classList.add('hide');
  mk();setup(pc.createDataChannel('c'));
@@ -109,7 +109,7 @@ $('bAns').onclick=async()=>{try{mk();pc.ondatachannel=e=>setup(e.channel);
  $('answer').value=enc(pc.localDescription)}catch(e){alert('Kod geçersiz')}};
 
 // chat
-function sendMsg(){const t=$('msg').value.trim();if(!t)return;send({t:'chat',x:t});log(t,'me');$('msg').value=''}
+function sendMsg(){const t=$('msg').value.trim();if(!t)return;if(!send({t:'chat',x:t})){log('Mesaj gönderilemedi: bağlantı yok','sys');return}log(t,'me');$('msg').value=''}
 $('bSend').onclick=sendMsg;$('msg').onkeydown=e=>{if(e.key==='Enter')sendMsg()};
 
 // video
