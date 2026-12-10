@@ -3,118 +3,108 @@
 <head>
 <meta charset="utf-8">
 <title>Birlikte İzle</title>
-<meta name="claude:search" content="İki kişinin aynı YouTube videosunu eşzamanlı izleyip yazıştığı sunucusuz sayfa. Bağlantı kodları kopyala-yapıştır ile paylaşılır, WebRTC ile doğrudan eşler arası çalışır. Watch party, Teleparty benzeri.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--tx:#1d1d1f;--mu:#6b6b70;--ac:#e5322d;--bd:#e2e0db;--me:#e5322d;--you:#ecebe7;
+:root{--bg:#f6f5f2;--card:#fff;--tx:#1d1d1f;--mu:#6b6b70;--ac:#e5322d;--bd:#e2e0db;--you:#ecebe7;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c20;--tx:#f2f2f3;--mu:#9a9aa2;--bd:#2c2c32;--you:#2a2a30}}
-:root[data-theme="dark"]{--bg:#121214;--card:#1c1c20;--tx:#f2f2f3;--mu:#9a9aa2;--bd:#2c2c32;--you:#2a2a30}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--card:#1c1c20;--tx:#f2f2f3;--mu:#9a9aa2;--bd:#2c2c32;--you:#2a2a30}}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:14px}
-h1{font-size:20px;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:20px;margin:0;flex:1;white-space:nowrap}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
 button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
 button.alt{background:transparent;color:var(--tx);border:1px solid var(--bd)}
 button:disabled{opacity:.5}
-textarea,input{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font:inherit}
-textarea{height:84px;resize:vertical;font-size:12px;word-break:break-all}
-.row{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}
+input{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font:inherit}
+.row{display:flex;gap:8px;margin:8px 0}.row input{flex:1}
 .mu{color:var(--mu);font-size:14px}
-.step{font-weight:700;margin:10px 0 4px}
 .grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:820px){.grid{grid-template-columns:2fr 1fr}}
 .vid{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#aaa;text-align:center}
 .vid iframe{width:100%;height:100%;border:0}
 #log{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px}
 .m{max-width:85%;padding:7px 11px;border-radius:12px;background:var(--you);word-wrap:break-word}
-.m.me{align-self:flex-end;background:var(--me);color:#fff}
+.m.me{align-self:flex-end;background:var(--ac);color:#fff}
 .m.sys{align-self:center;background:none;color:var(--mu);font-size:13px}
-.hide{display:none}
 .dot{width:10px;height:10px;border-radius:50%;background:#aaa;display:inline-block}.dot.on{background:#2fb344}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>🎬 Birlikte İzle <span class="dot" id="dot"></span><span class="mu" id="st" style="font-size:14px;font-weight:400">bağlı değil</span></h1>
-
-<div class="card" id="conn">
-  <div class="mu">Sunucu yok: iki kişi kodları birbirine mesajla gönderir (WhatsApp vb.). Bağlanınca doğrudan eşler arası çalışır.</div>
-  <div class="row"><button id="bHost">1) Oda kur (ben başlatıyorum)</button><button class="alt" id="bJoin">2) Odaya katıl</button></div>
-
-  <div id="hostBox" class="hide">
-    <div class="step">Adım 1 · Bu kodu arkadaşına gönder</div>
-    <textarea id="offer" readonly placeholder="Kod hazırlanıyor..."></textarea>
-    <div class="row"><button class="alt" onclick="cp('offer')">Kopyala</button></div>
-    <div class="step">Adım 2 · Arkadaşının verdiği cevap kodunu yapıştır</div>
-    <textarea id="ansIn" placeholder="Cevap kodu"></textarea>
-    <div class="row"><button id="bConn">Bağlan</button></div>
-  </div>
-
-  <div id="joinBox" class="hide">
-    <div class="step">Adım 1 · Arkadaşının verdiği kodu yapıştır</div>
-    <textarea id="offIn" placeholder="Oda kodu"></textarea>
-    <div class="row"><button id="bAns">Cevap kodu üret</button></div>
-    <div class="step">Adım 2 · Bu cevabı arkadaşına geri gönder</div>
-    <textarea id="answer" readonly placeholder="Cevap burada çıkacak"></textarea>
-    <div class="row"><button class="alt" onclick="cp('answer')">Kopyala</button></div>
-  </div>
+<div class="top">
+  <h1>🎬 Birlikte İzle</h1>
+  <span class="dot" id="dot"></span><span class="mu" id="st">hazırlanıyor...</span>
+  <button id="bCopy" disabled>🔗 Davet linkini kopyala</button>
 </div>
 
 <div class="grid">
-  <div>
-    <div class="card">
-      <div class="row" style="margin-top:0"><input id="url" placeholder="YouTube linkini yapıştır"><button id="bLoad">Oynat</button></div>
-      <div class="vid" id="vid"><div>Bir YouTube linki yapıştır<br><span class="mu">İkiniz de aynı anda izlersiniz</span></div></div>
-      <div class="row"><button class="alt" id="bSync">⟳ Beni onunla eşitle</button></div>
-      <div class="mu">Oynat, durdur veya ileri sar: karşı tarafta da otomatik uygulanır.</div>
-    </div>
+  <div class="card">
+    <div class="row" style="margin-top:0"><input id="url" placeholder="YouTube linkini yapıştır"><button id="bLoad">Oynat</button></div>
+    <div class="vid" id="vid"><div>Bir YouTube linki yapıştır<br><span class="mu">İkiniz de aynı anda izlersiniz</span></div></div>
+    <div class="row"><button class="alt" id="bSync">⟳ Beni onunla eşitle</button></div>
   </div>
   <div class="card">
-    <div id="log"><div class="m sys">Bağlanınca yazışabilirsiniz.</div></div>
+    <div id="log"><div class="m sys">Arkadaşın linke tıklayınca yazışabilirsiniz.</div></div>
     <div class="row"><input id="msg" placeholder="Mesaj yaz..." disabled><button id="bSend" disabled>Gönder</button></div>
   </div>
 </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-let pc,dc,cur=0,ytReady=false,mute=0,lastT=0,lastTs=0;
-const cfg={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};
-const enc=d=>btoa(unescape(encodeURIComponent(JSON.stringify(d))));
-const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
-function cp(id){const t=$(id);t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}}
+let peer,conn=null,link='',curId=null,cur=0,ytReady=false,mute=0;
+const base=location.href.split('#')[0];
+const room=(location.hash.match(/#r=([\w-]+)/)||[])[1];
 function log(t,c){const d=document.createElement('div');d.className='m '+(c||'');d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e9}
-function gather(){return new Promise(r=>{if(pc.iceGatheringState==='complete')return r();
- pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')r()};setTimeout(r,5000)})}
-function mk(){pc=new RTCPeerConnection(cfg);
- pc.onconnectionstatechange=()=>{const ok=pc.connectionState==='connected';
-  $('dot').classList.toggle('on',ok);$('st').textContent=ok?'bağlı':pc.connectionState;
-  if(ok){$('conn').classList.add('hide');if(dc&&dc.readyState==='open')ready()}
-  if(pc.connectionState==='disconnected'||pc.connectionState==='failed')log('Bağlantı koptu','sys')}}
-let opened=false;function ready(){if(opened)return;opened=true;$('msg').disabled=$('bSend').disabled=false;log('Bağlandınız! 🎉','sys')}
-function setup(ch){dc=ch;ch.onopen=ready;ch.onmessage=e=>recv(JSON.parse(e.data));if(ch.readyState==='open')ready()}
-function send(o){if(dc&&dc.readyState==='open'){dc.send(JSON.stringify(o));return true}return false}
+function status(t,on){$('st').textContent=t;$('dot').classList.toggle('on',!!on)}
+function send(o){if(conn&&conn.open){conn.send(o);return true}return false}
+function ui(on){$('msg').disabled=$('bSend').disabled=!on}
 
-$('bHost').onclick=async()=>{$('hostBox').classList.remove('hide');$('joinBox').classList.add('hide');
- mk();setup(pc.createDataChannel('c'));
- await pc.setLocalDescription(await pc.createOffer());await gather();
- $('offer').value=enc(pc.localDescription)};
-$('bConn').onclick=async()=>{try{await pc.setRemoteDescription(dec($('ansIn').value))}catch(e){alert('Kod geçersiz')}};
-$('bJoin').onclick=()=>{$('joinBox').classList.remove('hide');$('hostBox').classList.add('hide')};
-$('bAns').onclick=async()=>{try{mk();pc.ondatachannel=e=>setup(e.channel);
- await pc.setRemoteDescription(dec($('offIn').value));
- await pc.setLocalDescription(await pc.createAnswer());$('answer').value='Hazırlanıyor...';await gather();
- $('answer').value=enc(pc.localDescription)}catch(e){alert('Kod geçersiz')}};
+function setConn(c){
+ if(conn&&conn.open){c.close();return}
+ conn=c;
+ const ok=()=>{ui(true);status('bağlı',true);log('Bağlandınız! 🎉','sys');if(!room&&curId)send({t:'load',id:curId,time:cur})};
+ c.on('open',ok);
+ c.on('data',recv);
+ c.on('close',()=>{conn=null;ui(false);status(room?'bağlantı koptu':'arkadaşın bekleniyor');log('Bağlantı koptu','sys')});
+ c.on('error',()=>log('Bağlantı hatası','sys'));
+ if(c.open)ok();
+}
 
-// chat
-function sendMsg(){const t=$('msg').value.trim();if(!t)return;if(!send({t:'chat',x:t})){log('Mesaj gönderilemedi: bağlantı yok','sys');return}log(t,'me');$('msg').value=''}
+function startHost(id){
+ peer=new Peer(id);
+ peer.on('open',i=>{link=base+'#r='+i;$('bCopy').disabled=false;status('arkadaşın bekleniyor')});
+ peer.on('connection',setConn);
+ peer.on('error',e=>{
+  if(e.type==='unavailable-id'){const n='bi'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('bi_room',n)}catch(x){}startHost(n)}
+  else status('sunucuya ulaşılamadı: '+e.type)});
+}
+function startGuest(){
+ $('bCopy').style.display='none';status('bağlanıyor...');
+ peer=new Peer();
+ peer.on('open',()=>setConn(peer.connect(room,{reliable:true})));
+ peer.on('error',e=>{status(e.type==='peer-unavailable'?'oda bulunamadı':'hata: '+e.type);
+  if(e.type==='peer-unavailable')log('Oda bulunamadı. Davet eden kişinin sayfası açık mı?','sys')});
+}
+if(room)startGuest();
+else{let id=null;try{id=localStorage.getItem('bi_room')}catch(e){}
+ if(!id){id='bi'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('bi_room',id)}catch(e){}}
+ startHost(id)}
+
+$('bCopy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(link)}catch(e){const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+ $('bCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('bCopy').textContent='🔗 Davet linkini kopyala',2000)};
+
+function sendMsg(){const t=$('msg').value.trim();if(!t)return;
+ if(!send({t:'chat',x:t})){log('Mesaj gönderilemedi: bağlantı yok','sys');return}
+ log(t,'me');$('msg').value=''}
 $('bSend').onclick=sendMsg;$('msg').onkeydown=e=>{if(e.key==='Enter')sendMsg()};
 
-// video
 function vidId(u){const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u.trim())?u.trim():null)}
-function load(id,start){ytReady=false;
+function load(id,start){curId=id;ytReady=false;
  $('vid').innerHTML='<iframe id="yt" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen src="https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&rel=0&start='+Math.floor(start||0)+'"></iframe>';
  $('yt').onload=()=>{ytReady=true;$('yt').contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}}
 function cmd(f,a){if(!ytReady)return;$('yt').contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}
@@ -122,17 +112,16 @@ $('bLoad').onclick=()=>{const id=vidId($('url').value);if(!id)return alert('Geç
  load(id);send({t:'load',id});log('Video açıldı','sys')};
 $('bSync').onclick=()=>{send({t:'ask'})};
 window.addEventListener('message',e=>{if(!String(e.origin).includes('youtube.com'))return;let d;try{d=JSON.parse(e.data)}catch(x){return}
- if(d.event==='infoDelivery'&&d.info&&typeof d.info.currentTime==='number'){cur=d.info.currentTime}
+ if(d.event==='infoDelivery'&&d.info&&typeof d.info.currentTime==='number')cur=d.info.currentTime;
  if(d.event==='onStateChange'&&Date.now()>mute){
-  if(d.info===1)send({t:'play',time:cur});
-  else if(d.info===2)send({t:'pause',time:cur})}});
+  if(d.info===1)send({t:'play',time:cur});else if(d.info===2)send({t:'pause',time:cur})}});
 function apply(f){mute=Date.now()+1200;f()}
 function recv(m){
  if(m.t==='chat')log(m.x);
- else if(m.t==='load'){load(m.id);log('Karşı taraf video açtı','sys')}
+ else if(m.t==='load'){load(m.id,m.time);log('Karşı taraf video açtı','sys')}
  else if(m.t==='play')apply(()=>{if(Math.abs(cur-m.time)>1.5)cmd('seekTo',[m.time,true]);cmd('playVideo')});
  else if(m.t==='pause')apply(()=>{cmd('pauseVideo');cmd('seekTo',[m.time,true])});
- else if(m.t==='ask')send({t:'play',time:cur});}
+ else if(m.t==='ask')send({t:'play',time:cur})}
 setInterval(()=>{if(ytReady&&$('yt'))$('yt').contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')},4000);
 </script>
 </body>
