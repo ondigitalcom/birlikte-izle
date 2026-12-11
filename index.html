@@ -114,10 +114,11 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
     <input type="file" id="file" accept="image/*" style="display:none">
   </section>
 </div>
-<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">✉️ Şikâyet bildir</a><span>OP-N Digital · v6</span></footer>
+<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">✉️ Şikâyet bildir</a><span>OP-N Digital · v7</span></footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const room=(location.hash.match(/#r=([\w-]+)/)||[])[1];
@@ -185,7 +186,7 @@ function rid(){const a=new Uint8Array(12);crypto.getRandomValues(a);return 'bi'+
 /* bağlantı */
 function send(o){if(conn&&conn.open){conn.send(o);return true}return false}
 function wire(c){
- const ok=()=>{if(conn!==c||full)return;seen=Date.now();$('retryBar').hidden=true;ui(true);status('bağlı',true);if(!isHost){send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v6 açık, bağlandı'})}log('Bağlandınız! 🎉');chips();
+ const ok=()=>{if(conn!==c||full)return;seen=Date.now();$('retryBar').hidden=true;ui(true);status('bağlı',true);if(!isHost){send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v7 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'})}log('Bağlandınız! 🎉');chips();
   if(isHost&&curId)send({t:'load',id:curId,time:cur,p:playing})};
  c.on('open',ok);
  c.on('data',d=>{if(conn===c)recv(d)});
@@ -198,18 +199,81 @@ function wire(c){
  if(c.open)ok();
  setTimeout(()=>{if(conn===c&&!c.open){try{c.close()}catch(e){}conn=null;
   status(isHost?'Sude bekleniyor':'bağlantı kurulamadı');
-  if(!isHost){log('Bağlantı kurulamadı. Ağ engelliyor olabilir: Wi-Fi yerine mobil veriyle (veya tersini) dene.');showRetry()}}},20000)}
+  if(!isHost){log('Bağlantı kurulamadı. Ağ engelliyor olabilir: Wi-Fi yerine mobil veriyle (veya tersini) dene.');showRetry()}}},c.mq?45000:20000)}
+
+/* YEDEK HAT: doğrudan bağlantı (WebRTC) kurulamazsa mesajlar herkese açık MQTT sunucuları üzerinden taşınır.
+   Farklı ağlardaki / mobil verideki cihazlar için bu hat güvenilirdir. Konu adı tahmin edilemez oda koduna bağlıdır. */
+const hasPeer=typeof Peer!=='undefined';
+const NOPEER={on(){return this},destroy(){},reconnect(){},connect(){return null},destroyed:false,open:false,disconnected:false};
+const MQURLS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const mqH=[];let mqP=null;
+function mqGet(){
+ if(mqP)return mqP;
+ mqP=new Promise((res,rej)=>{
+  if(typeof mqtt==='undefined')return rej(new Error('mqtt yok'));
+  let i=0;
+  const next=()=>{if(i>=MQURLS.length){mqP=null;return rej(new Error('sunucu yok'))}
+   const u=MQURLS[i++];let done=false,c;
+   try{c=mqtt.connect(u,{clientId:'bi'+rid().slice(2,14),clean:true,connectTimeout:7000,reconnectPeriod:3000,keepalive:30})}catch(e){return next()}
+   const to=setTimeout(()=>{if(done)return;done=true;try{c.end(true)}catch(e){}next()},8000);
+   c.on('error',()=>{});
+   c.once('connect',()=>{if(done)return;done=true;clearTimeout(to);c.on('message',(t,m)=>{mqH.slice().forEach(f=>{try{f(t,m)}catch(e){}})});res(c)})};
+  next()});
+ mqP.catch(()=>{mqP=null});
+ return mqP}
+function MqConn(){this.cl=null;this.out='';this.tok='';this.sid='';this.open=false;this.closed=false;this.mq=true;this.h={};this.last=Date.now();this.silent=false;this.host=false;this.hh=null;this.metadata={};
+ this.iv=setInterval(()=>{if(this.open&&Date.now()-this.last>16000){this.silent=true;this.close()}},3000)}
+MqConn.prototype.on=function(e,f){(this.h[e]=this.h[e]||[]).push(f);return this};
+MqConn.prototype.emit=function(e,...a){(this.h[e]||[]).slice().forEach(f=>{try{f(...a)}catch(x){}})};
+MqConn.prototype.pub=function(o){if(!this.cl||!this.out)return;o.tok=this.tok;o.s=this.sid;try{this.cl.publish(this.out,JSON.stringify(o))}catch(e){}};
+MqConn.prototype.send=function(d){if(this.open)this.pub({k:'m',d})};
+MqConn.prototype.close=function(){if(this.closed)return;const was=this.open;this.open=false;this.closed=true;clearInterval(this.iv);
+ if(was&&!this.silent)this.pub({k:'b'});
+ if(this.hh){const i=mqH.indexOf(this.hh);if(i>=0)mqH.splice(i,1)}
+ if(was)this.emit('close')};
+MqConn.prototype.rx=function(d){this.last=Date.now();
+ if(d.k==='w'&&!this.open&&!this.host){this.open=true;this.emit('open')}
+ else if(d.k==='m'&&this.open)this.emit('data',d.d);
+ else if(d.k==='b'){this.silent=true;this.close()}};
+/* Sude tarafı */
+function mqDial(){
+ const mc=new MqConn();mc.tok=myTok;mc.sid=rid().slice(2,12);
+ mqGet().then(c=>{if(mc.closed)return;mc.cl=c;const T='opn-bi/'+room,gt=T+'/g/'+myTok;mc.out=T+'/h';c.subscribe(gt);
+  mc.hh=(topic,m)=>{if(topic!==gt)return;let d;try{d=JSON.parse(m.toString())}catch(e){return}if(d&&d.s===mc.sid)mc.rx(d)};mqH.push(mc.hh);
+  const hello=()=>{if(mc.closed||mc.open)return;mc.pub({k:'h'});setTimeout(hello,2000)};hello()}).catch(()=>{});
+ return mc}
+/* Yiğit tarafı */
+let mqTopic=null,mqReg={},mqAccept=null,mqHostH=null;
+function mqHostStop(){if(mqHostH){const i=mqH.indexOf(mqHostH);if(i>=0)mqH.splice(i,1)}mqHostH=null;mqTopic=null;
+ Object.values(mqReg).forEach(m=>{m.silent=true;try{m.close()}catch(e){}});mqReg={}}
+function mqHostStart(id,accept){
+ mqAccept=accept;const T='opn-bi/'+id;if(mqTopic===T)return;mqHostStop();mqTopic=T;
+ mqGet().then(c=>{if(mqTopic!==T)return;c.subscribe(T+'/h');
+  mqHostH=(topic,m)=>{if(topic!==T+'/h')return;let d;try{d=JSON.parse(m.toString())}catch(e){return}
+   if(!d||typeof d.tok!=='string'||d.tok.length>40||typeof d.s!=='string'||d.s.length>20)return;
+   let mc=mqReg[d.tok];
+   if(d.k==='h'){
+    if(!mc||mc.sid!==d.s||mc.closed){
+     if(mc){mc.silent=true}
+     mc=new MqConn();mc.host=true;mc.cl=c;mc.out=T+'/g/'+d.tok;mc.tok=d.tok;mc.sid=d.s;mc.metadata={tok:d.tok};mqReg[d.tok]=mc;
+     mqAccept(mc);mc.open=true;mc.pub({k:'w'});mc.emit('open')}
+    else mc.pub({k:'w'})}
+   else if(mc&&mc.sid===d.s)mc.rx(d)};
+  mqH.push(mqHostH)}).catch(()=>{})}
+
 function startHost(id,tries){
  tries=tries||0;hostId=id;
- peer=new Peer(id,{config:ICE});
+ link=base+'#r='+id;$('bCopy').disabled=false;
+ peer=hasPeer?new Peer(id,{config:ICE}):NOPEER;
  peer.on('open',i=>{link=base+'#r='+i;$('bCopy').disabled=false;status(conn&&conn.open?'bağlı':'Sude bekleniyor')});
- peer.on('connection',c=>{
+ const accept=c=>{
   const tok=String((c.metadata&&c.metadata.tok)||'').slice(0,40),same=!!tok&&tok===guestTok;
   const reserved=!!guestTok&&!conn&&!same&&Date.now()-lastLeft<120000; /* ayrılan kişinin yeri 2 dk ayrılır */
   if((conn&&!same)||reserved){ /* oda dolu: yabancı reddedilir */
    c.on('open',()=>{c.send({t:'full'});setTimeout(()=>{try{c.close()}catch(e){}},600)});return}
   if(conn){const o=conn;conn=null;try{o.close()}catch(e){}} /* aynı kişi geri geldi: eski bağlantıyı sessizce değiştir */
-  guestTok=tok;conn=c;wire(c)});
+  guestTok=tok;conn=c;wire(c)};
+ peer.on('connection',accept);mqHostStart(id,accept);
  peer.on('disconnected',()=>{setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
  peer.on('error',e=>{
   if(e.type==='unavailable-id'){ /* eski oturum sunucuda temizlenene kadar AYNI linkle tekrar dene */
@@ -220,12 +284,18 @@ function startHost(id,tries){
   else status('hata: '+why(e.type))})}
 function startGuest(){
  let tries=0,max=20;status('bağlanıyor...');
- peer=new Peer(undefined,{config:ICE});
- const dial=()=>{if(conn||full||peer.destroyed)return;conn=peer.connect(room,{reliable:true,metadata:{tok:myTok}});wire(conn)};
+ peer=hasPeer?new Peer(undefined,{config:ICE}):NOPEER;
+ const dial=()=>{if(conn||full||peer.destroyed)return;
+  const direct=hasPeer&&peer.open;
+  if(direct){conn=peer.connect(room,{reliable:true,metadata:{tok:myTok}});wire(conn)}
+  setTimeout(()=>{if(full||(conn&&(conn.open||conn.mq)))return;
+   const o=conn;conn=null;if(o){try{o.close()}catch(e){}}
+   conn=mqDial();wire(conn)},direct?4000:0)};
  guestRedial=()=>{tries=0;max=60;setTimeout(dial,2500)};
- peer.on('open',dial);
+ peer.on('open',dial);setTimeout(()=>{if(!conn)dial()},hasPeer?3000:0);
  peer.on('disconnected',()=>{setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
  peer.on('error',e=>{
+  if(conn&&conn.mq)return;
   if(e.type==='peer-unavailable'){conn=null;
    if(++tries<=max){status('oda aranıyor... ('+tries+'/'+max+')');setTimeout(dial,3000)}
    else{status('oda bulunamadı');log('Oda bulunamadı. Yiğit’in sayfası açık ve ekranı açık mı? Link yenilenmiş olabilir, yeni link iste.');showRetry()}}
@@ -236,7 +306,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;lock
  if(isHost&&peer){if(peer.destroyed)startHost(hostId);else if(peer.disconnected){try{peer.reconnect()}catch(e){}}}
  if(!isHost&&peer&&!full){if(peer.destroyed)startGuest();else{if(peer.disconnected){try{peer.reconnect()}catch(e){}}if(!conn&&guestRedial)guestRedial()}}});
 lock();
-if(typeof Peer==='undefined'){status('bağlantı kütüphanesi yüklenemedi (internet veya reklam engelleyici?)');showRetry()}
+if(typeof Peer==='undefined'&&typeof mqtt==='undefined'){status('bağlantı kütüphanesi yüklenemedi (internet veya reklam engelleyici?)');showRetry()}
 else if(room)startGuest();
 else{let id=null;try{id=localStorage.getItem('bi_room')}catch(e){}
  if(!id||!/^bi[0-9a-f]{24}$/.test(id)){id=rid();try{localStorage.setItem('bi_room',id)}catch(e){}}
