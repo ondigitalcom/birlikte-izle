@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: https://i.ytimg.com; frame-src https://www.youtube.com; connect-src https://0.peerjs.com wss://0.peerjs.com https://*.peerjs.com wss://*.peerjs.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: https://i.ytimg.com; frame-src https://www.youtube.com; connect-src https: wss:; base-uri 'none'; form-action 'none'">
 <title>Birlikte İzle</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -11,42 +11,56 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root{--bg:#121214;--card:#1c1c20;--tx:#f2f2f3;--mu:#9a9aa2;--bd:#2c2c32;--you:#2a2a30}}
 :root{color-scheme:light dark}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body,.card,.chip,input,button.alt,.m{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
-.wrap{max-width:980px;margin:0 auto;padding:14px}
-.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-h1{font-size:20px;margin:0;flex:1;white-space:nowrap}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
-button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
-button.alt{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+body,.card,.chip,.pill,input,.btn,button.alt,.m{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
+.wrap{max-width:1100px;margin:0 auto;padding:14px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
+h1{font-size:20px;margin:0;white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mu);max-width:100%}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;min-width:0}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:0 14px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+button.alt,.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--bd)}
 button:disabled{opacity:.5}
-input{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font:inherit}
-.row{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.row input{flex:1;min-width:0}
-.row2{display:flex;gap:6px;margin-top:6px}.row2 button{padding:6px 10px;font-size:14px}
+input{width:100%;min-width:0;min-height:44px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:0 12px;font:inherit;font-size:16px}
+.bar,.ctl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.bar{margin-bottom:12px}.bar.two{grid-auto-flow:row;grid-template-columns:1fr auto}
+.ctl{margin-top:10px}
+.line{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
+.msgrow{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px;margin-top:10px}
+.msgrow .ib{padding:0;width:44px}
+.row2{display:flex;gap:6px;margin-top:6px}.row2 button{min-height:34px;padding:0 10px;font-size:14px}
 .mu{color:var(--mu);font-size:14px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.chip{flex:1;min-width:210px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}.grid>*{min-width:0}
-@media(min-width:820px){.grid{grid-template-columns:2fr 1fr}}
+.note{margin:10px 0 0}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;font-size:13px;min-width:0;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,2fr) minmax(300px,1fr);align-items:stretch}}
+@media(min-width:860px){.bar.two{grid-template-columns:minmax(0,340px) auto;justify-content:start}}
+@media(max-width:560px){.chips{grid-template-columns:1fr}.wrap{padding:10px}.card{padding:12px}h1{font-size:18px}}
 .vid{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;color:#aaa;text-align:center}
 .vid .ph{position:absolute;inset:0;display:grid;place-items:center;padding:10px}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #shield{display:none;position:absolute;inset:0;z-index:2}
 body.guest #shield{display:block}
 body.guest .host-only,body.host .guest-only{display:none}
-#log{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px}
-.m{max-width:88%;padding:7px 11px;border-radius:12px;background:var(--you);word-wrap:break-word}
+.chat{display:flex;flex-direction:column}
+#log{flex:1 1 0;min-height:260px;max-height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px}
+@media(min-width:860px){#log{max-height:none}}
+.m{max-width:88%;padding:7px 11px;border-radius:12px;background:var(--you);word-wrap:break-word;overflow-wrap:anywhere}
 .m.me{align-self:flex-end;background:var(--ac);color:#fff}
-.m.sys{align-self:center;background:none;color:var(--mu);font-size:13px}
+.m.sys{align-self:center;background:none;color:var(--mu);font-size:13px;text-align:center}
 .nm{font-size:11px;opacity:.85;margin-bottom:2px}
-.av{width:20px;height:20px;border-radius:5px;vertical-align:-5px;background:#fff;image-rendering:auto}
+.av{width:20px;height:20px;border-radius:5px;vertical-align:-5px;background:#fff}
 .pic{max-width:100%;max-height:220px;border-radius:10px;display:block;cursor:zoom-in}
-.ib{padding:10px;min-width:44px}
-#emo{display:none;grid-template-columns:repeat(8,1fr);gap:2px;margin:6px 0;max-height:132px;overflow:auto}
-#emo.on{display:grid}#emo button{background:none;font-size:22px;padding:4px}
+#emo{display:none;grid-template-columns:repeat(8,1fr);gap:2px;margin-top:8px;max-height:132px;overflow:auto}
+#emo.on{display:grid}#emo button{background:none;font-size:22px;padding:4px;min-height:36px}
 #lb{position:fixed;inset:0;z-index:98;background:rgba(0,0,0,.92);display:none;place-items:center;cursor:zoom-out}
 #lb.on{display:grid}#lb img{max-width:96vw;max-height:92vh}
-.dot{width:10px;height:10px;border-radius:50%;background:#aaa;display:inline-block}.dot.on{background:#2fb344}
+.dot{width:10px;height:10px;border-radius:50%;background:#aaa;display:inline-block;flex:none}.dot.on{background:#2fb344}
+footer{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px;color:var(--mu);font-size:13px}
+footer .btn{min-height:40px;font-size:14px}
+#rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 #intro{position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;color:var(--tx);cursor:pointer;
 background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);transition:opacity .8s ease,visibility .8s}
 #intro.out{opacity:0;visibility:hidden}
@@ -63,33 +77,34 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
 <body>
 <div id="intro" role="img" aria-label="OP-N Digital Sunar"><div><div class="t"></div><div class="ln"></div><div class="s">Sunar</div></div></div>
 <div id="lb"><img id="lbi" alt=""></div>
+<canvas id="rain" aria-hidden="true"></canvas>
 <div class="wrap">
-<div class="top">
+<header class="top">
   <h1>🎬 Birlikte İzle</h1>
-  <span class="dot" id="dot"></span><span class="mu" id="st">hazırlanıyor...</span>
-  <button class="host-only" id="bCopy" disabled>🔗 Davet linkini kopyala</button>
-  <button class="alt host-only" id="bNew" title="Eski linki iptal eder ve Sude’yi çıkarır">♻️ Yeni link</button>
-</div>
+  <div class="pills"><span class="pill"><span class="dot" id="dot"></span><span id="st">hazırlanıyor...</span></span><span class="pill" id="wx">🌤️ hava durumu...</span></div>
+</header>
+<div class="bar two host-only"><button id="bCopy" disabled>🔗 Davet linkini kopyala</button><button class="alt" id="bNew" title="Eski linki iptal eder ve Sude’yi çıkarır">♻️ Yeni link</button></div>
 <div class="chips"><div class="chip" id="cH"></div><div class="chip" id="cG"></div></div>
 
 <div class="grid">
-  <div class="card">
-    <div class="row" style="margin-top:0"><input id="url" placeholder="YouTube linkini yapıştır"><button id="bLoad">Oynat</button></div>
+  <section class="card">
+    <div class="line"><input id="url" placeholder="YouTube linkini yapıştır"><button id="bLoad">Oynat</button></div>
     <div class="vid" id="vid"><div class="ph" id="phT"><div>Bir YouTube linki yapıştır<br><span class="mu">İkiniz de aynı anda izlersiniz</span></div></div><div id="shield"></div></div>
-    <div class="row">
+    <div class="ctl">
       <button class="alt guest-only" id="bMute">🔊 Ses açık</button>
       <button class="alt" id="bFs">⛶ Tam ekran</button>
       <button class="alt" id="bSync">⟳ Eşitle</button>
     </div>
-    <div class="mu guest-only">Videoyu Yiğit yönetir. Sen link yapıştırıp öneri gönderebilirsin.</div>
-  </div>
-  <div class="card">
+    <p class="mu note guest-only">Videoyu Yiğit yönetir. Sen link yapıştırıp öneri gönderebilirsin.</p>
+  </section>
+  <section class="card chat">
     <div id="log"><div class="m sys">Arkadaşın linke tıklayınca yazışabilirsiniz.</div></div>
     <div id="emo"></div>
-    <div class="row"><button class="alt ib" id="bEmo" disabled>😊</button><button class="alt ib" id="bPic" disabled>📷</button><input id="msg" placeholder="Mesaj yaz..." disabled maxlength="1000"><button id="bSend" disabled>Gönder</button></div>
+    <div class="msgrow"><button class="alt ib" id="bEmo" disabled>😊</button><button class="alt ib" id="bPic" disabled>📷</button><input id="msg" placeholder="Mesaj yaz..." disabled maxlength="1000"><button id="bSend" disabled>Gönder</button></div>
     <input type="file" id="file" accept="image/*" style="display:none">
-  </div>
+  </section>
 </div>
+<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">✉️ Şikâyet bildir</a><span>OP-N Digital</span></footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -103,7 +118,7 @@ function nm(h){const s=document.createElement('span');
  if(h){s.textContent='Yiğit 📿'}else{s.textContent='Sude ';const i=document.createElement('img');i.src=IMG;i.className='av';i.alt='';s.appendChild(i)}
  return s}
 const base=location.href.split('#')[0];
-let peer,conn=null,link='',curId=null,cur=0,playing=false,ytReady=false,mute=0,muted=false,full=false,pend=0,remoteDev=null;
+let seen=Date.now(),peer,conn=null,link='',curId=null,cur=0,playing=false,ytReady=false,mute=0,muted=false,full=false,pend=0,remoteDev=null;
 const okId=s=>typeof s==='string'&&/^[\w-]{11}$/.test(s);
 const okImg=d=>typeof d==='string'&&d.length<3e6&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d);
 
@@ -143,12 +158,12 @@ function rid(){const a=new Uint8Array(12);crypto.getRandomValues(a);return 'bi'+
 /* bağlantı */
 function send(o){if(conn&&conn.open){conn.send(o);return true}return false}
 function wire(c){
- const ok=()=>{if(conn!==c)return;ui(true);status('bağlı',true);if(!isHost)send({t:'hi',dev:devStr});log('Bağlandınız! 🎉');chips();
+ const ok=()=>{if(conn!==c||full)return;seen=Date.now();ui(true);status('bağlı',true);if(!isHost)send({t:'hi',dev:devStr});log('Bağlandınız! 🎉');chips();
   if(isHost&&curId)send({t:'load',id:curId,time:cur,p:playing})};
  c.on('open',ok);
  c.on('data',d=>{if(conn===c)recv(d)});
  c.on('close',()=>{if(conn!==c)return;conn=null;remoteDev=null;ui(false);chips();
-  if(!full){status(isHost?'Sude bekleniyor':'bağlantı koptu');log('Bağlantı koptu')}});
+  if(full)status('oda dolu');else{status(isHost?'Sude bekleniyor':'bağlantı koptu');log('Bağlantı koptu')}});
  c.on('error',()=>log('Bağlantı hatası'));
  if(c.open)ok();
  setTimeout(()=>{if(conn===c&&!c.open){try{c.close()}catch(e){}conn=null}},20000)}
@@ -187,20 +202,23 @@ function sendMsg(){const t=$('msg').value.trim().slice(0,1000);if(!t)return;
  if(!send({t:'chat',x:t})){log('Mesaj gönderilemedi: bağlantı yok');return}
  msg(isHost,true,txt(t));$('msg').value=''}
 $('bSend').onclick=sendMsg;$('msg').onkeydown=e=>{if(e.key==='Enter')sendMsg()};
-'😀 😂 🤣 😍 🥰 😎 🤩 😭 😡 🤔 🙄 😴 🥳 😱 🤯 😅 😬 😘 😢 😮 🤝 👍 👎 👏 🙌 🙏 💪 👀 🔥 ✨ 💯 ❤️ 💔 🎉 🍿 🎬 🎶 😉 😜 🫶'.split(' ').forEach(e=>{
+'😀 😂 🤣 😍 🥰 😎 🤩 🥳 😅 😘 😉 😜 🤪 😋 😇 🤗 🤭 😆 🙌 👏 👍 💪 🤝 🎉 🎊 🎈 🍿 🎬 🎶 🔥 ✨ 💯 ❤️ 💖 🌟 🦄 🐱 🐶 🍕 🍦 😺'.split(' ').forEach(e=>{
  const b=document.createElement('button');b.textContent=e;b.onclick=()=>{$('msg').value+=e;$('msg').focus()};$('emo').appendChild(b)});
 $('bEmo').onclick=()=>$('emo').classList.toggle('on');
 $('bPic').onclick=()=>$('file').click();
+function sendImg(d){const id=Math.random().toString(36).slice(2,12),n=Math.ceil(d.length/30000);
+ for(let i=0;i<n;i++)if(!send({t:'imgc',id,i,n,d:d.slice(i*30000,(i+1)*30000)}))return false;return true}
 async function shrink(f){if(!/^image\//.test(f.type)||f.size>20e6)throw 0;
- const url=URL.createObjectURL(f),im=new Image();
+ const im=new Image();
+ const url=await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(f)});
  await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=url});
  const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');
  c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
- URL.revokeObjectURL(url);return c.toDataURL('image/jpeg',.8)}
+ return c.toDataURL('image/jpeg',.8)}
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  if(!(conn&&conn.open))return log('Bağlı değilsin');
- try{const d=await shrink(f);if(d.length>2.8e6)throw 0;send({t:'img',d});msg(isHost,true,imgNode(d))}
+ try{const d=await shrink(f);if(d.length>2.8e6)throw 0;if(!sendImg(d))throw 0;msg(isHost,true,imgNode(d))}
  catch(x){log('Fotoğraf gönderilemedi')}};
 
 /* video */
@@ -219,7 +237,7 @@ $('bLoad').onclick=()=>{const id=vidId($('url').value);if(!id)return alert('Geç
  if(isHost){load(id);send({t:'load',id});log('Video açıldı')}
  else{if(send({t:'sug',id})){log('Öneri Yiğit’e gönderildi, kabul ederse oynayacak');$('url').value=''}else log('Bağlı değilsin')}};
 $('bFs').onclick=()=>{const v=$('vid');(v.requestFullscreen||v.webkitRequestFullscreen||function(){}).call(v)};
-$('bMute').onclick=()=>{muted=!muted;cmd(muted?'mute':'unMute');$('bMute').textContent=muted?'🔇 Ses kapalı':'🔊 Ses açık'};
+$('bMute').onclick=()=>{muted=!muted;cmd(muted?'mute':'unMute');$('bMute').textContent=muted?'🤫 Ses kapalı':'🔊 Ses açık'};
 function sendSync(force){send({t:'tick',time:cur,p:playing,force:!!force})}
 $('bSync').onclick=()=>{if(isHost)sendSync(true);else send({t:'ask'})};
 window.addEventListener('message',e=>{
@@ -245,11 +263,17 @@ function suggest(id){if(!okId(id)||pend>=5)return;pend++;
  row.append(yes,no);box.append(im,info,row);msg(!isHost,false,box)}
 
 /* gelen mesajlar: rol bazlı yetki */
+let asm={};
 function recv(m){
- if(!m||typeof m!=='object')return;const t=m.t;
+ if(!m||typeof m!=='object')return;seen=Date.now();const t=m.t;if(t==='p')return;
  if(t==='hi'){if(isHost){remoteDev=String(m.dev||'').slice(0,60);chips()}return}
  if(t==='chat'){msg(!isHost,false,txt(String(m.x||'').slice(0,1000)));return}
- if(t==='img'){if(okImg(m.d))msg(!isHost,false,imgNode(m.d));return}
+ if(t==='imgc'){
+  if(typeof m.id!=='string'||m.id.length>20||!(m.n>0&&m.n<=120)||!(m.i>=0&&m.i<m.n)||typeof m.d!=='string'||m.d.length>30000)return;
+  if(Object.keys(asm).length>3)asm={};
+  const a=asm[m.id]||(asm[m.id]={p:[],c:0});if(a.p[m.i]===undefined){a.p[m.i]=m.d;a.c++}
+  if(a.c===m.n){const d=a.p.join('');delete asm[m.id];if(okImg(d))msg(!isHost,false,imgNode(d))}
+  return}
  if(isHost){ /* İzleyici sadece: ask, sug */
   if(t==='ask')sendSync(true);else if(t==='sug')suggest(m.id)}
  else{ /* Kurucudan gelen komutlar */
@@ -259,6 +283,48 @@ function recv(m){
   else if(t==='pause')apply(()=>{cmd('pauseVideo');cmd('seekTo',[+m.time||0,true])});
   else if(t==='tick')apply(()=>{if(m.force||Math.abs(cur-m.time)>2.5)cmd('seekTo',[+m.time||0,true]);if(m.force)cmd(m.p?'playVideo':'pauseVideo')});
   else if(t==='sugres')log(m.ok?'Yiğit önerini kabul etti ✓':'Yiğit önerini kabul etmedi')}}
+
+/* bağlantı canlılık kontrolü */
+document.addEventListener('visibilitychange',()=>{seen=Date.now()});
+setInterval(()=>{if(!(conn&&conn.open))return;send({t:'p'});
+ if(!document.hidden&&Date.now()-seen>15000){const c=conn;try{c.close()}catch(e){}
+  if(conn===c){conn=null;remoteDev=null;ui(false);chips();status(isHost?'Sude bekleniyor':'bağlantı koptu')}}},4000);
+
+/* hava durumu + hafif yağmur (video alanı hariç) */
+const rc=$('rain'),rx=rc.getContext('2d'),WX=$('wx'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=0,H=0,drops=[],pos=null;
+function fit(){const d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;rc.width=W*d;rc.height=H*d;rx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',fit);fit();
+const newDrop=init=>({x:Math.random()*W,y:init?Math.random()*H:-20,l:9+Math.random()*9,v:5+Math.random()*3});
+function setRain(level){const n=level?Math.min(level===1?35:65,Math.round(W*H/(level===1?32000:20000))):0;drops=Array.from({length:n},()=>newDrop(true))}
+(function frame(){
+ rx.clearRect(0,0,W,H);
+ if(drops.length&&!still){
+  const v=$('vid').getBoundingClientRect();
+  rx.save();rx.beginPath();rx.rect(0,0,W,H);rx.rect(v.left-2,v.top-2,v.width+4,v.height+4);rx.clip('evenodd');
+  rx.strokeStyle=matchMedia('(prefers-color-scheme:dark)').matches?'rgba(160,200,255,.42)':'rgba(60,110,180,.38)';rx.lineWidth=1.2;rx.beginPath();
+  for(const d of drops){rx.moveTo(d.x,d.y);rx.lineTo(d.x-d.l*.18,d.y+d.l);d.y+=d.v;d.x-=d.v*.18;if(d.y>H||d.x<-10)Object.assign(d,newDrop(false))}
+  rx.stroke();rx.restore()}
+ requestAnimationFrame(frame)})();
+function wxInfo(c){
+ if(c===0)return['☀️','Güneşli'];if(c<=2)return['⛅','Parçalı bulutlu'];if(c===3)return['☁️','Bulutlu'];
+ if(c===45||c===48)return['🌫️','Sisli'];if(c>=51&&c<=57)return['☔','Çiseleme'];
+ if((c>=61&&c<=67)||(c>=80&&c<=82))return['☔','Yağmurlu'];if((c>=71&&c<=77)||c===85||c===86)return['❄️','Karlı'];
+ if(c>=95)return['⚡','Gök gürültülü'];return['🌤️','Hava durumu']}
+const rainLv=c=>(c>=51&&c<=57)?1:((c>=61&&c<=67)||(c>=80&&c<=82)||c>=95)?2:0;
+async function wxLoad(){if(!pos)return;
+ try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+pos[0]+'&longitude='+pos[1]+'&current=temperature_2m,weather_code&timezone=auto');
+  const c=(await r.json()).current,[e,t]=wxInfo(c.weather_code);
+  WX.textContent=e+' '+Math.round(c.temperature_2m)+'°C · '+t;setRain(rainLv(c.weather_code))}
+ catch(x){WX.textContent='🌤️ hava alınamadı'}}
+function wxStart(){
+ if(!navigator.geolocation){WX.textContent='🌤️ konum desteklenmiyor';return}
+ WX.textContent='🌤️ hava durumu...';
+ navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2)];wxLoad()},
+  ()=>{WX.textContent='🌤️ Hava için konum izni ver';WX.style.cursor='pointer'},{timeout:12000,maximumAge:600000})}
+WX.onclick=()=>{if(!pos)wxStart()};
+setInterval(wxLoad,15*60*1000);
+setTimeout(wxStart,3700);
 
 /* giriş animasyonu */
 (function(){
