@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src https: wss:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com https://s.ytimg.com; style-src 'unsafe-inline'; img-src data: https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src https: wss:; base-uri 'none'; form-action 'none'">
 <title>Birlikte İzle</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -107,7 +107,7 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
       <button class="alt" id="bFs">⛶ Tam ekran</button>
       <button class="alt" id="bSync">⟳ Eşitle</button>
     </div>
-    <p class="mu note guest-only">Video Yiğit’le birlikte oynar. Oynamazsa videoya bir kere dokun. Link yapıştırıp öneri de gönderebilirsin.</p>
+    <p class="mu note guest-only">Video Yiğit’le birlikte oynar. Video sessiz başlar; videodaki “Dokun: sesi aç” düğmesine bas. Link yapıştırıp öneri de gönderebilirsin.</p>
   </section>
   <section class="card chat">
     <div id="log"><div class="m sys">Arkadaşın linke tıklayınca yazışabilirsiniz.</div></div>
@@ -116,7 +116,7 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
     <input type="file" id="file" accept="image/*" style="display:none">
   </section>
 </div>
-<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">✉️ Şikâyet bildir</a><span>OP-N Digital · v8</span></footer>
+<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">✉️ Şikâyet bildir</a><span>OP-N Digital · v9</span></footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -188,7 +188,7 @@ function rid(){const a=new Uint8Array(12);crypto.getRandomValues(a);return 'bi'+
 /* bağlantı */
 function send(o){if(conn&&conn.open){conn.send(o);return true}return false}
 function wire(c){
- const ok=()=>{if(conn!==c||full)return;seen=Date.now();$('retryBar').hidden=true;ui(true);status('bağlı',true);if(!isHost){send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v8 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'})}log('Bağlandınız! 🎉');chips();
+ const ok=()=>{if(conn!==c||full)return;seen=Date.now();$('retryBar').hidden=true;ui(true);status('bağlı',true);if(!isHost){send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v9 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'})}log('Bağlandınız! 🎉');chips();
   if(isHost&&curId)send({t:'load',id:curId,time:cur,p:playing})};
  c.on('open',ok);
  c.on('data',d=>{if(conn===c)recv(d)});
@@ -346,53 +346,126 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{const d=await shrink(f);if(d.length>2.8e6)throw 0;if(!sendImg(d))throw 0;msg(isHost,true,imgNode(d))}
  catch(x){log('Fotoğraf gönderilemedi')}};
 
-/* video */
+/* ===== VİDEO (v9): YouTube'un resmi IFrame API'si ile baştan yazıldı =====
+   - Oynatıcı API'den oluşturulur (elle postMessage yok): hazır/oynuyor/hata olayları güvenilir gelir.
+   - Sude tarafı SESSİZ başlar (tarayıcılar sessiz otomatik oynatmaya izin verir), "Dokun: sesi aç" ile ses açılır.
+   - 10 sn içinde hazır olmazsa otomatik olarak yedek adrese (youtube-nocookie) geçer.
+   - Yiğit tek yetkili: oynat/duraklat/atlama ve 4 sn'lik zaman damgası Sude'ye gider, Sude kendini ona eşitler. */
 function vidId(u){const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u.trim())?u.trim():null)}
-function load(id,start){document.body.classList.add('hasvid');if(id!==curId){dur=0;useNC=false}curId=id;vready=false;vmsg('');try{ambLoad(id)}catch(e){}ytReady=false;playing=false;muted=false;$('bMute').textContent='🔊 Ses açık';showTap();
- const g='';
- const o=location.origin&&location.origin!=='null'?'&origin='+encodeURIComponent(location.origin):'';
- const old=$('vid').querySelector('iframe');if(old)old.remove();const ph=$('phT');if(ph)ph.remove();
- const f=document.createElement('iframe');f.id='yt';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
- f.src=(useNC?'https://www.youtube-nocookie.com':'https://www.youtube.com')+'/embed/'+id+'?enablejsapi=1&playsinline=1&rel=0&start='+Math.floor(start||0)+g+o;
- f.onload=()=>{ytReady=true;f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')};
- $('vid').insertBefore(f,$('shield'));
- vs('video yükleniyor'+(useNC?' (yedek adres)':''));
- clearTimeout(vt);vt=setTimeout(()=>{if(vready||curId!==id)return;
-  if(!useNC){useNC=true;vs('YouTube cevap vermedi, yedek adres deneniyor');load(id,start)}else{vs('YouTube cevap vermedi (yedek adres de)');vmsg('Video açılamadı. Bağlantı veya YouTube engeli olabilir.',true)}},9000)}
-function vs(t){if(isHost||t===lastVs)return;lastVs=t;send({t:'vs',s:t})}
 const VST={'-1':'başlamadı','0':'bitti','1':'OYNUYOR','2':'duraklatıldı','3':'arabelleğe alınıyor','5':'hazır'};
-function showTap(){if(isHost)return;const o=$('tap');if(o)o.remove();
- const b=document.createElement('button');b.id='tap';b.textContent='▶ Dokun: videoyu başlat ve sesi aç';
+let yp=null,ytApiP=null,vgen=0,lastPoll=0,lastCur=0;
+
+function vs(t){if(isHost||t===lastVs)return;lastVs=t;send({t:'vs',s:t})}
+function setMuteBtn(){$('bMute').textContent=muted?'🤫 Ses kapalı':'🔊 Ses açık'}
+
+/* YouTube API betiğini bir kere yükle */
+function ytApi(){
+ if(window.YT&&YT.Player)return Promise.resolve();
+ if(ytApiP)return ytApiP;
+ ytApiP=new Promise((res,rej)=>{
+  const prev=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=()=>{try{prev&&prev()}catch(e){}res()};
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';
+  s.onerror=()=>{ytApiP=null;rej(new Error('api'))};
+  document.head.appendChild(s);
+  setTimeout(()=>{if(!(window.YT&&YT.Player)){ytApiP=null;rej(new Error('timeout'))}},12000)});
+ return ytApiP}
+
+/* oynatıcıya güvenli komut (eski cmd ile aynı adlar: playVideo, pauseVideo, seekTo, mute, unMute, setVolume) */
+function P(f,a){try{if(yp&&ytReady&&typeof yp[f]==='function')return yp[f].apply(yp,a||[])}catch(e){}}
+function cmd(f,a){return P(f,a)}
+function apply(f){mute=Date.now()+1200;f()}
+
+/* ekrandaki "dokun" düğmesi (tarayıcı kullanıcı dokunuşu isterse) */
+function showTap(txt,fn){hideTap();
+ const b=document.createElement('button');b.id='tap';b.textContent=txt;
  b.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;min-height:48px;padding:0 18px;white-space:normal;max-width:90%;box-shadow:0 6px 24px rgba(0,0,0,.5)';
- b.onclick=()=>{b.remove();muted=false;$('bMute').textContent='🔊 Ses açık';cmd('unMute');cmd('setVolume',[100]);if(hp)cmd('playVideo');send({t:'ask'})};
- $('vid').appendChild(b)}
+ b.onclick=()=>{b.remove();fn()};$('vid').appendChild(b)}
+function hideTap(){const o=$('tap');if(o)o.remove()}
+function guestUnmute(){muted=false;setMuteBtn();cmd('unMute');cmd('setVolume',[100]);if(hp)cmd('playVideo');send({t:'ask'})}
+
 function vmsg(t,retry){let m=$('vmsg');
  if(!t){if(m)m.remove();return}
  if(!m){m=document.createElement('div');m.id='vmsg';m.style.cssText='position:absolute;left:8px;right:8px;bottom:8px;z-index:3;background:rgba(0,0,0,.78);color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;text-align:center';$('vid').appendChild(m)}
  m.textContent=t;
- if(retry){const b=document.createElement('button');b.textContent='Tekrar dene';b.style.cssText='margin:6px auto 0;min-height:36px;display:flex';b.onclick=()=>{useNC=false;load(curId,cur)};m.appendChild(b)}}
-function cmd(f,a){const y=$('yt');if(!ytReady||!y)return;y.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}
-function apply(f){mute=Date.now()+1200;f()}
+ if(retry){const b=document.createElement('button');b.textContent='Tekrar dene';b.style.cssText='margin:6px auto 0;min-height:36px;display:flex';b.onclick=()=>{useNC=false;load(curId,cur,hp||isHost)};m.appendChild(b)}}
+
+/* videoyu aç */
+function load(id,start,play){
+ document.body.classList.add('hasvid');
+ if(id!==curId){dur=0;useNC=false}
+ const want=play===undefined?isHost:!!play;
+ curId=id;cur=+start||0;hp=want;vready=false;ytReady=false;playing=false;lastPoll=0;
+ muted=!isHost;setMuteBtn();
+ try{ambLoad(id)}catch(e){}
+ hideTap();vmsg('');
+ const gen=++vgen;
+ if(yp){try{yp.destroy()}catch(e){}yp=null}
+ const old=$('ytbox');if(old)old.remove();
+ const ph=$('phT');if(ph)ph.remove();
+ const box=document.createElement('div');box.id='ytbox';box.style.cssText='position:absolute;inset:0;background:#000';
+ const slot=document.createElement('div');slot.id='ytslot';box.appendChild(slot);
+ $('vid').insertBefore(box,$('vid').firstChild);
+ vs('video yükleniyor'+(useNC?' (yedek adres)':''));
+ clearTimeout(vt);vt=setTimeout(()=>fail(gen,id,start,want),10000);
+ ytApi().then(()=>{
+  if(gen!==vgen)return;
+  yp=new YT.Player('ytslot',{
+   host:useNC?'https://www.youtube-nocookie.com':'https://www.youtube.com',
+   width:'100%',height:'100%',videoId:id,
+   playerVars:{playsinline:1,rel:0,fs:1,modestbranding:1,start:Math.floor(start||0),autoplay:want?1:0,mute:isHost?0:1},
+   events:{onReady:()=>onReady(gen,want),onStateChange:e=>onState(gen,e.data),onError:e=>onErr(gen,e.data)}})
+ }).catch(()=>{if(gen===vgen)fail(gen,id,start,want)})}
+
+function fail(gen,id,start,want){
+ if(gen!==vgen||vready)return;
+ if(!useNC){useNC=true;vs('YouTube cevap vermedi, yedek adres deneniyor');load(id,start,want)}
+ else{vs('YouTube cevap vermedi (yedek adres de)');vmsg('Video açılamadı. İnternet veya YouTube engeli olabilir.',true)}}
+
+function onReady(gen,want){
+ if(gen!==vgen)return;
+ ytReady=true;vready=true;clearTimeout(vt);vmsg('');vs('YouTube hazır');
+ if(!isHost){cmd('mute');muted=true;setMuteBtn()}
+ const d=P('getDuration');if(d>0)dur=d;
+ if(want)cmd('playVideo');
+ if(!isHost){showTap('🔊 Dokun: sesi aç',guestUnmute);send({t:'ask'})}
+ else setTimeout(()=>{if(gen===vgen&&hp&&!playing)showTap('▶ Dokun: oynat',()=>cmd('playVideo'))},3500)}
+
+function onState(gen,s){
+ if(gen!==vgen)return;
+ vs(VST[s]!==undefined?VST[s]:String(s));
+ const t=P('getCurrentTime');if(typeof t==='number')cur=t;
+ if(s===1){playing=true;if(isHost)hideTap()}else if(s===2||s===0)playing=false;
+ if(isHost&&Date.now()>mute){if(s===1)send({t:'play',time:cur});else if(s===2)send({t:'pause',time:cur})}}
+
+function onErr(gen,c){
+ if(gen!==vgen)return;
+ vready=true;clearTimeout(vt);vs('HATA '+c);
+ vmsg(c===101||c===150?'Bu videonun sahibi başka sitede oynatmaya izin vermiyor (hata '+c+').':c===100?'Video bulunamadı (hata 100).':'Video oynatılamadı (hata '+c+').',true)}
+
+/* düğmeler */
 $('bLoad').onclick=()=>{const id=vidId($('url').value);if(!id)return alert('Geçerli bir YouTube linki değil');
- if(isHost){load(id);send({t:'load',id});log('Video açıldı')}
+ if(isHost){load(id,0,true);send({t:'load',id,time:0,p:true});log('Video açıldı')}
  else{if(send({t:'sug',id})){log('Öneri Yiğit’e gönderildi, kabul ederse oynayacak');$('url').value=''}else log('Bağlı değilsin')}};
-$('bFs').onclick=()=>{const v=$('vid');(v.requestFullscreen||v.webkitRequestFullscreen||function(){}).call(v)};
-$('bMute').onclick=()=>{muted=!muted;cmd(muted?'mute':'unMute');$('bMute').textContent=muted?'🤫 Ses kapalı':'🔊 Ses açık'};
+$('bFs').onclick=()=>{const v=$('vid'),f=yp&&yp.getIframe?yp.getIframe():null;
+ const fn=v.requestFullscreen||v.webkitRequestFullscreen;
+ if(fn)fn.call(v);else if(f&&(f.requestFullscreen||f.webkitRequestFullscreen))(f.requestFullscreen||f.webkitRequestFullscreen).call(f)};
+$('bMute').onclick=()=>{if(muted)guestUnmute();else{muted=true;cmd('mute');setMuteBtn()};hideTap()};
 function sendSync(force){send({t:'tick',time:cur,p:playing,force:!!force})}
 $('bSync').onclick=()=>{if(isHost)sendSync(true);else send({t:'ask'})};
-window.addEventListener('message',e=>{
- if(e.origin!=='https://www.youtube.com'&&e.origin!=='https://www.youtube-nocookie.com')return;const y=$('yt');if(!y||e.source!==y.contentWindow)return;
- let d;try{d=JSON.parse(e.data)}catch(x){return}
- if(d.event==='infoDelivery'||d.event==='onStateChange'||d.event==='onReady'){if(!vready)vs('YouTube cevap verdi');vready=true;vmsg('')}
- if(d.event==='onStateChange'&&VST[d.info]!==undefined)vs(VST[d.info]);
- if(d.event==='onError'){vready=true;const c=d.info;vs('HATA '+c);vmsg(c===101||c===150?'Bu videonun sahibi başka sitede oynatmaya izin vermiyor (hata '+c+').':c===100?'Video bulunamadı (hata 100).':'Video oynatılamadı (hata '+c+').',true)}
- if(d.event==='infoDelivery'&&d.info&&typeof d.info.currentTime==='number')cur=d.info.currentTime;
- if(d.event==='infoDelivery'&&d.info&&d.info.duration>0)dur=d.info.duration;
- if(d.event==='onStateChange'){
-  if(d.info===1)playing=true;else if(d.info===2||d.info===0)playing=false;
-  if(isHost&&Date.now()>mute){if(d.info===1)send({t:'play',time:cur});else if(d.info===2)send({t:'pause',time:cur})}}});
-setInterval(()=>{const y=$('yt');if(ytReady&&y)y.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')},4000);
+
+/* her yarım saniyede: süre, sessiz durumu, Yiğit'in ileri/geri atlaması */
+setInterval(()=>{
+ if(!yp||!ytReady)return;
+ const t=P('getCurrentTime');if(typeof t==='number'&&!isNaN(t))cur=t;
+ const d=P('getDuration');if(d>0)dur=d;
+ const m=P('isMuted');if(typeof m==='boolean'&&m!==muted){muted=m;setMuteBtn();if(!m)hideTap()}
+ const now=Date.now(),dt=(now-lastPoll)/1000;
+ if(isHost&&playing&&lastPoll&&now>mute&&Math.abs(cur-(lastCur+dt))>2.2)sendSync(true);
+ lastPoll=now;lastCur=cur},500);
 setInterval(()=>{if(isHost&&playing)sendSync(false)},4000);
+/* Sude sayfaya geri dönünce Yiğit'e eşitle */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!isHost&&ytReady)send({t:'ask'})});
 
 /* video önerisi (Kurucu onaylar) */
 function suggest(id){if(!okId(id)||pend>=5)return;pend++;
@@ -401,7 +474,7 @@ function suggest(id){if(!okId(id)||pend>=5)return;pend++;
  info.textContent='Bir video önerdi 🎬';row.className='row2';
  const fin=s=>{pend--;row.textContent=s};
  const yes=document.createElement('button');yes.textContent='✓ Kabul et';
- yes.onclick=()=>{fin('✓ Kabul edildi');load(id);send({t:'load',id});send({t:'sugres',ok:true})};
+ yes.onclick=()=>{fin('✓ Kabul edildi');load(id,0,true);send({t:'load',id,time:0,p:true});send({t:'sugres',ok:true})};
  const no=document.createElement('button');no.className='alt';no.textContent='✕ Reddet';
  no.onclick=()=>{fin('✕ Reddedildi');send({t:'sugres',ok:false})};
  row.append(yes,no);box.append(im,info,row);msg(!isHost,false,box)}
@@ -426,7 +499,7 @@ function recv(m){
    if(fullTries++<12){if(fullTries===1)log('Oda şu an dolu görünüyor. Eski bağlantın temizlenince otomatik girilecek.');
     setTimeout(()=>{full=false;if(guestRedial)guestRedial()},10000)}
    else{status('oda dolu');log('Bu davet linki başka biri tarafından kullanılıyor.')}}
-  else if(t==='load'&&okId(m.id)){if(m.id===curId&&$('yt')){apply(()=>{if(Math.abs(cur-(+m.time||0))>2.5)cmd('seekTo',[+m.time||0,true]);cmd(m.p?'playVideo':'pauseVideo')})}else load(m.id,+m.time||0);log('Yiğit video açtı');if(m.p)setTimeout(()=>apply(()=>cmd('playVideo')),1500)}
+  else if(t==='load'&&okId(m.id)){if(m.id===curId&&yp){apply(()=>{if(Math.abs(cur-(+m.time||0))>2.5)cmd('seekTo',[+m.time||0,true]);cmd(m.p?'playVideo':'pauseVideo')})}else load(m.id,+m.time||0,!!m.p);log('Yiğit video açtı')}
   else if(t==='play')apply(()=>{if(Math.abs(cur-m.time)>1.5)cmd('seekTo',[+m.time||0,true]);cmd('playVideo')});
   else if(t==='pause')apply(()=>{cmd('pauseVideo');cmd('seekTo',[+m.time||0,true])});
   else if(t==='tick')apply(()=>{if(m.force||Math.abs(cur-m.time)>2.5)cmd('seekTo',[+m.time||0,true]);if(m.force||!!m.p!==playing)cmd(m.p?'playVideo':'pauseVideo')});
