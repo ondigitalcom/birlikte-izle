@@ -13,7 +13,11 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
 body,.card,.chip,.pill,input,.btn,button.alt,.m{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
-.wrap{max-width:1100px;margin:0 auto;padding:14px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+#amb{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 2.5s ease}
+#amb.on{opacity:var(--ao)}
+:root{--ao:.5}
+@media (prefers-color-scheme:dark){:root{--ao:.4}}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:14px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
 h1{font-size:20px;margin:0;white-space:nowrap}
 .pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -24,6 +28,7 @@ button.alt,.btn.alt{background:transparent;color:var(--tx);border:1px solid var(
 button:disabled{opacity:.5}
 input{width:100%;min-width:0;min-height:44px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:0 12px;font:inherit;font-size:16px}
 .bar,.ctl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+[hidden]{display:none!important}
 .bar{margin-bottom:12px}.bar.two{grid-auto-flow:row;grid-template-columns:1fr auto}
 .ctl{margin-top:10px}
 .line{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
@@ -60,6 +65,9 @@ body.guest .host-only,body.host .guest-only{display:none}
 .dot{width:10px;height:10px;border-radius:50%;background:#aaa;display:inline-block;flex:none}.dot.on{background:#2fb344}
 footer{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px;color:var(--mu);font-size:13px}
 footer .btn{min-height:40px;font-size:14px}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-30px);opacity:0;pointer-events:none;z-index:70;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.18);display:flex;gap:10px;align-items:center;white-space:nowrap;transition:opacity .5s ease,transform .5s ease}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast .av{width:26px;height:26px;vertical-align:0}
 #rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 #intro{position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;color:var(--tx);cursor:pointer;
 background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);transition:opacity .8s ease,visibility .8s}
@@ -77,13 +85,16 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
 <body>
 <div id="intro" role="img" aria-label="OP-N Digital Sunar"><div><div class="t"></div><div class="ln"></div><div class="s">Sunar</div></div></div>
 <div id="lb"><img id="lbi" alt=""></div>
+<div id="amb" aria-hidden="true"></div>
 <canvas id="rain" aria-hidden="true"></canvas>
+<div id="welcome" class="toast" role="status"><img class="av" id="wimg" alt=""><span>Sude hoşgeldin! 🎉</span></div>
 <div class="wrap">
 <header class="top">
   <h1>🎬 Birlikte İzle</h1>
   <div class="pills"><span class="pill"><span class="dot" id="dot"></span><span id="st">hazırlanıyor...</span></span><span class="pill" id="wx">🌤️ hava durumu...</span></div>
 </header>
 <div class="bar two host-only"><button id="bCopy" disabled>🔗 Davet linkini kopyala</button><button class="alt" id="bNew" title="Eski linki iptal eder ve Sude’yi çıkarır">♻️ Yeni link</button></div>
+<div class="bar guest-only" id="retryBar" hidden><button id="bRetry">🔄 Tekrar bağlan</button></div>
 <div class="chips"><div class="chip" id="cH"></div><div class="chip" id="cG"></div></div>
 
 <div class="grid">
@@ -118,7 +129,24 @@ function nm(h){const s=document.createElement('span');
  if(h){s.textContent='Yiğit 📿'}else{s.textContent='Sude ';const i=document.createElement('img');i.src=IMG;i.className='av';i.alt='';s.appendChild(i)}
  return s}
 const base=location.href.split('#')[0];
-let seen=Date.now(),peer,conn=null,link='',curId=null,cur=0,playing=false,ytReady=false,mute=0,muted=false,full=false,pend=0,remoteDev=null;
+const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},
+ {urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'},
+ {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+const ERR={'network':'internet veya sunucu bağlantısı yok','server-error':'bağlantı sunucusu hata verdi','socket-error':'bağlantı sunucusuna ulaşılamadı','socket-closed':'bağlantı sunucusu kapandı','browser-incompatible':'tarayıcı desteklemiyor','webrtc':'doğrudan bağlantı kurulamadı'};
+const why=t=>ERR[t]||t;
+let hostId=null,guestTok=null,lastLeft=0,guestRedial=null;
+let myTok;
+try{myTok=localStorage.getItem('bi_tok')}catch(e){}
+if(!myTok){try{myTok=sessionStorage.getItem('bi_tok')}catch(e){}}
+if(!myTok){try{myTok=(window.name.match(/bi_tok=(\w+)/)||[])[1]}catch(e){}}
+if(!myTok)myTok=rid().slice(2);
+try{localStorage.setItem('bi_tok',myTok)}catch(e){}
+try{sessionStorage.setItem('bi_tok',myTok)}catch(e){}
+try{if(!/bi_tok=/.test(window.name))window.name+=' bi_tok='+myTok}catch(e){}
+let fullTries=0;
+function showRetry(){if(!isHost)$('retryBar').hidden=false}
+$('bRetry').onclick=()=>location.reload();
+let dur=0,seen=Date.now(),peer,conn=null,link='',curId=null,cur=0,playing=false,ytReady=false,mute=0,muted=false,full=false,pend=0,remoteDev=null;
 const okId=s=>typeof s==='string'&&/^[\w-]{11}$/.test(s);
 const okImg=d=>typeof d==='string'&&d.length<3e6&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d);
 
@@ -158,33 +186,59 @@ function rid(){const a=new Uint8Array(12);crypto.getRandomValues(a);return 'bi'+
 /* bağlantı */
 function send(o){if(conn&&conn.open){conn.send(o);return true}return false}
 function wire(c){
- const ok=()=>{if(conn!==c||full)return;seen=Date.now();ui(true);status('bağlı',true);if(!isHost)send({t:'hi',dev:devStr});log('Bağlandınız! 🎉');chips();
+ const ok=()=>{if(conn!==c||full)return;seen=Date.now();$('retryBar').hidden=true;ui(true);status('bağlı',true);if(!isHost)send({t:'hi',dev:devStr});log('Bağlandınız! 🎉');chips();
   if(isHost&&curId)send({t:'load',id:curId,time:cur,p:playing})};
  c.on('open',ok);
  c.on('data',d=>{if(conn===c)recv(d)});
  c.on('close',()=>{if(conn!==c)return;conn=null;remoteDev=null;ui(false);chips();
-  if(full)status('oda dolu');else{status(isHost?'Sude bekleniyor':'bağlantı koptu');log('Bağlantı koptu')}});
+  if(isHost)lastLeft=Date.now();
+  if(full){return}
+  if(isHost){status('Sude bekleniyor');log('Sude ayrıldı. Geri gelince otomatik bağlanacak.')}
+  else{status('Yiğit bekleniyor, yeniden bağlanılıyor...');log('Bağlantı koptu. Otomatik olarak yeniden bağlanılıyor...');if(guestRedial)guestRedial()}});
  c.on('error',()=>log('Bağlantı hatası'));
  if(c.open)ok();
- setTimeout(()=>{if(conn===c&&!c.open){try{c.close()}catch(e){}conn=null}},20000)}
-function startHost(id){
- peer=new Peer(id);
- peer.on('open',i=>{link=base+'#r='+i;$('bCopy').disabled=false;status('Sude bekleniyor')});
+ setTimeout(()=>{if(conn===c&&!c.open){try{c.close()}catch(e){}conn=null;
+  status(isHost?'Sude bekleniyor':'bağlantı kurulamadı');
+  if(!isHost){log('Bağlantı kurulamadı. Ağ engelliyor olabilir: Wi-Fi yerine mobil veriyle (veya tersini) dene.');showRetry()}}},20000)}
+function startHost(id,tries){
+ tries=tries||0;hostId=id;
+ peer=new Peer(id,{config:ICE});
+ peer.on('open',i=>{link=base+'#r='+i;$('bCopy').disabled=false;status(conn&&conn.open?'bağlı':'Sude bekleniyor')});
  peer.on('connection',c=>{
-  if(conn){ /* oda dolu: üçüncü kişi reddedilir */
+  const tok=String((c.metadata&&c.metadata.tok)||'').slice(0,40),same=!!tok&&tok===guestTok;
+  const reserved=!!guestTok&&!conn&&!same&&Date.now()-lastLeft<120000; /* ayrılan kişinin yeri 2 dk ayrılır */
+  if((conn&&!same)||reserved){ /* oda dolu: yabancı reddedilir */
    c.on('open',()=>{c.send({t:'full'});setTimeout(()=>{try{c.close()}catch(e){}},600)});return}
-  conn=c;wire(c)});
- peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  if(conn){const o=conn;conn=null;try{o.close()}catch(e){}} /* aynı kişi geri geldi: eski bağlantıyı sessizce değiştir */
+  guestTok=tok;conn=c;wire(c)});
+ peer.on('disconnected',()=>{setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
  peer.on('error',e=>{
-  if(e.type==='unavailable-id'){const n=rid();try{localStorage.setItem('bi_room',n)}catch(x){}startHost(n)}
-  else status('sunucuya ulaşılamadı: '+e.type)})}
+  if(e.type==='unavailable-id'){ /* eski oturum sunucuda temizlenene kadar AYNI linkle tekrar dene */
+   if(tries<28){status('oda hazırlanıyor, eski oturum temizleniyor...');setTimeout(()=>{try{peer.destroy()}catch(x){}startHost(id,tries+1)},2500)}
+   else{const n=rid();try{localStorage.setItem('bi_room',n)}catch(x){}startHost(n)}}
+  else if(['network','socket-error','socket-closed','server-error'].includes(e.type)){
+   status('sunucuya ulaşılamadı, tekrar deneniyor...');setTimeout(()=>{try{peer.destroy()}catch(x){}startHost(id,0)},4000)}
+  else status('hata: '+why(e.type))})}
 function startGuest(){
- status('bağlanıyor...');
- peer=new Peer();
- peer.on('open',()=>{conn=peer.connect(room,{reliable:true});wire(conn)});
- peer.on('error',e=>{status(e.type==='peer-unavailable'?'oda bulunamadı':'hata: '+e.type);
-  if(e.type==='peer-unavailable')log('Oda bulunamadı. Yiğit’in sayfası açık mı, link yenilenmiş olabilir.')})}
-if(room)startGuest();
+ let tries=0,max=20;status('bağlanıyor...');
+ peer=new Peer(undefined,{config:ICE});
+ const dial=()=>{if(conn||full||peer.destroyed)return;conn=peer.connect(room,{reliable:true,metadata:{tok:myTok}});wire(conn)};
+ guestRedial=()=>{tries=0;max=60;setTimeout(dial,2500)};
+ peer.on('open',dial);
+ peer.on('disconnected',()=>{setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
+ peer.on('error',e=>{
+  if(e.type==='peer-unavailable'){conn=null;
+   if(++tries<=max){status('oda aranıyor... ('+tries+'/'+max+')');setTimeout(dial,3000)}
+   else{status('oda bulunamadı');log('Oda bulunamadı. Yiğit’in sayfası açık ve ekranı açık mı? Link yenilenmiş olabilir, yeni link iste.');showRetry()}}
+  else{status('hata: '+why(e.type));showRetry()}})}
+/* telefon arka plana atılınca Yiğit’in odası kopmasın */
+let wl=null;async function lock(){try{if(isHost&&navigator.wakeLock&&!document.hidden)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;lock();
+ if(isHost&&peer){if(peer.destroyed)startHost(hostId);else if(peer.disconnected){try{peer.reconnect()}catch(e){}}}
+ if(!isHost&&peer&&!full){if(peer.destroyed)startGuest();else{if(peer.disconnected){try{peer.reconnect()}catch(e){}}if(!conn&&guestRedial)guestRedial()}}});
+lock();
+if(typeof Peer==='undefined'){status('bağlantı kütüphanesi yüklenemedi (internet veya reklam engelleyici?)');showRetry()}
+else if(room)startGuest();
 else{let id=null;try{id=localStorage.getItem('bi_room')}catch(e){}
  if(!id||!/^bi[0-9a-f]{24}$/.test(id)){id=rid();try{localStorage.setItem('bi_room',id)}catch(e){}}
  startHost(id)}
@@ -193,7 +247,7 @@ $('bCopy').onclick=async()=>{
  try{await navigator.clipboard.writeText(link)}catch(e){const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
  $('bCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('bCopy').textContent='🔗 Davet linkini kopyala',2000)};
 $('bNew').onclick=()=>{if(!confirm('Eski davet linki iptal olur ve bağlı olan Sude çıkarılır. Devam?'))return;
- const n=rid();try{localStorage.setItem('bi_room',n)}catch(e){}
+ guestTok=null;lastLeft=0;const n=rid();try{localStorage.setItem('bi_room',n)}catch(e){}
  if(conn){try{conn.close()}catch(e){}conn=null}remoteDev=null;ui(false);chips();$('bCopy').disabled=true;
  try{peer.destroy()}catch(e){}startHost(n);log('Yeni davet linki hazır, eskisi artık çalışmaz.')};
 
@@ -223,7 +277,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
 
 /* video */
 function vidId(u){const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u.trim())?u.trim():null)}
-function load(id,start){curId=id;ytReady=false;playing=false;muted=false;$('bMute').textContent='🔊 Ses açık';
+function load(id,start){curId=id;dur=0;ambLoad(id);ytReady=false;playing=false;muted=false;$('bMute').textContent='🔊 Ses açık';
  const g=isHost?'':'&controls=0&disablekb=1&fs=0';
  const o=location.origin&&location.origin!=='null'?'&origin='+encodeURIComponent(location.origin):'';
  const old=$('vid').querySelector('iframe');if(old)old.remove();const ph=$('phT');if(ph)ph.remove();
@@ -244,6 +298,7 @@ window.addEventListener('message',e=>{
  if(e.origin!=='https://www.youtube.com')return;const y=$('yt');if(!y||e.source!==y.contentWindow)return;
  let d;try{d=JSON.parse(e.data)}catch(x){return}
  if(d.event==='infoDelivery'&&d.info&&typeof d.info.currentTime==='number')cur=d.info.currentTime;
+ if(d.event==='infoDelivery'&&d.info&&d.info.duration>0)dur=d.info.duration;
  if(d.event==='onStateChange'){
   if(d.info===1)playing=true;else if(d.info===2||d.info===0)playing=false;
   if(isHost&&Date.now()>mute){if(d.info===1)send({t:'play',time:cur});else if(d.info===2)send({t:'pause',time:cur})}}});
@@ -277,7 +332,10 @@ function recv(m){
  if(isHost){ /* İzleyici sadece: ask, sug */
   if(t==='ask')sendSync(true);else if(t==='sug')suggest(m.id)}
  else{ /* Kurucudan gelen komutlar */
-  if(t==='full'){full=true;ui(false);status('oda dolu');log('Bu davet linki zaten kullanılıyor: odada iki kişi var.')}
+  if(t==='full'){full=true;ui(false);status('oda dolu görünüyor, tekrar deneniyor...');
+   if(fullTries++<12){if(fullTries===1)log('Oda şu an dolu görünüyor. Eski bağlantın temizlenince otomatik girilecek.');
+    setTimeout(()=>{full=false;if(guestRedial)guestRedial()},10000)}
+   else{status('oda dolu');log('Bu davet linki başka biri tarafından kullanılıyor.')}}
   else if(t==='load'&&okId(m.id)){load(m.id,+m.time||0);log('Yiğit video açtı');if(m.p)setTimeout(()=>apply(()=>cmd('playVideo')),1500)}
   else if(t==='play')apply(()=>{if(Math.abs(cur-m.time)>1.5)cmd('seekTo',[+m.time||0,true]);cmd('playVideo')});
   else if(t==='pause')apply(()=>{cmd('pauseVideo');cmd('seekTo',[+m.time||0,true])});
@@ -285,10 +343,57 @@ function recv(m){
   else if(t==='sugres')log(m.ok?'Yiğit önerini kabul etti ✓':'Yiğit önerini kabul etmedi')}}
 
 /* bağlantı canlılık kontrolü */
-document.addEventListener('visibilitychange',()=>{seen=Date.now()});
-setInterval(()=>{if(!(conn&&conn.open))return;send({t:'p'});
- if(!document.hidden&&Date.now()-seen>15000){const c=conn;try{c.close()}catch(e){}
-  if(conn===c){conn=null;remoteDev=null;ui(false);chips();status(isHost?'Sude bekleniyor':'bağlantı koptu')}}},4000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t0=Date.now();
+ setTimeout(()=>{if(conn&&conn.open&&seen<t0&&!full){const o=conn;conn=null;try{o.close()}catch(e){}ui(false);chips();
+  if(isHost){lastLeft=Date.now();status('Sude bekleniyor')}else{status('yeniden bağlanılıyor...');if(guestRedial)guestRedial()}}},7000)});
+setInterval(()=>{if(conn&&conn.open)send({t:'p'})},4000);
+
+
+/* videoya göre yumuşak arka plan rengi */
+const amb=$('amb'),ambStill=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let kf=[],ambCur=null,ambTok=0;
+function hsl2rgb(h,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return[f(0)*255,f(8)*255,f(4)*255]}
+function soft(r,g,b){ /* rengi göz yormayacak aralığa çek */
+ r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
+ if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}
+ const l0=(mx+mn)/2,s0=d?d/(1-Math.abs(2*l0-1)):0;
+ return hsl2rgb(h,Math.min(.5,s0*1.2),.58)}
+function frameColors(img){ /* kareden üst ve alt iki renk al */
+ const c=document.createElement('canvas');c.width=16;c.height=12;const x=c.getContext('2d');x.drawImage(img,0,0,16,12);
+ const px=x.getImageData(0,0,16,12).data,acc=[[0,0,0,0],[0,0,0,0]];
+ for(let i=0;i<192;i++){const r=px[i*4],g=px[i*4+1],b=px[i*4+2],w=.15+(Math.max(r,g,b)-Math.min(r,g,b))/255,a=acc[i<96?0:1];a[0]+=r*w;a[1]+=g*w;a[2]+=b*w;a[3]+=w}
+ return acc.map(a=>soft(a[0]/a[3],a[1]/a[3],a[2]/a[3]))}
+function hashPal(id){ /* kare okunamazsa: video koduna göre sabit, sakin bir palet */
+ let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;
+ return[0,1,2].map(k=>[hsl2rgb((h+k*47)%360,.42,.58),hsl2rgb((h+k*47+60)%360,.42,.58)])}
+function ambLoad(id){const my=++ambTok;kf=[];
+ let left=3;const got=[null,null,null];
+ const fin=()=>{if(my!==ambTok||--left)return;
+  let list=got.filter(Boolean);
+  if(!list.length){kf=hashPal(id)}else{kf=got.map((g,i)=>g||list[Math.min(list.length-1,i)])}
+  amb.classList.add('on')};
+ [1,2,3].forEach((n,i)=>{const im=new Image();im.crossOrigin='anonymous';
+  im.onload=()=>{try{got[i]=frameColors(im)}catch(e){}fin()};
+  im.onerror=()=>fin();
+  im.src='https://i.ytimg.com/vi/'+id+'/'+n+'.jpg'})}
+function ambTarget(){ /* videonun neresindeyse o ana ait renk (kareler arası yumuşak geçiş) */
+ if(kf.length<3)return null;
+ let p=dur>0?cur/dur:(cur/420)%1;p=Math.max(0,Math.min(1,p));
+ const u=Math.max(0,Math.min(2,(p-.25)/.25)),i=Math.min(1,Math.floor(u)),f=u-i;
+ const A=kf[i],B=kf[i+1];
+ return A.map((c,k)=>c.map((v,j)=>v+(B[k][j]-v)*f))}
+let ambT=0;
+(function ambFrame(t){
+ if(t-ambT>50){ambT=t;const tg=ambTarget();
+  if(tg){if(!ambCur)ambCur=tg.map(c=>c.slice());
+   for(let k=0;k<2;k++)for(let j=0;j<3;j++)ambCur[k][j]+=(tg[k][j]-ambCur[k][j])*.04;
+   const w=ambStill?0:t/1000,rg=c=>'rgb('+c.map(Math.round).join()+')',
+    x1=22+10*Math.sin(w/9),y1=18+8*Math.cos(w/11),x2=78+10*Math.cos(w/10),y2=82+8*Math.sin(w/8),x3=50+14*Math.sin(w/13+1),y3=50+10*Math.cos(w/12);
+   amb.style.background=
+    'radial-gradient(60% 55% at '+x1+'% '+y1+'%,'+rg(ambCur[0])+',transparent 70%),'+
+    'radial-gradient(60% 55% at '+x2+'% '+y2+'%,'+rg(ambCur[1])+',transparent 70%),'+
+    'radial-gradient(45% 40% at '+x3+'% '+y3+'%,'+rg(ambCur[0].map((v,j)=>(v+ambCur[1][j])/2))+',transparent 75%)'}}
+ requestAnimationFrame(ambFrame)})(0);
 
 /* hava durumu + hafif yağmur (video alanı hariç) */
 const rc=$('rain'),rx=rc.getContext('2d'),WX=$('wx'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -325,6 +430,13 @@ function wxStart(){
 WX.onclick=()=>{if(!pos)wxStart()};
 setInterval(wxLoad,15*60*1000);
 setTimeout(wxStart,3700);
+
+/* hoşgeldin mesajı: sadece Sude’de */
+if(isHost)$('welcome').remove();
+else{$('wimg').src=IMG;let wt,away=0;
+ const hello=()=>{$('welcome').classList.add('on');clearTimeout(wt);wt=setTimeout(()=>$('welcome').classList.remove('on'),4800)};
+ setTimeout(hello,3900);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>30000){away=0;hello()}})}
 
 /* giriş animasyonu */
 (function(){
