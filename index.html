@@ -277,7 +277,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
 
 /* video */
 function vidId(u){const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u.trim())?u.trim():null)}
-function load(id,start){curId=id;dur=0;ambLoad(id);ytReady=false;playing=false;muted=false;$('bMute').textContent='🔊 Ses açık';
+function load(id,start){if(id!==curId)dur=0;curId=id;try{ambLoad(id)}catch(e){}ytReady=false;playing=false;muted=false;$('bMute').textContent='🔊 Ses açık';
  const g=isHost?'':'&controls=0&disablekb=1&fs=0';
  const o=location.origin&&location.origin!=='null'?'&origin='+encodeURIComponent(location.origin):'';
  const old=$('vid').querySelector('iframe');if(old)old.remove();const ph=$('phT');if(ph)ph.remove();
@@ -336,7 +336,7 @@ function recv(m){
    if(fullTries++<12){if(fullTries===1)log('Oda şu an dolu görünüyor. Eski bağlantın temizlenince otomatik girilecek.');
     setTimeout(()=>{full=false;if(guestRedial)guestRedial()},10000)}
    else{status('oda dolu');log('Bu davet linki başka biri tarafından kullanılıyor.')}}
-  else if(t==='load'&&okId(m.id)){load(m.id,+m.time||0);log('Yiğit video açtı');if(m.p)setTimeout(()=>apply(()=>cmd('playVideo')),1500)}
+  else if(t==='load'&&okId(m.id)){if(m.id===curId&&$('yt')){apply(()=>{if(Math.abs(cur-(+m.time||0))>2.5)cmd('seekTo',[+m.time||0,true]);cmd(m.p?'playVideo':'pauseVideo')})}else load(m.id,+m.time||0);log('Yiğit video açtı');if(m.p)setTimeout(()=>apply(()=>cmd('playVideo')),1500)}
   else if(t==='play')apply(()=>{if(Math.abs(cur-m.time)>1.5)cmd('seekTo',[+m.time||0,true]);cmd('playVideo')});
   else if(t==='pause')apply(()=>{cmd('pauseVideo');cmd('seekTo',[+m.time||0,true])});
   else if(t==='tick')apply(()=>{if(m.force||Math.abs(cur-m.time)>2.5)cmd('seekTo',[+m.time||0,true]);if(m.force)cmd(m.p?'playVideo':'pauseVideo')});
@@ -344,8 +344,8 @@ function recv(m){
 
 /* bağlantı canlılık kontrolü */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t0=Date.now();
- setTimeout(()=>{if(conn&&conn.open&&seen<t0&&!full){const o=conn;conn=null;try{o.close()}catch(e){}ui(false);chips();
-  if(isHost){lastLeft=Date.now();status('Sude bekleniyor')}else{status('yeniden bağlanılıyor...');if(guestRedial)guestRedial()}}},7000)});
+ if(isHost)return;
+ setTimeout(()=>{if(conn&&conn.open&&seen<t0&&!full){const o=conn;conn=null;try{o.close()}catch(e){}ui(false);chips();status('yeniden bağlanılıyor...');if(guestRedial)guestRedial()}},15000)});
 setInterval(()=>{if(conn&&conn.open)send({t:'p'})},4000);
 
 
