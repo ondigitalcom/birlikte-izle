@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com https://s.ytimg.com; style-src 'unsafe-inline'; img-src data: https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src https: wss:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com https://s.ytimg.com; style-src 'unsafe-inline'; img-src data: https://i.ytimg.com; media-src https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src https: wss:; base-uri 'none'; form-action 'none'">
 <title>Birlikte İzle</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -82,6 +82,19 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
 @keyframes fad{to{opacity:1}}
 @keyframes wid{to{width:min(60vw,320px)}}
 @media (prefers-reduced-motion:reduce){#intro .t span,#intro .s{animation:none;opacity:1;transform:none;filter:none}#intro .ln{animation:none;width:200px}}
+.m{position:relative;touch-action:pan-y;min-width:64px}
+.tm{font-size:10.5px;opacity:.65;text-align:right;margin-top:3px;line-height:1}
+.qt{border-left:3px solid var(--ac);background:rgba(127,127,127,.18);border-radius:6px;padding:4px 8px;margin:2px 0 5px;font-size:13px;cursor:pointer;overflow:hidden}
+.m.me .qt{border-left-color:#fff;background:rgba(0,0,0,.2)}
+.qt b{display:block;font-size:11px;opacity:.85}
+.qt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.9}
+.rp{position:absolute;top:2px;right:4px;min-height:22px;width:22px;padding:0;border-radius:50%;background:rgba(127,127,127,.35);color:inherit;font-size:12px;display:none}
+@media(hover:hover){.m:hover .rp{display:inline-flex}}
+#rbar{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 8px;border-left:3px solid var(--ac);background:var(--bg);border-radius:8px;font-size:13px}
+#rbar div{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rbar button{min-height:30px;width:30px;padding:0}
+@keyframes fl{from{box-shadow:0 0 0 3px var(--ac)}to{box-shadow:0 0 0 3px transparent}}
+.m.fl{animation:fl 1.2s ease}
 </style>
 </head>
 <body>
@@ -100,7 +113,7 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
 
 <div class="grid">
   <section class="card">
-    <div class="line"><input id="url" placeholder="YouTube linkini yapıştır"><button id="bLoad">Oynat</button></div>
+    <div class="line"><input id="url" placeholder="Film/video linkini yapıştır (YouTube, Google, .mp4)"><button id="bLoad">Oynat</button></div>
     <div class="vid" id="vid"><div class="ph" id="phT"><div>Bir YouTube linki yapıştır<br><span class="mu">İkiniz de aynı anda izlersiniz</span></div></div><div id="shield"></div></div>
     <div class="ctl">
       <button class="alt guest-only" id="bMute">🔊 Ses açık</button>
@@ -112,6 +125,7 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
   <section class="card chat">
     <div id="log"><div class="m sys">Arkadaşın linke tıklayınca yazışabilirsiniz.</div></div>
     <div id="emo"></div>
+    <div id="rbar" hidden><div id="rtx"></div><button class="alt" id="rx" aria-label="Yanıtı iptal et">✕</button></div>
     <div class="msgrow"><button class="alt ib" id="bEmo" disabled>😊</button><button class="alt ib" id="bPic" disabled>📷</button><input id="msg" placeholder="Mesaj yaz..." disabled maxlength="1000"><button id="bSend" disabled>Gönder</button></div>
     <input type="file" id="file" accept="image/*" style="display:none">
   </section>
@@ -150,6 +164,8 @@ function showRetry(){if(!isHost)$('retryBar').hidden=false}
 $('bRetry').onclick=()=>location.reload();
 let lastVs='',hp=false,useNC=false,vready=false,vt=0,dur=0,seen=Date.now(),peer,conn=null,link='',curId=null,cur=0,playing=false,ytReady=false,mute=0,muted=false,full=false,pend=0,remoteDev=null;
 const okId=s=>typeof s==='string'&&/^[\w-]{11}$/.test(s);
+const okSrc=s=>okId(s)||(typeof s==='string'&&s.length<600&&/^https:\/\/[^\s"'<>]+\.(mp4|webm|ogv|m4v|mov)(\?[^\s"'<>]*)?$/i.test(s));
+const isUrl=s=>s.length>11;
 const okImg=d=>typeof d==='string'&&d.length<3e6&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d);
 
 /* cihaz bilgisi */
@@ -173,8 +189,31 @@ function status(t,on){$('st').textContent=t;$('dot').classList.toggle('on',!!on)
 function ui(on){$('msg').disabled=$('bSend').disabled=$('bPic').disabled=$('bEmo').disabled=!on}
 function add(el){$('log').appendChild(el);$('log').scrollTop=1e9}
 function log(t){const d=document.createElement('div');d.className='m sys';d.textContent=t;add(d)}
-function msg(h,mine,node){const d=document.createElement('div');d.className='m'+(mine?' me':'');
- const n=document.createElement('div');n.className='nm';n.append(nm(h));if(mine)n.append(' (sen)');d.append(n,node);add(d)}
+const mid=()=>Math.random().toString(36).slice(2,12);
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const okR=r=>r&&typeof r.i==='string'&&r.i.length<=20&&typeof r.s==='string'&&typeof r.h==='boolean'?{i:r.i,h:r.h,s:r.s.slice(0,100)}:null;
+const okTs=t=>typeof t==='number'&&Math.abs(Date.now()-t)<864e5?t:Date.now();
+let replyTo=null;
+function setReply(d){replyTo={i:d.dataset.id,h:d.dataset.h==='1',s:d.dataset.sn};
+ const x=$('rtx'),b=document.createElement('b');x.textContent='';b.append(nm(replyTo.h));x.append(b,' '+replyTo.s);$('rbar').hidden=false;$('msg').focus()}
+function clearReply(){replyTo=null;$('rbar').hidden=true}
+$('rx').onclick=clearReply;
+function jump(id){const e=$('log').querySelector('[data-id="'+String(id).replace(/["\\]/g,'')+'"]');
+ if(e){e.scrollIntoView({block:'center',behavior:'smooth'});e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')}}
+function swipe(d){let x0=0,y0=0,dx=0,on=false;
+ d.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;dx=0;on=true;d.style.transition='none'},{passive:true});
+ d.addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0];dx=t.clientX-x0;
+  if(Math.abs(t.clientY-y0)>Math.abs(dx)){on=false;d.style.transform='';return}
+  d.style.transform='translateX('+Math.max(0,Math.min(dx,70))+'px)'},{passive:true});
+ d.addEventListener('touchend',()=>{if(on&&dx>55)setReply(d);on=false;d.style.transition='transform .2s';d.style.transform='';setTimeout(()=>d.style.transition='',250)})}
+function msg(h,mine,node,o){o=o||{};const d=document.createElement('div');d.className='m'+(mine?' me':'');
+ d.dataset.id=o.id||mid();d.dataset.h=h?'1':'0';d.dataset.sn=String(o.sn||node.textContent||'').slice(0,100);
+ const n=document.createElement('div');n.className='nm';n.append(nm(h));if(mine)n.append(' (sen)');d.append(n);
+ if(o.r){const q=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span');q.className='qt';b.append(nm(o.r.h));t.textContent=o.r.s;q.append(b,t);q.onclick=()=>jump(o.r.i);d.append(q)}
+ d.append(node);
+ const tm=document.createElement('div');tm.className='tm';tm.textContent=hm(o.ts||Date.now());d.append(tm);
+ const rp=document.createElement('button');rp.className='rp';rp.textContent='↩';rp.title='Yanıtla';rp.onclick=()=>setReply(d);d.append(rp);
+ swipe(d);add(d)}
 function txt(t){const s=document.createElement('span');s.textContent=t;return s}
 function imgNode(src){const i=document.createElement('img');i.src=src;i.className='pic';i.alt='fotoğraf';
  i.onclick=()=>{$('lbi').src=src;$('lb').classList.add('on')};return i}
@@ -323,16 +362,16 @@ $('bNew').onclick=()=>{if(!confirm('Eski davet linki iptal olur ve bağlı olan 
  try{peer.destroy()}catch(e){}startHost(n);log('Yeni davet linki hazır, eskisi artık çalışmaz.')};
 
 /* yazışma, emoji, fotoğraf */
-function sendMsg(){const t=$('msg').value.trim().slice(0,1000);if(!t)return;
- if(!send({t:'chat',x:t})){log('Mesaj gönderilemedi: bağlantı yok');return}
- msg(isHost,true,txt(t));$('msg').value=''}
+function sendMsg(){const t=$('msg').value.trim().slice(0,1000);if(!t)return;const id=mid(),ts=Date.now(),r=replyTo;
+ if(!send({t:'chat',x:t,i:id,ts,r})){log('Mesaj gönderilemedi: bağlantı yok');return}
+ msg(isHost,true,txt(t),{id,ts,r});$('msg').value='';clearReply()}
 $('bSend').onclick=sendMsg;$('msg').onkeydown=e=>{if(e.key==='Enter')sendMsg()};
 '😀 😂 🤣 😍 🥰 😎 🤩 🥳 😅 😘 😉 😜 🤪 😋 😇 🤗 🤭 😆 🙌 👏 👍 💪 🤝 🎉 🎊 🎈 🍿 🎬 🎶 🔥 ✨ 💯 ❤️ 💖 🌟 🦄 🐱 🐶 🍕 🍦 😺'.split(' ').forEach(e=>{
  const b=document.createElement('button');b.textContent=e;b.onclick=()=>{$('msg').value+=e;$('msg').focus()};$('emo').appendChild(b)});
 $('bEmo').onclick=()=>$('emo').classList.toggle('on');
 $('bPic').onclick=()=>$('file').click();
-function sendImg(d){const id=Math.random().toString(36).slice(2,12),n=Math.ceil(d.length/30000);
- for(let i=0;i<n;i++)if(!send({t:'imgc',id,i,n,d:d.slice(i*30000,(i+1)*30000)}))return false;return true}
+function sendImg(d,id,ts,r){const n=Math.ceil(d.length/30000);
+ for(let i=0;i<n;i++)if(!send({t:'imgc',id,i,n,d:d.slice(i*30000,(i+1)*30000),ts,r}))return false;return true}
 async function shrink(f){if(!/^image\//.test(f.type)||f.size>20e6)throw 0;
  const im=new Image();
  const url=await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(f)});
@@ -343,7 +382,7 @@ async function shrink(f){if(!/^image\//.test(f.type)||f.size>20e6)throw 0;
  return c.toDataURL('image/jpeg',.8)}
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  if(!(conn&&conn.open))return log('Bağlı değilsin');
- try{const d=await shrink(f);if(d.length>2.8e6)throw 0;if(!sendImg(d))throw 0;msg(isHost,true,imgNode(d))}
+ try{const d=await shrink(f);if(d.length>2.8e6)throw 0;const id=mid(),ts=Date.now(),r=replyTo;if(!sendImg(d,id,ts,r))throw 0;msg(isHost,true,imgNode(d),{id,ts,r,sn:'📷 Fotoğraf'});clearReply()}
  catch(x){log('Fotoğraf gönderilemedi')}};
 
 /* ===== VİDEO (v9): YouTube'un resmi IFrame API'si ile baştan yazıldı =====
@@ -351,7 +390,24 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
    - Sude tarafı SESSİZ başlar (tarayıcılar sessiz otomatik oynatmaya izin verir), "Dokun: sesi aç" ile ses açılır.
    - 10 sn içinde hazır olmazsa otomatik olarak yedek adrese (youtube-nocookie) geçer.
    - Yiğit tek yetkili: oynat/duraklat/atlama ve 4 sn'lik zaman damgası Sude'ye gider, Sude kendini ona eşitler. */
-function vidId(u){const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u.trim())?u.trim():null)}
+function vidSrc(u){u=String(u||'').trim();const f=u.match(/https?:\/\/\S+/);if(f)u=f[0];
+ for(let k=0;k<4;k++){let o;try{o=new URL(u)}catch(e){break}
+  const g=/(^|\.)google\.[a-z.]+$/.test(o.hostname),q=o.searchParams.get('url')||o.searchParams.get('q');
+  if(g&&q&&/^https?:\/\//i.test(q))u=q;else if(g&&/^\/amp\/s\//.test(o.pathname))u='https://'+o.pathname.slice(7);else break}
+ u=u.replace(/^http:\/\//i,'https://');
+ const m=u.match(/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/|\/v\/|\/vi\/)([\w-]{11})(?![\w-])/);
+ if(m&&/youtu|ytimg/i.test(u))return m[1];
+ if(okSrc(u))return u;
+ return /^[\w-]{11}$/.test(u)?u:null}
+/* doğrudan video dosyası (.mp4/.webm): YouTube oynatıcısıyla aynı komutları taşıyan basit uyarlayıcı */
+function mkVid(slot,src,start,ev){const v=document.createElement('video');
+ v.src=src;v.controls=true;v.playsInline=true;v.preload='auto';v.muted=!isHost;v.style.cssText='width:100%;height:100%;background:#000';
+ slot.style.cssText='width:100%;height:100%';slot.appendChild(v);
+ v.onloadedmetadata=()=>{if(start)try{v.currentTime=start}catch(e){}ev.onReady()};
+ v.onplaying=()=>ev.onState(1);v.onpause=()=>ev.onState(2);v.onended=()=>ev.onState(0);v.onwaiting=()=>ev.onState(3);v.onerror=()=>ev.onError(2);
+ return{playVideo(){v.play().catch(()=>{})},pauseVideo(){v.pause()},seekTo(t){try{v.currentTime=t}catch(e){}},mute(){v.muted=true},unMute(){v.muted=false},
+  setVolume(x){v.volume=x/100},getCurrentTime:()=>v.currentTime||0,getDuration:()=>v.duration||0,isMuted:()=>v.muted,getIframe:()=>v,
+  destroy(){try{v.pause();v.removeAttribute('src');v.load();v.remove()}catch(e){}}}}
 const VST={'-1':'başlamadı','0':'bitti','1':'OYNUYOR','2':'duraklatıldı','3':'arabelleğe alınıyor','5':'hazır'};
 let yp=null,ytApiP=null,vgen=0,lastPoll=0,lastCur=0;
 
@@ -408,6 +464,7 @@ function load(id,start,play){
  $('vid').insertBefore(box,$('vid').firstChild);
  vs('video yükleniyor'+(useNC?' (yedek adres)':''));
  clearTimeout(vt);vt=setTimeout(()=>fail(gen,id,start,want),10000);
+if(isUrl(id)){yp=mkVid($('ytslot'),id,Math.floor(start||0),{onReady:()=>onReady(gen,want),onState:x=>onState(gen,x),onError:c=>onErr(gen,c)});return}
  ytApi().then(()=>{
   if(gen!==vgen)return;
   yp=new YT.Player('ytslot',{
@@ -444,7 +501,7 @@ function onErr(gen,c){
  vmsg(c===101||c===150?'Bu videonun sahibi başka sitede oynatmaya izin vermiyor (hata '+c+').':c===100?'Video bulunamadı (hata 100).':'Video oynatılamadı (hata '+c+').',true)}
 
 /* düğmeler */
-$('bLoad').onclick=()=>{const id=vidId($('url').value);if(!id)return alert('Geçerli bir YouTube linki değil');
+$('bLoad').onclick=()=>{const id=vidSrc($('url').value);if(!id)return alert('Geçerli bir video linki değil (YouTube, Google’dan kopyalanan link veya .mp4/.webm)');
  if(isHost){load(id,0,true);send({t:'load',id,time:0,p:true});log('Video açıldı')}
  else{if(send({t:'sug',id})){log('Öneri Yiğit’e gönderildi, kabul ederse oynayacak');$('url').value=''}else log('Bağlı değilsin')}};
 $('bFs').onclick=()=>{const v=$('vid'),f=yp&&yp.getIframe?yp.getIframe():null;
@@ -468,28 +525,28 @@ setInterval(()=>{if(isHost&&playing)sendSync(false)},4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!isHost&&ytReady)send({t:'ask'})});
 
 /* video önerisi (Kurucu onaylar) */
-function suggest(id){if(!okId(id)||pend>=5)return;pend++;
+function suggest(id){if(!okSrc(id)||pend>=5)return;pend++;
  const box=document.createElement('div'),im=document.createElement('img'),info=document.createElement('div'),row=document.createElement('div');
- im.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';im.className='pic';im.style.cursor='default';
- info.textContent='Bir video önerdi 🎬';row.className='row2';
+ if(!isUrl(id)){im.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';im.className='pic';im.style.cursor='default'}
+ info.textContent='Bir video önerdi 🎬'+(isUrl(id)?' ('+new URL(id).hostname+')':'');row.className='row2';
  const fin=s=>{pend--;row.textContent=s};
  const yes=document.createElement('button');yes.textContent='✓ Kabul et';
  yes.onclick=()=>{fin('✓ Kabul edildi');load(id,0,true);send({t:'load',id,time:0,p:true});send({t:'sugres',ok:true})};
  const no=document.createElement('button');no.className='alt';no.textContent='✕ Reddet';
  no.onclick=()=>{fin('✕ Reddedildi');send({t:'sugres',ok:false})};
- row.append(yes,no);box.append(im,info,row);msg(!isHost,false,box)}
+ row.append(yes,no);box.append(...(isUrl(id)?[]:[im]),info,row);msg(!isHost,false,box,{sn:'🎬 Video önerisi'})}
 
 /* gelen mesajlar: rol bazlı yetki */
 let asm={};
 function recv(m){
  if(!m||typeof m!=='object')return;seen=Date.now();const t=m.t;if(t==='p')return;
  if(t==='hi'){if(isHost){remoteDev=String(m.dev||'').slice(0,60);chips()}return}
- if(t==='chat'){msg(!isHost,false,txt(String(m.x||'').slice(0,1000)));return}
+ if(t==='chat'){msg(!isHost,false,txt(String(m.x||'').slice(0,1000)),{id:String(m.i||'').slice(0,20)||undefined,ts:okTs(m.ts),r:okR(m.r)});return}
  if(t==='imgc'){
   if(typeof m.id!=='string'||m.id.length>20||!(m.n>0&&m.n<=120)||!(m.i>=0&&m.i<m.n)||typeof m.d!=='string'||m.d.length>30000)return;
   if(Object.keys(asm).length>3)asm={};
   const a=asm[m.id]||(asm[m.id]={p:[],c:0});if(a.p[m.i]===undefined){a.p[m.i]=m.d;a.c++}
-  if(a.c===m.n){const d=a.p.join('');delete asm[m.id];if(okImg(d))msg(!isHost,false,imgNode(d))}
+  if(a.c===m.n){const d=a.p.join('');delete asm[m.id];if(okImg(d))msg(!isHost,false,imgNode(d),{id:m.id,ts:okTs(m.ts),r:okR(m.r),sn:'📷 Fotoğraf'})}
   return}
  if(isHost){ /* İzleyici sadece: ask, sug */
   if(t==='ask')sendSync(true);else if(t==='sug')suggest(m.id);else if(t==='vs')log('Sude’de video: '+String(m.s).slice(0,80))}
@@ -499,7 +556,7 @@ function recv(m){
    if(fullTries++<12){if(fullTries===1)log('Oda şu an dolu görünüyor. Eski bağlantın temizlenince otomatik girilecek.');
     setTimeout(()=>{full=false;if(guestRedial)guestRedial()},10000)}
    else{status('oda dolu');log('Bu davet linki başka biri tarafından kullanılıyor.')}}
-  else if(t==='load'&&okId(m.id)){if(m.id===curId&&yp){apply(()=>{if(Math.abs(cur-(+m.time||0))>2.5)cmd('seekTo',[+m.time||0,true]);cmd(m.p?'playVideo':'pauseVideo')})}else load(m.id,+m.time||0,!!m.p);log('Yiğit video açtı')}
+  else if(t==='load'&&okSrc(m.id)){if(m.id===curId&&yp){apply(()=>{if(Math.abs(cur-(+m.time||0))>2.5)cmd('seekTo',[+m.time||0,true]);cmd(m.p?'playVideo':'pauseVideo')})}else load(m.id,+m.time||0,!!m.p);log('Yiğit video açtı')}
   else if(t==='play')apply(()=>{if(Math.abs(cur-m.time)>1.5)cmd('seekTo',[+m.time||0,true]);cmd('playVideo')});
   else if(t==='pause')apply(()=>{cmd('pauseVideo');cmd('seekTo',[+m.time||0,true])});
   else if(t==='tick')apply(()=>{if(m.force||Math.abs(cur-m.time)>2.5)cmd('seekTo',[+m.time||0,true]);if(m.force||!!m.p!==playing)cmd(m.p?'playVideo':'pauseVideo')});
@@ -528,7 +585,7 @@ function frameColors(img){ /* kareden üst ve alt iki renk al */
 function hashPal(id){ /* kare okunamazsa: video koduna göre sabit, sakin bir palet */
  let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;
  return[0,1,2].map(k=>[hsl2rgb((h+k*47)%360,.42,.58),hsl2rgb((h+k*47+60)%360,.42,.58)])}
-function ambLoad(id){const my=++ambTok;kf=[];
+function ambLoad(id){const my=++ambTok;kf=[];if(isUrl(id)){kf=hashPal(id);ambTick();return}
  let left=3;const got=[null,null,null];
  const fin=()=>{if(my!==ambTok||--left)return;
   let list=got.filter(Boolean);
