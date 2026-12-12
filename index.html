@@ -34,6 +34,12 @@ input{width:100%;min-width:0;min-height:44px;background:var(--bg);color:var(--tx
 .line{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
 .msgrow{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px;margin-top:10px}
 .msgrow .ib{padding:0;width:44px}
+
+#adult{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+#adult .box{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:20px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#adult .tag{display:inline-block;font-size:28px;font-weight:800;color:var(--ac);border:3px solid var(--ac);border-radius:12px;padding:2px 14px;margin-bottom:10px}
+#adult p{margin:0 0 14px;font-size:15px}
+#adult .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row2{display:flex;gap:6px;margin-top:6px}.row2 button{min-height:34px;padding:0 10px;font-size:14px}
 .mu{color:var(--mu);font-size:14px}
 .note{margin:10px 0 0}
@@ -119,6 +125,7 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
 <div id="intro" role="img" aria-label="OP-N Digital Sunar"><div><div class="t"></div><div class="ln"></div><div class="s">Sunar</div></div></div>
 <div id="rpk" hidden></div>
 <button id="bGame" aria-label="Mini oyun" title="Mini oyun"><svg class="dn " viewBox="0 0 19 18" width="30" height="28" fill="currentColor" aria-hidden="true"><rect x="10" y="2" width="8" height="6"/><rect x="10" y="8" width="5" height="1"/><rect x="7" y="9" width="6" height="1"/><rect x="4" y="10" width="9" height="4"/><rect x="1" y="9" width="3" height="2"/><rect x="3" y="11" width="2" height="1"/><rect x="13" y="11" width="2" height="1"/><rect x="5" y="14" width="2" height="3"/><rect x="9" y="14" width="2" height="3"/><rect x="4" y="17" width="3" height="1"/><rect x="8" y="17" width="3" height="1"/><rect class="ey" x="14" y="3" width="1" height="1"/></svg><i id="gdot" hidden></i></button>
+<div id="adult" hidden role="dialog" aria-modal="true"><div class="box"><div class="tag">+18</div><p>Müstehcen, çıplak, şiddet içeren veya rahatsız edici fotoğraf gönderme. Sadece uygun görseller paylaş.</p><div class="acts"><button class="alt" id="adNo">Vazgeç</button><button id="adYes">Anladım, seç</button></div></div></div>
 <div id="gm" hidden><div class="gbox"><div class="gtop"><b style="display:inline-flex;align-items:center;gap:8px"><svg class="dn " viewBox="0 0 19 18" width="22" height="21" fill="currentColor" aria-hidden="true"><rect x="10" y="2" width="8" height="6"/><rect x="10" y="8" width="5" height="1"/><rect x="7" y="9" width="6" height="1"/><rect x="4" y="10" width="9" height="4"/><rect x="1" y="9" width="3" height="2"/><rect x="3" y="11" width="2" height="1"/><rect x="13" y="11" width="2" height="1"/><rect x="5" y="14" width="2" height="3"/><rect x="9" y="14" width="2" height="3"/><rect x="4" y="17" width="3" height="1"/><rect x="8" y="17" width="3" height="1"/><rect class="ey" x="14" y="3" width="1" height="1"/></svg>Dinozor</b><button class="alt" id="gx">✕ Kapat</button></div><div id="gsc"></div><canvas id="gc" width="600" height="160"></canvas><p class="mu" id="gh">Zıplamak için ekrana dokun veya Boşluk tuşuna bas. İkiniz aynı anda oynayabilirsiniz, skorlar canlı görünür.</p></div></div>
 <div id="lb"><img id="lbi" alt=""></div>
 <canvas id="rain" aria-hidden="true"></canvas>
@@ -151,7 +158,7 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
     <input type="file" id="file" accept="image/*" style="display:none">
   </section>
 </div>
-<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">✉️ Şikâyet bildir</a><span>OP-N Digital · v10</span></footer>
+<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">✉️ Şikâyet bildir</a><span>OP-N Digital · v11</span></footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -275,7 +282,7 @@ function rid(){const a=new Uint8Array(12);crypto.getRandomValues(a);return 'bi'+
 /* bağlantı */
 function send(o){if(conn&&conn.open){conn.send(o);return true}return false}
 function wire(c){
- const ok=()=>{if(conn!==c||full)return;seen=Date.now();$('retryBar').hidden=true;ui(true);status('bağlı',true);if(!isHost){send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v10 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'})}log('Bağlandınız! 🎉');chips();
+ const ok=()=>{if(conn!==c||full)return;seen=Date.now();$('retryBar').hidden=true;ui(true);status('bağlı',true);if(!isHost){send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v11 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'})}log('Bağlandınız! 🎉');chips();
   if(isHost&&curId)send({t:'load',id:curId,time:cur,p:playing})};
  c.on('open',ok);
  c.on('data',d=>{if(conn===c)recv(d)});
@@ -409,15 +416,40 @@ $('bNew').onclick=()=>{if(!confirm('Eski davet linki iptal olur ve bağlı olan 
  if(conn){try{conn.close()}catch(e){}conn=null}remoteDev=null;ui(false);chips();$('bCopy').disabled=true;
  try{peer.destroy()}catch(e){}startHost(n);log('Yeni davet linki hazır, eskisi artık çalışmaz.')};
 
+/* içerik filtresi: dini, siyasi, ırkçı kötü yorumlar */
+const MOD=(()=>{
+ const norm=t=>String(t).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c')
+  .replace(/0/g,'o').replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/[5$]/g,'s').replace(/@/g,'a').replace(/7/g,'t');
+ const SLUR=['zenci','cingene','gavur','kafir','dinsiz','imansiz','yobaz','ermeni dolu','suriyeli defol','arap defol','kurt defol','kurtler defol','yahudi domuz','yahudi pic','musluman terorist','islam terorist','kan temizli','soykirim','soy kirim','irkimiz ustun','irk ustun','beyaz irk','piclerini','piclerine','dinci','sapik din','dinsizler'];
+ const TOPIC=['islam','musluman','hristiyan','yahudi','musevi','alevi','sunni','sii','ateist','deist','namaz','oruc','imam','papaz','hahamin','cami','kilise','sinagog','allah','tanri','peygamber','kuran','incil','tevrat','laik','seriat','turban','tesettur','cemaat','tarikat','din','dini','dinler','kurt','turk','ermeni','laz','arap','siyahi','suriyeli','afgan','yabanci','multeci','japon','amerikali','rus','yunan','israil','filistin','akp','chp','mhp','hdp','dem','pkk','feto','erdogan','ataturk','kilicdaroglu','imamoglu','bahceli','demirtas','ozgur ozel','solcu','sagci','komunist','fasist','nazi','milliyetci','muhafazakar','hukumet','iktidar','muhalefet','secim','parti','cumhurbaskani','siyaset','siyasi','politika','siyasetci','vekil','belediye baskani',];
+ const NEG=['lanet','nefret','pis','sapik','aptal','salak','gerizekali','geri zekali','hain','terorist','ahmak','rezil','pislik','kansiz','oldur','oldurun','asin','asilsin','sikeyim','sikerim','amina','orospu','pic','ibne','serefsiz','alcak','haysiyetsiz','yalaka','kopek','domuz','hayvan','asagilik','mahvolsun','bitsin','temizleyin','defol','defolsun','istemiyoruz','cikar','gebersin','geber','kahrolsun','yok olsun','yok edin','yok edelim','kotu','berbat','rezalet','igrenc','faysiz','bok','boktan','cahil','gerici','soysuz','namussuz','ahlaksiz','cehennem','lanetli','kuduz','curuk','vatan hain'];
+ const toks=t=>norm(t).replace(/[^a-z ]+/g,' ').split(/\s+/).filter(Boolean);
+ const has=(tk,w)=>{const p=w.split(' ');
+  if(p.length>1){for(let i=0;i+p.length<=tk.length;i++)if(p.every((x,j)=>tk[i+j]===x||(x.length>=5&&tk[i+j].startsWith(x))))return true;return false}
+  return tk.some(x=>x===w||(w.length>=5&&x.startsWith(w)&&x.length<=w.length+4))};
+ return t=>{
+  const raw=norm(t).replace(/[^a-z ]+/g,'').replace(/(.)\1{2,}/g,'$1$1');
+  const sq=raw.replace(/ /g,'').replace(/(.)\1+/g,'$1');
+  const tk=toks(t);
+  for(const w of SLUR){const q=w.replace(/ /g,'').replace(/(.)\1+/g,'$1');
+   if(w.includes(' ')?sq.includes(q):(w.length>=5?sq.includes(q):has(tk,w)))return true}
+  return TOPIC.some(w=>has(tk,w))&&NEG.some(w=>has(tk,w));
+ }})();
+const BLOCKED='🚫 Dini, siyasi veya ırkçı kötü yorumlara izin verilmiyor';
 /* yazışma, emoji, fotoğraf */
-function sendMsg(){const t=$('msg').value.trim().slice(0,1000);if(!t)return;const id=mid(),ts=Date.now(),r=replyTo;
+function sendMsg(){const t=$('msg').value.trim().slice(0,1000);if(!t)return;
+ if(MOD(t)){log(BLOCKED);return}const id=mid(),ts=Date.now(),r=replyTo;
  if(!send({t:'chat',x:t,i:id,ts,r})){log('Mesaj gönderilemedi: bağlantı yok');return}
  msg(isHost,true,txt(t),{id,ts,r});$('msg').value='';clearReply()}
 $('bSend').onclick=sendMsg;$('msg').onkeydown=e=>{if(e.key==='Enter')sendMsg()};
 '😀 😂 🤣 😍 🥰 😎 🤩 🥳 😅 😘 😉 😜 🤪 😋 😇 🤗 🤭 😆 🙌 👏 👍 💪 🤝 🎉 🎊 🎈 🍿 🎬 🎶 🔥 ✨ 💯 ❤️ 💖 🌟 🦄 🐱 🐶 🍕 🍦 😺'.split(' ').forEach(e=>{
  const b=document.createElement('button');b.textContent=e;b.onclick=()=>{$('msg').value+=e;$('msg').focus()};$('emo').appendChild(b)});
 $('bEmo').onclick=()=>$('emo').classList.toggle('on');
-$('bPic').onclick=()=>$('file').click();
+$('bPic').onclick=()=>{$('adult').hidden=false};
+$('adNo').onclick=()=>{$('adult').hidden=true};
+$('adYes').onclick=()=>{$('adult').hidden=true;$('file').click()};
+$('adult').onclick=e=>{if(e.target.id==='adult')$('adult').hidden=true};
 function sendImg(d,id,ts,r){const n=Math.ceil(d.length/30000);
  for(let i=0;i<n;i++)if(!send({t:'imgc',id,i,n,d:d.slice(i*30000,(i+1)*30000),ts,r}))return false;return true}
 async function shrink(f){if(!/^image\//.test(f.type)||f.size>20e6)throw 0;
@@ -589,7 +621,7 @@ let asm={};
 function recv(m){
  if(!m||typeof m!=='object')return;seen=Date.now();const t=m.t;if(t==='p')return;
  if(t==='hi'){if(isHost){remoteDev=String(m.dev||'').slice(0,60);chips()}return}
- if(t==='chat'){msg(!isHost,false,txt(String(m.x||'').slice(0,1000)),{id:String(m.i||'').slice(0,20)||undefined,ts:okTs(m.ts),r:okR(m.r)});return}
+ if(t==='chat'){if(MOD(String(m.x||'').slice(0,1000))){log('🚫 Uygunsuz bir mesaj gizlendi');return}msg(!isHost,false,txt(String(m.x||'').slice(0,1000)),{id:String(m.i||'').slice(0,20)||undefined,ts:okTs(m.ts),r:okR(m.r)});return}
  if(t==='imgc'){
   if(typeof m.id!=='string'||m.id.length>20||!(m.n>0&&m.n<=120)||!(m.i>=0&&m.i<m.n)||typeof m.d!=='string'||m.d.length>30000)return;
   if(Object.keys(asm).length>3)asm={};
