@@ -40,6 +40,21 @@ input{width:100%;min-width:0;min-height:44px;background:var(--bg);color:var(--tx
 #adult .tag{display:inline-block;font-size:28px;font-weight:800;color:var(--ac);border:3px solid var(--ac);border-radius:12px;padding:2px 14px;margin-bottom:10px}
 #adult p{margin:0 0 14px;font-size:15px}
 #adult .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pv{position:fixed;inset:0;z-index:81;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+#pv .box{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:16px;max-width:360px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#pv .pimg{display:block;width:100%;max-height:42vh;object-fit:contain;border-radius:10px;background:rgba(127,127,127,.15);transition:filter .25s}
+#pv .pimg.bl{filter:blur(22px)}
+#pv .pw{overflow:hidden;border-radius:10px;margin-bottom:12px}
+#pv .tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+#pv .tg button{min-height:46px}
+#pv .tg button.sel{background:var(--ac);color:#fff;border-color:var(--ac)}
+#pv .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adw{position:relative;display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;cursor:pointer}
+.adw .pic{filter:blur(22px);transform:scale(1.1);cursor:pointer}
+.adw .adb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.6);background:rgba(0,0,0,.25);text-align:center;padding:6px}
+.adw .adb b{font-size:22px;border:2px solid #fff;border-radius:8px;padding:0 8px}
+.adw .adb span{font-size:12px;font-weight:600}
+.adw.on .pic{filter:none;transform:none;cursor:zoom-in}.adw.on .adb{display:none}
 .row2{display:flex;gap:6px;margin-top:6px}.row2 button{min-height:34px;padding:0 10px;font-size:14px}
 .mu{color:var(--mu);font-size:14px}
 .note{margin:10px 0 0}
@@ -126,6 +141,7 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
 <div id="rpk" hidden></div>
 <button id="bGame" aria-label="Mini oyun" title="Mini oyun"><svg class="dn " viewBox="0 0 19 18" width="30" height="28" fill="currentColor" aria-hidden="true"><rect x="10" y="2" width="8" height="6"/><rect x="10" y="8" width="5" height="1"/><rect x="7" y="9" width="6" height="1"/><rect x="4" y="10" width="9" height="4"/><rect x="1" y="9" width="3" height="2"/><rect x="3" y="11" width="2" height="1"/><rect x="13" y="11" width="2" height="1"/><rect x="5" y="14" width="2" height="3"/><rect x="9" y="14" width="2" height="3"/><rect x="4" y="17" width="3" height="1"/><rect x="8" y="17" width="3" height="1"/><rect class="ey" x="14" y="3" width="1" height="1"/></svg><i id="gdot" hidden></i></button>
 <div id="adult" hidden role="dialog" aria-modal="true"><div class="box"><div class="tag">+18</div><p>Müstehcen, çıplak, şiddet içeren veya rahatsız edici fotoğraf gönderme. Sadece uygun görseller paylaş.</p><div class="acts"><button class="alt" id="adNo">Vazgeç</button><button id="adYes">Anladım, seç</button></div></div></div>
+<div id="pv" hidden role="dialog" aria-modal="true"><div class="box"><div class="pw"><img id="pvi" class="pimg" alt="önizleme"></div><div class="tg"><button class="alt sel" id="pvOk">Uygun</button><button class="alt" id="pvAd">+18</button></div><div class="acts"><button class="alt" id="pvNo">İptal</button><button id="pvGo">Gönder</button></div></div></div>
 <div id="gm" hidden><div class="gbox"><div class="gtop"><b style="display:inline-flex;align-items:center;gap:8px"><svg class="dn " viewBox="0 0 19 18" width="22" height="21" fill="currentColor" aria-hidden="true"><rect x="10" y="2" width="8" height="6"/><rect x="10" y="8" width="5" height="1"/><rect x="7" y="9" width="6" height="1"/><rect x="4" y="10" width="9" height="4"/><rect x="1" y="9" width="3" height="2"/><rect x="3" y="11" width="2" height="1"/><rect x="13" y="11" width="2" height="1"/><rect x="5" y="14" width="2" height="3"/><rect x="9" y="14" width="2" height="3"/><rect x="4" y="17" width="3" height="1"/><rect x="8" y="17" width="3" height="1"/><rect class="ey" x="14" y="3" width="1" height="1"/></svg>Dinozor</b><button class="alt" id="gx">✕ Kapat</button></div><div id="gsc"></div><canvas id="gc" width="600" height="160"></canvas><p class="mu" id="gh">Zıplamak için ekrana dokun veya Boşluk tuşuna bas. İkiniz aynı anda oynayabilirsiniz, skorlar canlı görünür.</p></div></div>
 <div id="lb"><img id="lbi" alt=""></div>
 <canvas id="rain" aria-hidden="true"></canvas>
@@ -270,8 +286,12 @@ function msg(h,mine,node,o){o=o||{};const d=document.createElement('div');d.clas
  const rx=document.createElement('button');rx.className='rx2';rx.textContent='😊';rx.title='Tepki ver';rx.onclick=()=>rxOpen(d);d.append(rp,rx);
  swipe(d);lp(d);add(d);rxRender(d.dataset.id)}
 function txt(t){const s=document.createElement('span');s.textContent=t;return s}
-function imgNode(src){const i=document.createElement('img');i.src=src;i.className='pic';i.alt='fotoğraf';
- i.onclick=()=>{$('lbi').src=src;$('lb').classList.add('on')};return i}
+function imgNode(src,adult){const i=document.createElement('img');i.src=src;i.className='pic';i.alt='fotoğraf';
+ const open=()=>{$('lbi').src=src;$('lb').classList.add('on')};
+ if(!adult){i.onclick=open;return i}
+ const w=document.createElement('span');w.className='adw';const b=document.createElement('div');b.className='adb';
+ b.innerHTML='<b>+18</b><span>Görmek için dokun</span>';w.append(i,b);
+ w.onclick=()=>{if(!w.classList.contains('on'))w.classList.add('on');else open()};return w}
 $('lb').onclick=()=>$('lb').classList.remove('on');
 if(!isHost)$('phT').innerHTML='<div>Yiğit videoyu başlatır<br><span class="mu">Link yapıştırıp video önerebilirsin</span></div>';
 $('bLoad').textContent=isHost?'Oynat':'Öner';
@@ -450,8 +470,8 @@ $('bPic').onclick=()=>{$('adult').hidden=false};
 $('adNo').onclick=()=>{$('adult').hidden=true};
 $('adYes').onclick=()=>{$('adult').hidden=true;$('file').click()};
 $('adult').onclick=e=>{if(e.target.id==='adult')$('adult').hidden=true};
-function sendImg(d,id,ts,r){const n=Math.ceil(d.length/30000);
- for(let i=0;i<n;i++)if(!send({t:'imgc',id,i,n,d:d.slice(i*30000,(i+1)*30000),ts,r}))return false;return true}
+function sendImg(d,id,ts,r,ad){const n=Math.ceil(d.length/30000);
+ for(let i=0;i<n;i++)if(!send({t:'imgc',id,i,n,d:d.slice(i*30000,(i+1)*30000),ts,r,a:ad?1:0}))return false;return true}
 async function shrink(f){if(!/^image\//.test(f.type)||f.size>20e6)throw 0;
  const im=new Image();
  const url=await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(f)});
@@ -460,10 +480,18 @@ async function shrink(f){if(!/^image\//.test(f.type)||f.size>20e6)throw 0;
  c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
  return c.toDataURL('image/jpeg',.8)}
+let pvD=null,pvA=false;
+function pvSet(a){pvA=a;$('pvi').classList.toggle('bl',a);$('pvAd').classList.toggle('sel',a);$('pvOk').classList.toggle('sel',!a)}
+function pvClose(){$('pv').hidden=true;$('pvi').removeAttribute('src');pvD=null}
+$('pvOk').onclick=()=>pvSet(false);$('pvAd').onclick=()=>pvSet(true);$('pvNo').onclick=pvClose;
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  if(!(conn&&conn.open))return log('Bağlı değilsin');
- try{const d=await shrink(f);if(d.length>2.8e6)throw 0;const id=mid(),ts=Date.now(),r=replyTo;if(!sendImg(d,id,ts,r))throw 0;msg(isHost,true,imgNode(d),{id,ts,r,sn:'📷 Fotoğraf'});clearReply()}
- catch(x){log('Fotoğraf gönderilemedi')}};
+ try{const d=await shrink(f);if(d.length>2.8e6)throw 0;pvD=d;$('pvi').src=d;pvSet(false);$('pv').hidden=false}
+ catch(x){log('Fotoğraf hazırlanamadı')}};
+$('pvGo').onclick=()=>{const d=pvD,ad=pvA;if(!d)return;
+ if(!(conn&&conn.open)){pvClose();return log('Bağlı değilsin')}
+ try{const id=mid(),ts=Date.now(),r=replyTo;if(!sendImg(d,id,ts,r,ad))throw 0;msg(isHost,true,imgNode(d,ad),{id,ts,r,sn:'📷 Fotoğraf'});clearReply()}
+ catch(x){log('Fotoğraf gönderilemedi')}pvClose()};
 
 /* ===== VİDEO (v9): YouTube'un resmi IFrame API'si ile baştan yazıldı =====
    - Oynatıcı API'den oluşturulur (elle postMessage yok): hazır/oynuyor/hata olayları güvenilir gelir.
@@ -625,8 +653,8 @@ function recv(m){
  if(t==='imgc'){
   if(typeof m.id!=='string'||m.id.length>20||!(m.n>0&&m.n<=120)||!(m.i>=0&&m.i<m.n)||typeof m.d!=='string'||m.d.length>30000)return;
   if(Object.keys(asm).length>3)asm={};
-  const a=asm[m.id]||(asm[m.id]={p:[],c:0});if(a.p[m.i]===undefined){a.p[m.i]=m.d;a.c++}
-  if(a.c===m.n){const d=a.p.join('');delete asm[m.id];if(okImg(d))msg(!isHost,false,imgNode(d),{id:m.id,ts:okTs(m.ts),r:okR(m.r),sn:'📷 Fotoğraf'})}
+  const a=asm[m.id]||(asm[m.id]={p:[],c:0,a:0});if(m.a===1)a.a=1;if(a.p[m.i]===undefined){a.p[m.i]=m.d;a.c++}
+  if(a.c===m.n){const d=a.p.join('');delete asm[m.id];if(okImg(d))msg(!isHost,false,imgNode(d,a.a===1),{id:m.id,ts:okTs(m.ts),r:okR(m.r),sn:'📷 Fotoğraf'})}
   return}
  if(t==='gs'){gop(m);return}
  if(t==='rx'){rxGet(m);return}
