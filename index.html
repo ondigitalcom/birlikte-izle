@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com https://s.ytimg.com; style-src 'unsafe-inline'; img-src data: https://i.ytimg.com; media-src https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src https: wss:; base-uri 'none'; form-action 'none'">
 <title>Birlikte İzle</title>
-<meta name="theme-color" content="#ffe3ef" id="tc"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f5f2;--card:#fff;--tx:#1d1d1f;--mu:#6b6b70;--ac:#e5322d;--bd:#e2e0db;--you:#ecebe7;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -178,10 +178,6 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
 #ccol button.cw.sel{outline:3px solid var(--ac);outline-offset:2px}
 #cit i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
 .crow{display:flex;gap:8px}.crow button{flex:1}
-/* Sude'nin (davetli) ekranı: her yer pembe */
-body.guest{--bg:#ffe3ef;--card:#fff5fa;--tx:#4a1030;--mu:#a0527a;--ac:#e0368a;--bd:#f5b8d3;--you:#ffd0e4;color-scheme:light}
-body.guest #rpk button.on{background:rgba(224,54,138,.22)}
-body.guest #cst .cl{color:#4a1030}
 #spt{display:flex;gap:6px;margin-bottom:8px;align-items:center;flex-wrap:wrap}
 #spt button{min-height:38px;padding:0 12px;font-size:14px}
 #spt button:not(.sel){background:transparent;color:var(--tx);border:1px solid var(--bd)}
@@ -194,6 +190,53 @@ body.guest #cst .cl{color:#4a1030}
 .pim.sm .hd{display:none}.pim.out{transform:scale(1.7);opacity:0;pointer-events:none}
 #spr{text-align:center;border-radius:10px;padding:10px;background:var(--bg);border:2px solid var(--ac);font-weight:700;font-size:14px;margin-top:8px}
 #spr b{display:block;font-size:19px;margin-bottom:2px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:49}
+#gar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:16px;pointer-events:none;z-index:48;background:radial-gradient(circle at 12px 9px,#ff4b4b 0 4px,transparent 5px) 0 0/96px 16px repeat-x,radial-gradient(circle at 36px 9px,#ffd24a 0 4px,transparent 5px) 0 0/96px 16px repeat-x,radial-gradient(circle at 60px 9px,#3ddc84 0 4px,transparent 5px) 0 0/96px 16px repeat-x,radial-gradient(circle at 84px 9px,#4da3ff 0 4px,transparent 5px) 0 0/96px 16px repeat-x,linear-gradient(#4a4a4a,#4a4a4a) 0 3px/100% 2px no-repeat;filter:drop-shadow(0 0 4px rgba(255,255,255,.55));animation:twk 2.6s ease-in-out infinite alternate}
+@keyframes twk{from{opacity:1}to{opacity:.55}}
+body:not(.xmas) #snow,body:not(.xmas) #gar{display:none}
+body.xmas .wrap{padding-top:22px}
+body.xmas h1::after{content:" 🎄"}
+body.xmas footer>span::after{content:" · 🎄 Mutlu yıllar!"}
+@media (prefers-reduced-motion:reduce){#gar{animation:none}}
+/* ===== yasal metinler, bilgilendirme çubuğu, konum rızası ===== */
+.lgl{flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px}
+footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button.lk{flex:none;min-height:36px;background:none;color:var(--mu);border:0;padding:0 6px;font-weight:500;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;overflow:visible}
+button.il{display:inline;min-height:0;padding:0;font-size:inherit;font-weight:600;color:var(--ac);background:none;border:0;text-decoration:underline;text-underline-offset:2px;white-space:normal;overflow:visible}
+#lg{position:fixed;inset:0;z-index:93;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.lgb{width:min(720px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}
+.lgh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--bd)}
+.lgh b{font-size:17px;min-width:0}
+.lgh button{min-height:40px;flex:none}
+.lgt{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;border-bottom:1px solid var(--bd);scrollbar-width:none}
+.lgt::-webkit-scrollbar{display:none}
+.lgt button{flex:none;min-height:36px;font-size:13px;padding:0 12px;border-radius:999px}
+.lgt button:not(.sel){background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.lgc{overflow-y:auto;padding:2px 16px 20px;line-height:1.55;font-size:14.5px;overscroll-behavior:contain}
+.lgc h3{font-size:15.5px;margin:18px 0 6px}
+.lgc p{margin:6px 0}
+.lgc ul{margin:6px 0;padding-left:20px}
+.lgc li{margin:6px 0}
+.lgc a{color:var(--ac)}
+.lgc .ph{background:rgba(255,200,0,.4);color:inherit;border-radius:3px;padding:0 3px}
+.lgc .st{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0}
+.lgc .st span{min-width:0}
+.lgc .st small{display:block;color:var(--mu);font-size:12.5px}
+.lgc .st button{min-height:40px;font-size:14px;flex:none}
+.lgc .st button.dg{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+#cb{position:fixed;left:0;right:0;bottom:0;z-index:91;display:flex;justify-content:center;pointer-events:none;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+#cb .box{pointer-events:auto;width:min(620px,100%);background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.28)}
+#cb p{margin:0 0 10px;font-size:13.5px;line-height:1.5}
+#cb .acts,#lc .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#lc{position:fixed;inset:0;z-index:94;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+#lc .box{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:18px;max-width:380px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#lc h2{font-size:17px;margin:0 0 8px}
+#lc p{margin:0 0 10px;font-size:14px;line-height:1.5}
+#nd{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+#nd .box{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:18px;max-width:380px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#nd h2{font-size:17px;margin:0 0 8px}#nd p{margin:0 0 12px;font-size:14px;line-height:1.5}#nd input{margin-bottom:12px}
+#nd .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){#cb .acts button,#lc .acts button{font-size:14px;padding:0 8px}}
 </style>
 </head>
 <body>
@@ -205,13 +248,14 @@ body.guest #cst .cl{color:#4a1030}
 <div id="gm" hidden><div class="gbox"><div class="gtop"><div style="display:flex;align-items:center;gap:8px;min-width:0"><button class="alt" id="gback" hidden>‹ Oyunlar</button><b id="gtit">🎮 Mini oyunlar</b></div><button class="alt" id="gx">✕ Kapat</button></div><div id="gmenu"><button class="gcard" data-g="dino"><svg class="dn " viewBox="0 0 19 18" width="30" height="28" fill="currentColor" aria-hidden="true"><rect x="10" y="2" width="8" height="6"/><rect x="10" y="8" width="5" height="1"/><rect x="7" y="9" width="6" height="1"/><rect x="4" y="10" width="9" height="4"/><rect x="1" y="9" width="3" height="2"/><rect x="3" y="11" width="2" height="1"/><rect x="13" y="11" width="2" height="1"/><rect x="5" y="14" width="2" height="3"/><rect x="9" y="14" width="2" height="3"/><rect x="4" y="17" width="3" height="1"/><rect x="8" y="17" width="3" height="1"/><rect class="ey" x="14" y="3" width="1" height="1"/></svg><span>Dinozor<small id="gl_dino">Engelleri aş, skoru yarıştır</small></span></button><button class="gcard" data-g="hb"><span class="ge">⚽</span><span>Kafa Topu<small id="gl_hb">İlk 10 golü atan kazanır</small></span></button><button class="gcard" data-g="cat"><span class="ge">🐱</span><span>midlake<small id="gl_cat">Pembe &amp; mavi moda yarışması</small></span></button><button class="gcard" data-g="bb"><span class="ge">🏀</span><span>Basketbol<small id="gl_bb">45 saniyede en çok sayıyı at</small></span></button><button class="gcard" data-g="sp"><span class="ge">💅</span><span>Sivilce Temizliği<small id="gl_sp">Güzel el &amp; ayakları pırıl pırıl yap</small></span></button></div><div id="gdino" hidden><div id="gsc"></div><canvas id="gc" width="600" height="160"></canvas><p class="mu" id="gh">Zıplamak için ekrana dokun veya Boşluk tuşuna bas. İkiniz aynı anda oynayabilirsiniz, skorlar canlı görünür.</p></div><div id="ghb" hidden><canvas id="hc" width="1000" height="420"></canvas><div id="hctl"><div class="hg"><button data-k="l" aria-label="Sola">◀</button><button data-k="r" aria-label="Sağa">▶</button></div><div class="hg"><button data-k="j" aria-label="Zıpla">⤒</button><button data-k="k" aria-label="Vur">⚽</button></div></div><p class="mu" id="hinfo"></p></div><div id="gsp" hidden><div id="spt"><button id="spH" class="sel">🖐️ El</button><button id="spF">🦶 Ayak</button><span class="sw">💅 Oje <i id="spw"></i><i id="spw2" hidden></i></span></div><div id="spi"></div><div id="sps"></div><div id="spr" hidden></div><div class="crow" style="margin-top:8px"><button id="spn">🔄 Yeni tur (yeni oje)</button></div><p class="mu">Sivilcelere dokunup temizle. Sarı başlı olanlar iki dokunuş ister. Her turda oje rengi ve ten tonu değişir.</p></div><div id="gbb" hidden><div id="bbsc"></div><canvas id="bbc" width="600" height="340"></canvas><p class="mu">Ekranda geriye doğru sürükleyip bırak, top fırlasın. 45 saniyede en çok sayıyı yapan kazanır. İkiniz aynı anda oynayabilirsiniz, skorlar canlı görünür.</p></div><div id="gcat" hidden><div id="cth"><span id="cthn"></span><button class="alt" id="cnew">🔄 Yeni tur</button></div><div id="cst"></div><div id="csc"></div><div id="cres" hidden></div><div id="ctab"></div><div id="cit"></div><div id="ccol"></div><button id="cgo">🏁 Defileye çık!</button><div class="crow"><button class="alt" id="crnd">✨ Rastgele</button><button class="alt" id="crst">🧹 Sıfırla</button></div><div class="mu" id="cstat" style="text-align:center"></div></div></div></div>
 <div id="lb"><img id="lbi" alt=""></div>
 <canvas id="rain" aria-hidden="true"></canvas>
-<div id="welcome" class="toast" role="status"><img class="av" id="wimg" alt=""><span>Sude hoşgeldin! 🎉</span></div>
+<canvas id="snow" aria-hidden="true"></canvas><div id="gar" aria-hidden="true"></div>
+<div id="welcome" class="toast" role="status"><span id="wtxt">Hoş geldin! 🎉</span></div>
 <div class="wrap">
 <header class="top">
   <h1>🎬 Birlikte İzle</h1>
   <div class="pills"><span class="pill"><span class="dot" id="dot"></span><span id="st">hazırlanıyor...</span></span><span class="pill" id="wx">🌤️ hava durumu...</span></div>
 </header>
-<div class="bar two host-only"><button id="bCopy" disabled>🔗 Davet linkini kopyala</button><button class="alt" id="bNew" title="Eski linki iptal eder ve Sude’yi çıkarır">♻️ Yeni link</button></div>
+<div class="bar two host-only"><button id="bCopy" disabled>🔗 Davet linkini kopyala</button><button class="alt" id="bNew" title="Eski linki iptal eder ve bağlı kişiyi çıkarır">♻️ Yeni link</button></div>
 <div class="bar guest-only" id="retryBar" hidden><button id="bRetry">🔄 Tekrar bağlan</button></div>
 <div class="chips"><div class="chip" id="cH"></div><div class="chip" id="cG"></div></div>
 
@@ -224,7 +268,7 @@ body.guest #cst .cl{color:#4a1030}
       <button class="alt" id="bFs">⛶ Tam ekran</button>
       <button class="alt" id="bSync">⟳ Eşitle</button>
     </div>
-    <p class="mu note guest-only">Video Yiğit’le birlikte oynar. Video sessiz başlar; videodaki “Dokun: sesi aç” düğmesine bas. Link yapıştırıp öneri de gönderebilirsin.</p>
+    <p class="mu note guest-only">Video kurucuyla birlikte oynar. Video sessiz başlar; videodaki “Dokun: sesi aç” düğmesine bas. Link yapıştırıp öneri de gönderebilirsin.</p>
   </section>
   <section class="card chat">
     <div id="log"><div class="m sys">Arkadaşın linke tıklayınca yazışabilirsiniz.</div></div>
@@ -234,9 +278,13 @@ body.guest #cst .cl{color:#4a1030}
     <input type="file" id="file" accept="image/*" style="display:none">
   </section>
 </div>
-<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">✉️ Şikâyet bildir</a><span>OP-N Digital · v11</span></footer>
+<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">✉️ Şikâyet / içerik bildir</a><span>© 2026 OP-N Digital · v11</span><nav class="lgl" aria-label="Yasal metinler"><button class="lk" data-lg="aydinlatma">KVKK Aydınlatma</button><button class="lk" data-lg="gizlilik">Gizlilik</button><button class="lk" data-lg="cerez">Çerezler</button><button class="lk" data-lg="kosullar">Kullanım Koşulları</button><button class="lk" data-lg="tercih">Tercihlerim</button></nav></footer>
 </div>
 
+<div id="nd" hidden role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="box"><h2 id="ndT">👋 Adın ne?</h2><p>Hesap açmana gerek yok. Yazdığın ad sohbette ve oyunlarda görünür; yalnızca odadaki diğer kişiye gösterilir ve cihazında saklanır. Boş bırakırsan “Kurucu” veya “İzleyici” olarak görünürsün.</p><input id="ndIn" maxlength="20" autocomplete="nickname" placeholder="Adın veya takma adın"><div class="acts"><button class="alt" id="ndSkip">Şimdi değil</button><button id="ndOk">Kaydet</button></div></div></div>
+<div id="lg" hidden role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="lgb"><div class="lgh"><b id="lgT"></b><button class="alt" id="lgX" aria-label="Kapat">✕ Kapat</button></div><div class="lgt" id="lgt" role="tablist"></div><div class="lgc" id="lgC" tabindex="0"></div></div></div>
+<div id="lc" hidden role="dialog" aria-modal="true" aria-labelledby="lcT"><div class="box"><h2 id="lcT">📍 Konum izni (açık rıza)</h2><p>Hava durumunu ve yağmur efektini göstermek için cihazının yaklaşık konumu (yaklaşık 1 km hassasiyetle) Open-Meteo hava durumu servisine gönderilir. Konumun bizde saklanmaz. İzin vermezsen yalnızca hava durumu çalışmaz, diğer her şey aynen çalışır. İznini istediğin zaman <b>Tercihlerim</b> bölümünden geri alabilirsin.</p><p><button class="il" id="lcMore">Açık rıza metnini oku</button></p><div class="acts"><button class="alt" id="lcNo">Vazgeç</button><button id="lcYes">İzin veriyorum</button></div></div></div>
+<div id="cb" hidden role="region" aria-label="Bilgilendirme"><div class="box"><p>Birlikte İzle’yi kullanarak <button class="il" data-lg="kosullar">Kullanım Koşulları</button>’nı kabul etmiş olursun. Mesajların ve fotoğrafların bizim sunucumuzda saklanmaz; bağlantının kurulması için üçüncü taraf teknik servisler kullanılır (ayrıntılar: <button class="il" data-lg="aydinlatma">KVKK Aydınlatma Metni</button>). Reklam veya takip çerezi yoktur, konumun yalnızca sen izin verirsen kullanılır. <button class="il" data-lg="cerez">Çerez Politikası</button></p><div class="acts"><button class="alt" id="cbMore">Metinleri oku</button><button id="cbOk">Kabul ediyorum</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
@@ -244,10 +292,11 @@ const $=id=>document.getElementById(id);
 const room=(location.hash.match(/#r=([\w-]+)/)||[])[1];
 const isHost=!room;
 document.body.classList.add(isHost?'host':'guest');if(isHost){const t=document.getElementById('tc');if(t)t.remove()}
-const IMG='data:image/png;base64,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';
-function nm(h){const s=document.createElement('span');
- if(h){s.textContent='Yiğit 📿'}else{s.textContent='Sude ';const i=document.createElement('img');i.src=IMG;i.className='av';i.alt='';s.appendChild(i)}
- return s}
+const NAMES={h:'Kurucu',g:'İzleyici'};const N=h=>NAMES[h?'h':'g'];
+const cleanName=v=>String(v==null?'':v).replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
+let myName='';try{myName=cleanName(localStorage.getItem('bi_name'))}catch(e){}
+if(myName)NAMES[isHost?'h':'g']=myName;
+function nm(h){const s=document.createElement('span');s.textContent=N(h)+' '+(h?'🎬':'🍿');return s}
 const base=location.href.split('#')[0];
 const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},
  {urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'},
@@ -361,7 +410,7 @@ function imgNode(src,adult){const i=document.createElement('img');i.src=src;i.cl
  b.innerHTML='<b>+18</b><span>Görmek için dokun</span>';w.append(i,b);
  w.onclick=()=>{if(!w.classList.contains('on'))w.classList.add('on');else open()};return w}
 $('lb').onclick=()=>$('lb').classList.remove('on');
-if(!isHost)$('phT').innerHTML='<div>Yiğit videoyu başlatır<br><span class="mu">Link yapıştırıp video önerebilirsin</span></div>';
+if(!isHost)$('phT').innerHTML='<div>Kurucu videoyu başlatır<br><span class="mu">Link yapıştırıp video önerebilirsin</span></div>';
 $('bLoad').textContent=isHost?'Oynat':'Öner';
 
 /* rastgele, tahmin edilemez oda kodu */
@@ -370,19 +419,19 @@ function rid(){const a=new Uint8Array(12);crypto.getRandomValues(a);return 'bi'+
 /* bağlantı */
 function send(o){if(conn&&conn.open){conn.send(o);return true}return false}
 function wire(c){
- const ok=()=>{if(conn!==c||full)return;seen=Date.now();$('retryBar').hidden=true;ui(true);status('bağlı',true);if(!isHost){send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v11 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'})}log('Bağlandınız! 🎉');chips();
+ const ok=()=>{if(conn!==c||full)return;seen=Date.now();$('retryBar').hidden=true;ui(true);status('bağlı',true);send({t:'name',n:myName});if(!isHost){send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v11 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'})}log('Bağlandınız! 🎉');chips();
   if(isHost&&curId)send({t:'load',id:curId,time:cur,p:playing})};
  c.on('open',ok);
  c.on('data',d=>{if(conn===c)recv(d)});
  c.on('close',()=>{if(conn!==c)return;conn=null;remoteDev=null;ui(false);chips();
   if(isHost)lastLeft=Date.now();
   if(full){return}
-  if(isHost){status('Sude bekleniyor');log('Sude ayrıldı. Geri gelince otomatik bağlanacak.')}
-  else{status('Yiğit bekleniyor, yeniden bağlanılıyor...');log('Bağlantı koptu. Otomatik olarak yeniden bağlanılıyor...');if(guestRedial)guestRedial()}});
+  if(isHost){status(N(0)+' bekleniyor');log(N(0)+' ayrıldı. Geri gelince otomatik bağlanacak.')}
+  else{status(N(1)+' bekleniyor, yeniden bağlanılıyor...');log('Bağlantı koptu. Otomatik olarak yeniden bağlanılıyor...');if(guestRedial)guestRedial()}});
  c.on('error',()=>log('Bağlantı hatası'));
  if(c.open)ok();
  setTimeout(()=>{if(conn===c&&!c.open){try{c.close()}catch(e){}conn=null;
-  status(isHost?'Sude bekleniyor':'bağlantı kurulamadı');
+  status(isHost?N(0)+' bekleniyor':'bağlantı kurulamadı');
   if(!isHost){log('Bağlantı kurulamadı. Ağ engelliyor olabilir: Wi-Fi yerine mobil veriyle (veya tersini) dene.');showRetry()}}},c.mq?45000:20000)}
 
 /* YEDEK HAT: doğrudan bağlantı (WebRTC) kurulamazsa mesajlar herkese açık MQTT sunucuları üzerinden taşınır.
@@ -419,14 +468,14 @@ MqConn.prototype.rx=function(d){this.last=Date.now();
  if(d.k==='w'&&!this.open&&!this.host){this.open=true;this.emit('open')}
  else if(d.k==='m'&&this.open)this.emit('data',d.d);
  else if(d.k==='b'){this.silent=true;this.close()}};
-/* Sude tarafı */
+/* izleyici tarafı */
 function mqDial(){
  const mc=new MqConn();mc.tok=myTok;mc.sid=rid().slice(2,12);
  mqGet().then(c=>{if(mc.closed)return;mc.cl=c;const T='opn-bi/'+room,gt=T+'/g/'+myTok;mc.out=T+'/h';c.subscribe(gt);
   mc.hh=(topic,m)=>{if(topic!==gt)return;let d;try{d=JSON.parse(m.toString())}catch(e){return}if(d&&d.s===mc.sid)mc.rx(d)};mqH.push(mc.hh);
   const hello=()=>{if(mc.closed||mc.open)return;mc.pub({k:'h'});setTimeout(hello,2000)};hello()}).catch(()=>{});
  return mc}
-/* Yiğit tarafı */
+/* kurucu tarafı */
 let mqTopic=null,mqReg={},mqAccept=null,mqHostH=null;
 function mqHostStop(){if(mqHostH){const i=mqH.indexOf(mqHostH);if(i>=0)mqH.splice(i,1)}mqHostH=null;mqTopic=null;
  Object.values(mqReg).forEach(m=>{m.silent=true;try{m.close()}catch(e){}});mqReg={}}
@@ -449,7 +498,7 @@ function startHost(id,tries){
  tries=tries||0;hostId=id;
  link=base+'#r='+id;$('bCopy').disabled=false;
  peer=hasPeer?new Peer(id,{config:ICE}):NOPEER;
- peer.on('open',i=>{link=base+'#r='+i;$('bCopy').disabled=false;status(conn&&conn.open?'bağlı':'Sude bekleniyor')});
+ peer.on('open',i=>{link=base+'#r='+i;$('bCopy').disabled=false;status(conn&&conn.open?'bağlı':N(0)+' bekleniyor')});
  const accept=c=>{
   const tok=String((c.metadata&&c.metadata.tok)||'').slice(0,40),same=!!tok&&tok===guestTok;
   const reserved=!!guestTok&&!conn&&!same&&Date.now()-lastLeft<120000; /* ayrılan kişinin yeri 2 dk ayrılır */
@@ -482,9 +531,9 @@ function startGuest(){
   if(conn&&conn.mq)return;
   if(e.type==='peer-unavailable'){conn=null;
    if(++tries<=max){status('oda aranıyor... ('+tries+'/'+max+')');setTimeout(dial,3000)}
-   else{status('oda bulunamadı');log('Oda bulunamadı. Yiğit’in sayfası açık ve ekranı açık mı? Link yenilenmiş olabilir, yeni link iste.');showRetry()}}
+   else{status('oda bulunamadı');log('Oda bulunamadı. Kurucunun sayfası açık ve ekranı açık mı? Link yenilenmiş olabilir, yeni link iste.');showRetry()}}
   else{status('hata: '+why(e.type));showRetry()}})}
-/* telefon arka plana atılınca Yiğit’in odası kopmasın */
+/* telefon arka plana atılınca kurucunun odası kopmasın */
 let wl=null;async function lock(){try{if(isHost&&navigator.wakeLock&&!document.hidden)wl=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;lock();
  if(isHost&&peer){if(peer.destroyed)startHost(hostId);else if(peer.disconnected){try{peer.reconnect()}catch(e){}}}
@@ -499,7 +548,7 @@ else{let id=null;try{id=localStorage.getItem('bi_room')}catch(e){}
 $('bCopy').onclick=async()=>{
  try{await navigator.clipboard.writeText(link)}catch(e){const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
  $('bCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('bCopy').textContent='🔗 Davet linkini kopyala',2000)};
-$('bNew').onclick=()=>{if(!confirm('Eski davet linki iptal olur ve bağlı olan Sude çıkarılır. Devam?'))return;
+$('bNew').onclick=()=>{if(!confirm('Eski davet linki iptal olur ve bağlı olan kişi çıkarılır. Devam?'))return;
  guestTok=null;lastLeft=0;const n=rid();try{localStorage.setItem('bi_room',n)}catch(e){}
  if(conn){try{conn.close()}catch(e){}conn=null}remoteDev=null;ui(false);chips();$('bCopy').disabled=true;
  try{peer.destroy()}catch(e){}startHost(n);log('Yeni davet linki hazır, eskisi artık çalışmaz.')};
@@ -569,9 +618,9 @@ $('pvGo').onclick=()=>{const d=pvD,ad=pvA;if(!d)return;
 
 /* ===== VİDEO (v9): YouTube'un resmi IFrame API'si ile baştan yazıldı =====
    - Oynatıcı API'den oluşturulur (elle postMessage yok): hazır/oynuyor/hata olayları güvenilir gelir.
-   - Sude tarafı SESSİZ başlar (tarayıcılar sessiz otomatik oynatmaya izin verir), "Dokun: sesi aç" ile ses açılır.
+   - izleyici tarafı SESSİZ başlar (tarayıcılar sessiz otomatik oynatmaya izin verir), "Dokun: sesi aç" ile ses açılır.
    - 10 sn içinde hazır olmazsa otomatik olarak yedek adrese (youtube-nocookie) geçer.
-   - Yiğit tek yetkili: oynat/duraklat/atlama ve 4 sn'lik zaman damgası Sude'ye gider, Sude kendini ona eşitler. */
+   - kurucu tek yetkili: oynat/duraklat/atlama ve 4 sn'lik zaman damgası izleyiciye gider, izleyici kendini ona eşitler. */
 function vidSrc(u){u=String(u||'').trim();const f=u.match(/https?:\/\/\S+/);if(f)u=f[0];
  for(let k=0;k<4;k++){let o;try{o=new URL(u)}catch(e){break}
   const g=/(^|\.)google\.[a-z.]+$/.test(o.hostname),q=o.searchParams.get('url')||o.searchParams.get('q');
@@ -685,7 +734,7 @@ function onErr(gen,c){
 /* düğmeler */
 $('bLoad').onclick=()=>{const id=vidSrc($('url').value);if(!id)return alert('Geçerli bir video linki değil (YouTube, Google’dan kopyalanan link veya .mp4/.webm)');
  if(isHost){load(id,0,true);send({t:'load',id,time:0,p:true});log('Video açıldı')}
- else{if(send({t:'sug',id})){log('Öneri Yiğit’e gönderildi, kabul ederse oynayacak');$('url').value=''}else log('Bağlı değilsin')}};
+ else{if(send({t:'sug',id})){log('Öneri gönderildi, '+N(1)+' kabul ederse oynayacak');$('url').value=''}else log('Bağlı değilsin')}};
 $('bFs').onclick=()=>{const v=$('vid'),f=yp&&yp.getIframe?yp.getIframe():null;
  const fn=v.requestFullscreen||v.webkitRequestFullscreen;
  if(fn)fn.call(v);else if(f&&(f.requestFullscreen||f.webkitRequestFullscreen))(f.requestFullscreen||f.webkitRequestFullscreen).call(f)};
@@ -693,7 +742,7 @@ $('bMute').onclick=()=>{if(muted)guestUnmute();else{muted=true;cmd('mute');setMu
 function sendSync(force){send({t:'tick',time:cur,p:playing,force:!!force})}
 $('bSync').onclick=()=>{if(isHost)sendSync(true);else send({t:'ask'})};
 
-/* her yarım saniyede: süre, sessiz durumu, Yiğit'in ileri/geri atlaması */
+/* her yarım saniyede: süre, sessiz durumu, kurucunun ileri/geri atlaması */
 setInterval(()=>{
  if(!yp||!ytReady)return;
  const t=P('getCurrentTime');if(typeof t==='number'&&!isNaN(t))cur=t;
@@ -703,7 +752,7 @@ setInterval(()=>{
  if(isHost&&playing&&lastPoll&&now>mute&&Math.abs(cur-(lastCur+dt))>2.2)sendSync(true);
  lastPoll=now;lastCur=cur},500);
 setInterval(()=>{if(isHost&&playing)sendSync(false)},4000);
-/* Sude sayfaya geri dönünce Yiğit'e eşitle */
+/* izleyici sayfaya geri dönünce kurucuya eşitle */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!isHost&&ytReady)send({t:'ask'})});
 
 /* video önerisi (Kurucu onaylar) */
@@ -722,7 +771,8 @@ function suggest(id){if(!okSrc(id)||pend>=5)return;pend++;
 let asm={};
 function recv(m){
  if(!m||typeof m!=='object')return;seen=Date.now();const t=m.t;if(t==='p')return;
- if(t==='hi'){if(isHost){remoteDev=String(m.dev||'').slice(0,60);chips()}return}
+ if(t==='name'){NAMES[isHost?'g':'h']=cleanName(m.n)||(isHost?'İzleyici':'Kurucu');chips();return}
+  if(t==='hi'){if(isHost){remoteDev=String(m.dev||'').slice(0,60);chips();send({t:'name',n:myName})}return}
  if(t==='chat'){if(MOD(String(m.x||'').slice(0,1000))){log('🚫 Uygunsuz bir mesaj gizlendi');return}msg(!isHost,false,txt(String(m.x||'').slice(0,1000)),{id:String(m.i||'').slice(0,20)||undefined,ts:okTs(m.ts),r:okR(m.r),tx:1});return}
  if(t==='imgc'){
   if(typeof m.id!=='string'||m.id.length>20||!(m.n>0&&m.n<=120)||!(m.i>=0&&m.i<m.n)||typeof m.d!=='string'||m.d.length>30000)return;
@@ -740,18 +790,18 @@ function recv(m){
  if(t==='gs'){gop(m);return}
  if(t==='rx'){rxGet(m);return}
  if(isHost){ /* İzleyici sadece: ask, sug */
-  if(t==='ask')sendSync(true);else if(t==='sug')suggest(m.id);else if(t==='vs')log('Sude’de video: '+String(m.s).slice(0,80))}
+  if(t==='ask')sendSync(true);else if(t==='sug')suggest(m.id);else if(t==='vs')log(N(0)+' · video: '+String(m.s).slice(0,80))}
  else{ /* Kurucudan gelen komutlar */
   if(t==='play')hp=true;else if(t==='pause')hp=false;else if(t==='tick'||t==='load')hp=!!m.p;
   if(t==='full'){full=true;ui(false);status('oda dolu görünüyor, tekrar deneniyor...');
    if(fullTries++<12){if(fullTries===1)log('Oda şu an dolu görünüyor. Eski bağlantın temizlenince otomatik girilecek.');
     setTimeout(()=>{full=false;if(guestRedial)guestRedial()},10000)}
    else{status('oda dolu');log('Bu davet linki başka biri tarafından kullanılıyor.')}}
-  else if(t==='load'&&okSrc(m.id)){if(m.id===curId&&yp){apply(()=>{if(Math.abs(cur-(+m.time||0))>2.5)cmd('seekTo',[+m.time||0,true]);cmd(m.p?'playVideo':'pauseVideo')})}else load(m.id,+m.time||0,!!m.p);log('Yiğit video açtı')}
+  else if(t==='load'&&okSrc(m.id)){if(m.id===curId&&yp){apply(()=>{if(Math.abs(cur-(+m.time||0))>2.5)cmd('seekTo',[+m.time||0,true]);cmd(m.p?'playVideo':'pauseVideo')})}else load(m.id,+m.time||0,!!m.p);log(N(1)+' video açtı')}
   else if(t==='play')apply(()=>{if(Math.abs(cur-m.time)>1.5)cmd('seekTo',[+m.time||0,true]);cmd('playVideo')});
   else if(t==='pause')apply(()=>{cmd('pauseVideo');cmd('seekTo',[+m.time||0,true])});
   else if(t==='tick')apply(()=>{if(m.force||Math.abs(cur-m.time)>2.5)cmd('seekTo',[+m.time||0,true]);if(m.force||!!m.p!==playing)cmd(m.p?'playVideo':'pauseVideo')});
-  else if(t==='sugres')log(m.ok?'Yiğit önerini kabul etti ✓':'Yiğit önerini kabul etmedi')}}
+  else if(t==='sugres')log(m.ok?N(1)+' önerini kabul etti ✓':N(1)+' önerini kabul etmedi')}}
 
 /* bağlantı canlılık kontrolü */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t0=Date.now();
@@ -838,9 +888,9 @@ function gframe(t){graf=requestAnimationFrame(gframe);const dt=Math.min(.05,(t-g
 let gsel=null;
 function gShow(n){gsel=n;$('gmenu').hidden=n!=='menu';$('gdino').hidden=n!=='dino';$('ghb').hidden=n!=='hb';$('gcat').hidden=n!=='cat';$('gbb').hidden=n!=='bb';$('gsp').hidden=n!=='sp';$('gback').hidden=n==='menu';
  $('gtit').textContent=n==='dino'?'Dinozor':n==='hb'?'Kafa Topu':n==='cat'?'midlake':n==='bb'?'Basketbol':n==='sp'?'Sivilce Temizliği':'🎮 Mini oyunlar';if(n==='menu')glabels()}
-function glabels(){const w=isHost?'Sude':'Yiğit';
+function glabels(){const w=N(!isHost);
  [['dino',G.op.on,'Engelleri aş, skoru yarıştır'],['hb',hbOn(),'İlk 10 golü atan kazanır'],['cat',catOn(),'Pembe & mavi moda yarışması'],['bb',BB.op.on,'45 saniyede en çok sayıyı at'],['sp',0,'Güzel el & ayakları pırıl pırıl yap']].forEach(([k,on,d])=>{const e=$('gl_'+k);e.textContent=on?w+' oyunda · katıl!':d;e.className=on?'on':''})}
-function gdotUp(){const on=G.op.on||hbOn()||catOn()||BB.op.on;$('gdot').hidden=!on;$('bGame').title='Mini oyun'+(on?' · '+(isHost?'Sude':'Yiğit')+' oyunda':'')}
+function gdotUp(){const on=G.op.on||hbOn()||catOn()||BB.op.on;$('gdot').hidden=!on;$('bGame').title='Mini oyun'+(on?' · '+N(!isHost)+' oyunda':'')}
 function gstartDino(){gShow('dino');G.me.on=1;greset();gscore();gsend();glast=performance.now();cancelAnimationFrame(graf);graf=requestAnimationFrame(gframe)}
 function gstopDino(){cancelAnimationFrame(graf);G.run=0;G.me.on=0;G.me.s=0;gsend()}
 function gstop(){if(gsel==='dino')gstopDino();else if(gsel==='hb')hbStop();else if(gsel==='cat')catStop();else if(gsel==='bb')bbStop();else if(gsel==='sp')spStop()}
@@ -860,7 +910,7 @@ function gop(m){const n=v=>Math.max(0,Math.min(99999999,Math.floor(+v)||0));
  gdotUp();
  if(!$('gm').hidden)gscore()}
 
-/* ===== MİNİ OYUN: Kafa Topu (Yiğit sol, Sude sağ; karşı yoksa bilgisayar) ===== */
+/* ===== MİNİ OYUN: Kafa Topu (kurucu sol, izleyici sağ; karşı yoksa bilgisayar) ===== */
 const HW=1000,HH=420,HG=390,HR=30,HBR=16,HGW=50,HGT=290,HFY=HG-HR-10,HWIN=10;
 const hcv=$('hc'),hx=hcv.getContext('2d');
 const hnew=()=>({p:[{x:170,y:HFY,vx:0,vy:0,kc:0,kk:0,kh:0},{x:830,y:HFY,vx:0,vy:0,kc:0,kk:0,kh:0}],b:{x:500,y:200,vx:0,vy:0},s:[0,0],ph:'play',pt:0});
@@ -928,9 +978,9 @@ function hdraw(v,mi){const c=hx;c.clearRect(0,0,HW,HH);c.textBaseline='middle';
   c.clip();c.fillStyle='#e5322d';c.fillRect(tx,ty,tw/2,5);c.fillStyle='#2d7be5';c.fillRect(tx+tw/2,ty,tw/2,5);
   c.fillStyle=gcol;c.globalAlpha=.3;c.fillRect(tx+tw/2-1,ty+5,2,th-5);c.fillRect(tx,ty+25,tw,1);c.globalAlpha=1;
   c.textAlign='center';c.font='600 14px system-ui,sans-serif';c.fillStyle=gcol;
-  c.fillText('Yiğit',tx+tw/4,ty+16);c.fillText('Sude',tx+tw*3/4,ty+16);
+  c.fillText(N(1),tx+tw/4,ty+16);c.fillText(N(0),tx+tw*3/4,ty+16);
   c.font='bold 26px system-ui,sans-serif';c.fillText(String(v.s[0]),tx+tw/4,ty+42);c.fillText(String(v.s[1]),tx+tw*3/4,ty+42);c.restore()}
- if(v.ph!=='play'){c.font='bold 40px system-ui,sans-serif';c.fillText(v.ph==='goal'?'GOL!':(v.s[0]>v.s[1]?'Yiğit':'Sude')+' kazandı! 🏆',HW/2,170)}}
+ if(v.ph!=='play'){c.font='bold 40px system-ui,sans-serif';c.fillText(v.ph==='goal'?'GOL!':N(v.s[0]>v.s[1])+' kazandı! 🏆',HW/2,170)}}
 function hframe(t){hraf=requestAnimationFrame(hframe);const dt=Math.min(.05,(t-hlast)/1000||0);hlast=t;
  const auth=hbAuth(),mi=isHost?0:1,oi=1-mi;let v=HB.S;
  if(auth){HB.in[mi]=HB.me;
@@ -943,7 +993,7 @@ function hframe(t){hraf=requestAnimationFrame(hframe);const dt=Math.min(.05,(t-h
   for(let i=0;i<2;i++){L(D.p[i],'x',S.p[i].x);L(D.p[i],'y',S.p[i].y);D.p[i].kk=S.p[i].kk}
   L(D.b,'x',S.b.x);L(D.b,'y',S.b.y);D.s=S.s;D.ph=S.ph;v=D;hsendIn(false)}
  hdraw(v,mi)}
-function hinfo(){const w=isHost?'Sude':'Yiğit',cpu=hbAuth()&&(!isHost||!hbOn());
+function hinfo(){const w=N(!isHost),cpu=hbAuth()&&(!isHost||!hbOn());
  $('hinfo').textContent=(isHost?(hbOn()?w+' ile karşı karşıyasınız. ':'Bilgisayara karşı oynuyorsun, '+w+' oyuna girince otomatik katılır. '):(hbOn()?w+' ile karşı karşıyasınız. ':'Bilgisayara karşı oynuyorsun, '+w+' oyuna girince otomatik katılır. '))+'Ok tuşları + Boşluk veya ekran düğmeleri. İlk 10 gol kazanır.'}
 function hbStart(){gShow('hb');HB.S=hnew();HB.D=hnew();Object.assign(HB.me,{l:0,r:0,j:0,k:0});HB.seen=hbOn()?HB.seen:0;
  send({t:'hbp'});hinfo();hlast=performance.now();cancelAnimationFrame(hraf);hraf=requestAnimationFrame(hframe);
@@ -1177,7 +1227,7 @@ function cscore(o){let n=0,p=0,b=0;for(const k in o)if(o[k]){n++;if(o[k][1]==='p
 const cmsg=v=>v>=100?'Defile yıldızı 🌟':v>=70?'Harika görünüyor 💖':v>=40?'Fena değil 😺':'Biraz daha süsle 🎀';
 function crender(){if(gsel!=='cat')return;
  const T=CTH[CAT.th];$('cthn').textContent='Tema: '+T.n+' — '+T.d;
- const my=cscore(CAT.o),po=catOn()&&CAT.po?CAT.po:null,ps=po?cscore(po):-1,w=isHost?'Sude':'Yiğit';
+ const my=cscore(CAT.o),po=catOn()&&CAT.po?CAT.po:null,ps=po?cscore(po):-1,w=N(!isHost);
  const crown=(a,b)=>a>b?' 👑':'';
  $('cst').innerHTML='<div class="cf">'+csvg(CAT.o)+'<div class="cl">Sen · '+my+crown(my,ps)+(CAT.sub!==null?' ✅':'')+'</div></div>'+(po?'<div class="cf sm">'+csvg(po)+'<div class="cl">'+w+' · '+ps+crown(ps,my)+(CAT.ps!==null?' ✅':'')+'</div></div>':'');
  $('csc').textContent='Puan: '+my+' / 120 · '+cmsg(my);
@@ -1210,7 +1260,7 @@ const cn=o=>o.filter(Boolean).length;
 const ctitle=w=>w>=15?'Moda İkonu 👑':w>=7?'Stil Uzmanı 💎':w>=3?'Moda Meraklısı 🌸':'Çırak 🧵';
 function cstats(){$('cstat').textContent='🏅 '+ctitle(CAT.wins)+' · '+CAT.wins+' galibiyet · en iyi '+CAT.best}
 function cresult(){const el=$('cres');if(CAT.sub===null){el.hidden=true;return}
- const my=CAT.sub,w=isHost?'Sude':'Yiğit';let h,d,win=null;
+ const my=CAT.sub,w=N(!isHost);let h,d,win=null;
  if(catOn()){
   if(CAT.ps===null){h='⏳ Bekleniyor';d=w+' defileye çıkınca sonuç belli olacak. Sen '+my+' puan aldın.'}
   else if(my>CAT.ps){h='🏆 Kazandın!';d=my+' – '+CAT.ps+' ile '+w+'’yi geçtin.';win=1}
@@ -1282,13 +1332,13 @@ function wxStart(){
  WX.textContent='🌤️ hava durumu...';
  navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2)];wxLoad()},
   ()=>{WX.textContent='🌤️ Hava için konum izni ver';WX.style.cursor='pointer'},{timeout:12000,maximumAge:600000})}
-WX.onclick=()=>{if(!pos)wxStart()};
+WX.onclick=()=>{if(pos)return;if(window.legalHasLoc&&window.legalHasLoc())wxStart();else if(window.legalAskLoc)window.legalAskLoc()};
 setInterval(wxLoad,15*60*1000);
-setTimeout(wxStart,3700);
+setTimeout(()=>{if(window.legalHasLoc&&window.legalHasLoc())wxStart();else{WX.textContent='🌤️ Hava için konum izni ver';WX.style.cursor='pointer'}},3700);
 
-/* hoşgeldin mesajı: sadece Sude’de */
+/* hoşgeldin mesajı: sadece izleyicide */
 if(isHost)$('welcome').remove();
-else{$('wimg').src=IMG;let wt,away=0;
+else{$('wtxt').textContent=(myName?'Hoş geldin '+myName:'Hoş geldin')+'! 🎉';let wt,away=0;
  const hello=()=>{$('welcome').classList.add('on');clearTimeout(wt);wt=setTimeout(()=>$('welcome').classList.remove('on'),4800)};
  setTimeout(hello,3900);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>30000){away=0;hello()}})}
@@ -1299,6 +1349,275 @@ else{$('wimg').src=IMG;let wt,away=0;
  'OP-N Digital'.split('').forEach(c=>{const s=document.createElement('span');s.textContent=c===' '?'\u00a0':c;s.style.setProperty('--i',i++);t.appendChild(s)});
  const done=()=>el.classList.add('out');
  setTimeout(done,3600);el.onclick=done;setTimeout(()=>el.remove(),4800);
+})();
+</script>
+<script>
+/* ===== YASAL METİNLER · KVKK · ÇEREZ · KONUM RIZASI ===== */
+(function(){
+/* BURAYI DOLDUR: yalnızca bu 3 sarı alan senin bilgilerinle değiştirilmeli */
+const LEGAL={
+ sorumlu:'OP-N Digital',
+ unvan:'[yasal ünvanınızı veya ad-soyadınızı yazın]',
+ adres:'[açık adresinizi yazın]',
+ mail:'opancial@icloud.com',
+ tarih:'15 Aralık 2026',
+ ver:'2026-12-15'
+};
+const ph=s=>'<mark class="ph">'+s+'</mark>';
+const MAIL='<a href="mailto:'+LEGAL.mail+'">'+LEGAL.mail+'</a>';
+const VS=LEGAL.sorumlu+' '+ph(LEGAL.unvan);
+const ADR=ph(LEGAL.adres);
+const KEY='bi_consent';
+let mem={};
+function rd(){try{const o=JSON.parse(localStorage.getItem(KEY));return o&&typeof o==='object'?o:{}}catch(e){return mem}}
+let C=rd();
+function save(){C.v=LEGAL.ver;mem=C;try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}}
+const hasTerms=()=>C.v===LEGAL.ver&&!!C.t;
+const hasLoc=()=>!!C.loc;
+const fd=t=>t?new Date(t).toLocaleString('tr-TR',{dateStyle:'medium',timeStyle:'short'}):'';
+
+const DOCS={
+aydinlatma:{tab:'Aydınlatma',title:'KVKK Aydınlatma Metni',html:()=>`
+<p class="mu">6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m.10 uyarınca hazırlanmıştır. Son güncelleme: ${LEGAL.tarih}.</p>
+<h3>1. Veri sorumlusu</h3>
+<p>${VS}, ${ADR}. İletişim: ${MAIL}</p>
+<h3>2. Hangi veriler, hangi amaçla ve hangi sebeple işlenir?</h3>
+<ul>
+<li><b>Adın veya takma adın.</b> Hesap açılmadığı için istersen bir ad girersin. Amaç: sohbette ve oyunlarda kim olduğunun görünmesi. Sebep: açık rıza (m.5/1); istediğin zaman değiştirip silebilirsin. Ad cihazında saklanır ve odadaki diğer kişiye gönderilir; bizim sunucumuza gönderilmez.</li>
+<li><b>Sohbet mesajları, tepkiler ve paylaşılan fotoğraflar.</b> Amaç: odadaki iki kişinin yazışabilmesi. Sebep: hizmetin sunulması (sözleşmenin ifası, m.5/2-c). Bunlar bir sunucuda saklanmaz; oturum boyunca cihazlarının belleğinde durur, sayfa kapanınca silinir.</li>
+<li><b>Oda kodu ve bağlantı belirteci.</b> Amaç: davet edilen kişinin odaya girmesi ve yetkisiz kişilerin engellenmesi. Sebep: sözleşmenin ifası ve meşru menfaat (güvenlik, m.5/2-f).</li>
+<li><b>Cihaz ve tarayıcı bilgisi</b> (cihaz modeli, tarayıcı türü gibi). Amaç: bağlantı sorunlarının çözülmesi. Odadaki diğer kişiye de gösterilir. Sebep: meşru menfaat.</li>
+<li><b>İzleme bilgisi.</b> Yapıştırdığın video linki, oynat/duraklat komutları ve oynatma süresi. Amaç: videonun iki cihazda eş zamanlı oynaması. Sebep: sözleşmenin ifası.</li>
+<li><b>Mini oyun skorları ve seçimleri.</b> Cihazında saklanır; oyun sırasında odadaki diğer kişiyle canlı paylaşılır.</li>
+<li><b>Yaklaşık konum</b> (yalnızca izin verirsen). Amaç: hava durumu ve yağmur efekti. Sebep: açık rıza (m.5/1). Ayrıntı için <button class="il" data-lg="riza">Açık Rıza Metni</button>.</li>
+<li><b>IP adresi.</b> Bağlantıyı kuran teknik servisler (aşağıda) IP adresini görür. Sebep: hizmetin sunulması ve meşru menfaat.</li>
+<li><b>Bize yazdığın e-postalar.</b> E-posta adresin ve mesajın, talebini yanıtlamak için işlenir. Sebep: meşru menfaat ve hukuki yükümlülük.</li>
+</ul>
+<h3>3. Verilerin aktarıldığı taraflar</h3>
+<p>Uygulama kendi sunucumuz üzerinden çalışmaz; cihazlar birbirine doğrudan bağlanır. Bağlantının kurulabilmesi için aşağıdaki teknik servisler devreye girer. Bunların bir kısmı yurt dışındadır.</p>
+<ul>
+<li><b>Odadaki diğer kullanıcı:</b> mesajlar, fotoğraflar, cihaz bilgisi, izleme bilgisi, oyun skorları.</li>
+<li><b>PeerJS eşleştirme sunucusu ve TURN sunucuları:</b> oda kodu ve IP adresi, bağlantının kurulması için.</li>
+<li><b>Google ve Twilio STUN sunucuları:</b> IP adresin, doğrudan bağlantı yolunu bulmak için.</li>
+<li><b>Metered Open Relay TURN:</b> doğrudan bağlantı kurulamazsa trafik bu sunucu üzerinden aktarılır.</li>
+<li><b>Herkese açık MQTT sunucuları (EMQX, HiveMQ, Eclipse Mosquitto):</b> <b>yedek hat</b>. Doğrudan bağlantı kurulamazsa mesajlar bu sunuculardan geçebilir. Bu hatta içerik uygulama düzeyinde ayrıca şifrelenmez ve sunucular herkese açıktır. Bu yüzden şifre, kimlik, kart bilgisi gibi hassas bilgiler paylaşma.</li>
+<li><b>Google (YouTube):</b> video oynatıcısı. Google’ın kendi gizlilik politikası geçerlidir.</li>
+<li><b>Open-Meteo:</b> yalnızca konum izni verdiysen, yaklaşık koordinat.</li>
+<li><b>jsDelivr (CDN):</b> sayfa açılırken gerekli yazılım kütüphanelerini yükler; IP adresin bu sağlayıcıya görünür.</li>
+<li><b>Yetkili kurumlar:</b> yalnızca mevzuat gereği talep gelirse.</li>
+</ul>
+<p>Bu servislerin bir kısmı yurt dışında bulunduğundan, bağlantı sırasında verilerin yurt dışına aktarılması söz konusu olabilir; bu aktarımlar KVKK m.9 hükümlerine tabidir. Bu servisler olmadan bağlantı kurulamadığı için bu aktarımlar teknik olarak zorunludur.</p>
+<h3>4. Toplama yöntemi</h3>
+<p>Verilerin otomatik olarak (tarayıcın ve cihazın aracılığıyla) ve senin beyanınla (yazdığın mesaj, yapıştırdığın link, seçtiğin fotoğraf) toplanır.</p>
+<h3>5. Saklama süresi</h3>
+<p>Mesajlar ve fotoğraflar sunucuda saklanmaz. Cihazındaki yerel kayıtlar (oda kodu, skorlar, tercihler) sen silene kadar kalır; <button class="il" data-lg="tercih">Tercihlerim</button> bölümünden silebilirsin. E-posta yazışmaları, talebin sonuçlanmasından sonra yasal süreler boyunca saklanır, ardından silinir veya anonim hale getirilir.</p>
+<h3>6. KVKK m.11 kapsamındaki hakların</h3>
+<ul>
+<li>Kişisel verinin işlenip işlenmediğini öğrenme ve bilgi talep etme</li>
+<li>İşleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme</li>
+<li>Verilerin aktarıldığı kişileri öğrenme</li>
+<li>Eksik veya yanlış işlenmişse düzeltilmesini isteme</li>
+<li>Şartlar oluşmuşsa silinmesini veya yok edilmesini isteme ve bunun aktarılan taraflara bildirilmesini isteme</li>
+<li>İşlenen verilerin otomatik sistemlerle analiziyle aleyhine bir sonuç çıkmasına itiraz etme</li>
+<li>Kanuna aykırı işlenmesi nedeniyle zarara uğrarsan zararın giderilmesini talep etme</li>
+</ul>
+<p>Başvurularını ${MAIL} adresine, kimliğini doğrulayabileceğimiz bilgilerle yazabilirsin. Başvurun, niteliğine göre en geç 30 gün içinde yanıtlanır. Yanıtı yetersiz bulursan veya süresinde yanıt alamazsan Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsin (KVKK m.14).</p>
+`},
+gizlilik:{tab:'Gizlilik',title:'Gizlilik Politikası',html:()=>`
+<p class="mu">Son güncelleme: ${LEGAL.tarih}. Ayrıntılı hukuki bilgi için <button class="il" data-lg="aydinlatma">KVKK Aydınlatma Metni</button>’ne bak.</p>
+<h3>Kısaca</h3>
+<ul>
+<li>Üyelik, hesap, e-posta veya telefon numarası istemiyoruz.</li>
+<li>Reklam, analiz (analytics) veya takip aracı kullanmıyoruz. Bu değişirse bu metni ve izin ekranını güncelleriz.</li>
+<li>Verilerini satmayız, pazarlama amacıyla kimseyle paylaşmayız.</li>
+<li>Mesajların ve fotoğrafların bizim sunucumuzda saklanmaz.</li>
+<li>Konumun yalnızca sen izin verirsen, hava durumu için kullanılır.</li>
+</ul>
+<h3>Güvenlik</h3>
+<p>Oda kodu tahmin edilemeyecek şekilde rastgele üretilir ve oda dolunca yabancılar reddedilir. Bağlantılar aktarım sırasında HTTPS, WSS ve WebRTC (DTLS) ile şifrelenir. Ancak yedek hat olarak kullanılan herkese açık MQTT sunucularında içerik ayrıca uçtan uca şifrelenmez; kesin gizlilik gerektiren bilgiler paylaşma.</p>
+<h3>Davet linkin</h3>
+<p>Davet linkine sahip olan kişi odaya girebilir. Linki yalnızca güvendiğin kişiyle paylaş. Linkin başkasının eline geçtiğini düşünürsen <b>Yeni link</b> düğmesiyle eskisini iptal edebilirsin.</p>
+<h3>Çocuklar</h3>
+<p>Hizmet 18 yaş ve üzeri içindir. 18 yaşından küçükler yalnızca ebeveyn veya vasisinin bilgisi ve izniyle kullanabilir.</p>
+<h3>Üçüncü taraf servisler</h3>
+<p>YouTube gibi dış servisler kendi gizlilik politikalarına tabidir; bunların içeriğinden ve uygulamalarından sorumlu değiliz.</p>
+<h3>Değişiklikler ve iletişim</h3>
+<p>Bu politika değişirse yeni tarihle yayımlanır. Sorular için: ${MAIL}</p>
+`},
+cerez:{tab:'Çerezler',title:'Çerez Politikası',html:()=>`
+<p class="mu">Son güncelleme: ${LEGAL.tarih}.</p>
+<p>Bu sitede <b>reklam, analiz veya takip amaçlı çerez kullanılmaz</b>. Site, çalışmak için gerekli bilgileri tarayıcının yerel depolamasında (localStorage ve sessionStorage) tutar. Çerezle aynı işi gördüğü için bunları da burada açıklıyoruz.</p>
+<h3>Zorunlu kayıtlar (onay gerekmez)</h3>
+<ul>
+<li><b>bi_tok</b>: odaya katılan cihazın kimlik belirteci. Aynı kişinin yeniden bağlanabilmesini sağlar.</li>
+<li><b>bi_room</b>: oda sahibinin oda kodu. Davet linkinin aynı kalmasını sağlar.</li>
+<li><b>bi_name, bi_name_skip</b>: girdiğin ad ve ad sorusunu geçtiğine dair işaret.</li>
+<li><b>bi_xmas</b>: yılbaşı temasını kapattıysan bu tercih.</li>
+<li><b>bi_consent</b>: bu sayfadaki onay ve izin tercihlerini hatırlar.</li>
+</ul>
+<h3>İşlevsel kayıtlar</h3>
+<ul>
+<li><b>bi_dino, bi_bb, bi_cat, bi_catw, bi_sp_h, bi_sp_f</b>: mini oyunlardaki skorların ve seçimlerin. Cihazında kalır.</li>
+</ul>
+<h3>Üçüncü taraf</h3>
+<ul>
+<li><b>YouTube (Google):</b> bir video yüklediğinde youtube.com veya youtube-nocookie.com kendi çerezlerini veya benzer tanımlayıcılarını bırakabilir. Bunları biz kontrol etmeyiz; Google’ın politikaları geçerlidir. Videoyu hiç yüklemezsen bu oynatıcı çalışmaz.</li>
+</ul>
+<h3>Nasıl yönetirsin?</h3>
+<p><button class="il" data-lg="tercih">Tercihlerim</button> bölümünden bu cihazdaki tüm kayıtlarını silebilirsin. Ayrıca tarayıcı ayarlarından çerezleri ve site verilerini silebilir veya engelleyebilirsin; ancak bu durumda oda bağlantısı ve YouTube videoları düzgün çalışmayabilir.</p>
+`},
+kosullar:{tab:'Koşullar',title:'Kullanım Koşulları',html:()=>`
+<p class="mu">Son güncelleme: ${LEGAL.tarih}.</p>
+<h3>1. Hizmet nedir?</h3>
+<p>Birlikte İzle, iki kişinin davet linkiyle açılan özel bir odada aynı videoyu eş zamanlı izlemesini, yazışmasını ve mini oyun oynamasını sağlayan ücretsiz bir web uygulamasıdır. Biz film, video veya başka bir içerik <b>barındırmayız, satmayız, kopyalamayız</b>. Yalnızca senin yapıştırdığın bağlantıdaki içeriği oynatıcıyla gösteririz.</p>
+<h3>2. Kimler kullanabilir?</h3>
+<p>18 yaş ve üzeri kişiler. 18 yaşından küçükler ancak ebeveyn veya vasisinin bilgisi ve izniyle kullanabilir. Hizmeti kullanarak bu şartı sağladığını beyan edersin.</p>
+<h3>3. Kullanıcı yükümlülükleri</h3>
+<ul>
+<li>Yalnızca izleme hakkına sahip olduğun veya yasal yoldan erişilebilen içerikleri (YouTube’da resmi olarak yayımlanan, lisanslı, telifsiz vb.) paylaş. Korsan veya izinsiz yayın linkleri yasaktır.</li>
+<li>Müstehcen, çıplak, şiddet içeren, nefret söylemi barındıran, taciz veya tehdit niteliğinde, çocukları istismar eden veya başka şekilde hukuka aykırı içerik gönderme.</li>
+<li>Başkalarının fotoğrafını veya kişisel verisini rızası olmadan paylaşma.</li>
+<li>Uygulamanın güvenliğini aşmaya, hizmeti bozmaya veya başkalarının kullanımını engellemeye çalışma.</li>
+<li>Davet linkini korumak sana aittir; linke sahip olan odaya girebilir.</li>
+</ul>
+<h3>4. İçerik sorumluluğu</h3>
+<p>Paylaştığın her mesajın, fotoğrafın ve linkin sorumluluğu sana aittir. Üçüncü taraf içerikler (örneğin YouTube) kendi kullanım şartlarına tabidir, kaldırılabilir veya erişilemez olabilir. Paylaşılan içerikleri önceden denetlemeyiz.</p>
+<h3>5. İçerik ve telif bildirimi</h3>
+<p>Telif hakkı, kişilik hakkı veya hukuka aykırılık içeren bir içerik gördüysen ${MAIL} adresine adını, ilgili içeriği/linki ve hakkına dayanak olan bilgiyi yaz. Bildirimi makul sürede inceler, gerekiyorsa içeriğe erişimi kaldırır veya engelleriz. Sayfanın altındaki <b>Şikâyet / içerik bildir</b> düğmesi de aynı adrese gider.</p>
+<h3>6. Hizmetin niteliği</h3>
+<p>Hizmet “olduğu gibi” sunulur. Kesintisiz ve hatasız çalışacağını garanti etmeyiz; bağlantı, ağ ayarlarına, güvenlik duvarlarına ve üçüncü taraf servislere bağlıdır. Kanunun izin verdiği ölçüde dolaylı zararlardan sorumlu değiliz. Tüketici mevzuatından doğan haklarına halel gelmez.</p>
+<h3>7. Fikri mülkiyet</h3>
+<p>Uygulamanın yazılımı, tasarımı ve markası ${VS}’a aittir ve izinsiz kopyalanamaz.</p>
+<h3>8. Kullanımın sınırlandırılması</h3>
+<p>Bu koşulları ihlal eden kullanımı engelleyebilir, hizmeti değiştirebilir veya sonlandırabiliriz.</p>
+<h3>9. Ücretli özellikler</h3>
+<p>Hizmet şu an ücretsizdir. İleride ücretli özellik eklenirse mesafeli satış sözleşmesi, ön bilgilendirme ve iade koşulları ayrıca sunulur ve onayına sunulur.</p>
+<h3>10. Değişiklikler, uygulanacak hukuk, iletişim</h3>
+<p>Koşullar değişirse yeni tarihle yayımlanır; önemli değişikliklerde onayın yeniden istenir. Bu koşullara Türk hukuku uygulanır; tüketici sıfatıyla kanundan doğan başvuru yollarına (Tüketici Hakem Heyeti, tüketici mahkemeleri) halel gelmez. İletişim: ${MAIL}, ${ADR}.</p>
+`},
+riza:{tab:'Konum rızası',title:'Açık Rıza Metni (Konum)',html:()=>`
+<p class="mu">KVKK m.5/1 ve m.3 uyarınca. Son güncelleme: ${LEGAL.tarih}.</p>
+<h3>Veri sorumlusu</h3>
+<p>${VS}, ${ADR}. ${MAIL}</p>
+<h3>Hangi veri?</h3>
+<p>Cihazının yaklaşık enlem ve boylamı. Koordinatlar iki ondalık basamağa yuvarlanır (yaklaşık 1 km hassasiyet).</p>
+<h3>Ne amaçla?</h3>
+<p>Sayfada bulunduğun yerin hava durumunu göstermek ve hava yağmurluysa hafif bir yağmur efekti çizmek. Başka hiçbir amaçla kullanılmaz.</p>
+<h3>Kime aktarılır?</h3>
+<p>Hava verisini sağlayan Open-Meteo servisine (api.open-meteo.com), her 15 dakikada bir güncelleme için gönderilir. Bu servis yurt dışında olabilir. Konum bizim sunucumuza gönderilmez ve odadaki diğer kişiyle paylaşılmaz.</p>
+<h3>Ne kadar saklanır?</h3>
+<p>Kalıcı olarak saklanmaz; yalnızca sayfa açık olduğu sürece cihazının belleğinde durur. Yalnızca iznini verdiğine dair kayıt cihazında tutulur.</p>
+<h3>Rıza vermezsen ne olur?</h3>
+<p>Sadece hava durumu çalışmaz. Diğer tüm özellikler aynen kullanılır. Rıza vermek zorunlu değildir.</p>
+<h3>Rızanı geri alma</h3>
+<p><button class="il" data-lg="tercih">Tercihlerim</button> bölümünden istediğin an geri alabilirsin. Geri alma, öncesindeki işlemlerin hukuka uygunluğunu etkilemez. Tarayıcının kendi konum iznini de tarayıcı ayarlarından kapatabilirsin.</p>
+`},
+tercih:{tab:'Tercihlerim',title:'Tercihlerim',html:()=>`
+<p class="mu">Bu cihazdaki onay ve izinlerini buradan yönetirsin.</p>
+<div class="st"><span><b>Kullanım Koşulları</b><small>${hasTerms()?'Kabul edildi · '+fd(C.t):'Henüz kabul edilmedi'}</small></span>${hasTerms()?'':'<button id="pTerms">Kabul et</button>'}</div>
+<div class="st"><span><b>Adın</b><small>${myName?myName.replace(/&/g,'&amp;'):(isHost?'Kurucu':'İzleyici')+' (varsayılan)'}</small></span><button id="pName">${myName?'Değiştir':'Ad gir'}</button></div>
+<div class="st"><span><b>Konum izni (hava durumu)</b><small>${hasLoc()?'Verildi · '+fd(C.lt):'Verilmedi'}</small></span><button id="pLoc"${hasLoc()?' class="dg"':''}>${hasLoc()?'Geri al':'İzin ver'}</button></div>
+<div class="st"><span><b>❄️ Yılbaşı teması</b><small>Kar yağışı ve ışıklar. Yalnızca bu cihazda.</small></span><button id="pXmas" class="alt">${window.xmasIsOn&&window.xmasIsOn()?'Kapat':'Aç'}</button></div>
+<div class="st"><span><b>Bu cihazdaki verilerimi sil</b><small>Oda kodu, adın, skorlar ve tüm izinler silinir. Davet linkin değişir ve sayfa yenilenir.</small></span><button id="pDel" class="dg">Sil</button></div>
+<h3>Başvuru ve şikâyet</h3>
+<p>KVKK haklarını kullanmak, verinin silinmesini istemek veya bir içeriği bildirmek için: ${MAIL}</p>
+`}
+};
+
+/* ---- pencere ---- */
+let lastFocus=null,cur='aydinlatma';
+const tabs=$('lgt');
+Object.keys(DOCS).forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('role','tab');b.textContent=DOCS[k].tab;b.onclick=()=>show(k);tabs.appendChild(b)});
+function show(k){
+ cur=k;const d=DOCS[k];$('lgT').textContent=d.title;$('lgC').innerHTML=d.html();$('lgC').scrollTop=0;
+ [...tabs.children].forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('sel',on);b.setAttribute('aria-selected',on?'true':'false');if(on)b.scrollIntoView({inline:'center',block:'nearest'})});
+ if(k==='tercih')bindPrefs()}
+function openLg(k){if($('lg').hidden)lastFocus=document.activeElement;$('lg').hidden=false;show(DOCS[k]?k:'aydinlatma');$('lgX').focus()}
+function closeLg(){$('lg').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function refresh(){if(!$('lg').hidden&&cur==='tercih')show('tercih')}
+
+/* ---- konum rızası ---- */
+function askLoc(){$('lc').hidden=false;$('lcYes').focus()}
+function giveLoc(){C.loc=true;C.lt=Date.now();save();$('lc').hidden=true;if(typeof wxStart==='function')wxStart();refresh()}
+function takeLoc(){C.loc=false;C.lt=0;save();try{pos=null}catch(e){}try{setRain(0)}catch(e){}try{WX.textContent='🌤️ Hava için konum izni ver';WX.style.cursor='pointer'}catch(e){}refresh()}
+$('lcYes').onclick=giveLoc;
+$('lcNo').onclick=()=>{$('lc').hidden=true};
+$('lcMore').onclick=()=>{$('lc').hidden=true;openLg('riza')};
+
+/* ---- tercihler ---- */
+function bindPrefs(){
+ const t=$('pTerms');if(t)t.onclick=()=>{C.t=Date.now();save();$('cb').hidden=true;refresh()};
+ $('pLoc').onclick=()=>{if(hasLoc())takeLoc();else askLoc()};
+ $('pXmas').onclick=()=>{if(window.xmasSet)window.xmasSet(!(window.xmasIsOn&&window.xmasIsOn()))};
+ $('pName').onclick=()=>{if(window.openNameDialog)window.openNameDialog()};
+ const d=$('pDel');let armed=0,tm;
+ d.onclick=()=>{
+  if(!armed){armed=1;d.textContent='Emin misin? Tekrar dokun';tm=setTimeout(()=>{armed=0;d.textContent='Sil'},4000);return}
+  clearTimeout(tm);
+  try{Object.keys(localStorage).filter(k=>k.indexOf('bi_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{Object.keys(sessionStorage).filter(k=>k.indexOf('bi_')===0).forEach(k=>sessionStorage.removeItem(k))}catch(e){}
+  try{window.name=''}catch(e){}
+  location.reload()}}
+
+/* ---- bilgilendirme çubuğu ---- */
+$('cbOk').onclick=()=>{C.t=Date.now();save();$('cb').hidden=true;refresh()};
+$('cbMore').onclick=()=>openLg('kosullar');
+const showBanner=()=>{if(!hasTerms()&&$('nd').hidden)$('cb').hidden=false};
+setTimeout(showBanner,4900);
+
+/* ---- genel olaylar ---- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b){e.preventDefault();openLg(b.dataset.lg)}});
+$('lgX').onclick=closeLg;
+$('lg').addEventListener('click',e=>{if(e.target===$('lg'))closeLg()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('lc').hidden)$('lc').hidden=true;else if(!$('lg').hidden)closeLg()});
+
+/* ana betik bu iki fonksiyonu kullanır */
+window.legalHasLoc=hasLoc;window.legalAskLoc=askLoc;window.legalBanner=showBanner;window.legalRefresh=refresh;
+})();
+</script>
+<script>
+/* ===== isim seçimi: hesap yok, ad cihazda saklanır, odadaki kişiye gönderilir ===== */
+(function(){
+ const nd=$('nd'),inp=$('ndIn');
+ let skipped=false;try{skipped=localStorage.getItem('bi_name_skip')==='1'}catch(e){}
+ function openNd(){inp.value=myName;nd.hidden=false;setTimeout(()=>inp.focus(),50)}
+ function closeNd(){nd.hidden=true;if(window.legalBanner)window.legalBanner();if(window.legalRefresh)window.legalRefresh()}
+ function saveNd(){
+  myName=cleanName(inp.value);
+  try{if(myName){localStorage.setItem('bi_name',myName);localStorage.removeItem('bi_name_skip')}else localStorage.removeItem('bi_name')}catch(e){}
+  NAMES[isHost?'h':'g']=myName||(isHost?'Kurucu':'İzleyici');
+  send({t:'name',n:myName});chips();closeNd()}
+ $('ndOk').onclick=saveNd;
+ $('ndSkip').onclick=()=>{try{localStorage.setItem('bi_name_skip','1')}catch(e){}closeNd()};
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter')saveNd();else if(e.key==='Escape')$('ndSkip').click()});
+ window.openNameDialog=openNd;
+ chips();
+ setTimeout(()=>{if(!myName&&!skipped)openNd()},4800);
+})();
+</script>
+<script>
+/* ===== yılbaşı teması: kar, ışıklar (her iki tarafta açık; Tercihlerim'den kapatılır) ===== */
+(function(){
+ const cv=$('snow'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let on=true;try{on=localStorage.getItem('bi_xmas')!=='0'}catch(e){}
+ let W=0,H=0,fl=[],run=false;
+ const mk=init=>({x:Math.random()*W,y:init?Math.random()*H:-8,r:1.2+Math.random()*2.3,v:.5+Math.random()*1.1,p:Math.random()*6.28,s:.3+Math.random()*.7});
+ function seed(){const n=reduce?0:Math.min(70,Math.round(W*H/16000));fl=Array.from({length:n},()=>mk(true))}
+ function fit(){const d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);seed()}
+ function frame(){
+  if(!run)return;
+  cx.clearRect(0,0,W,H);
+  if(fl.length){
+   const v=$('vid').getBoundingClientRect();
+   cx.save();cx.beginPath();cx.rect(0,0,W,H);cx.rect(v.left-2,v.top-2,v.width+4,v.height+4);cx.clip('evenodd');
+   cx.fillStyle='rgba(226,238,255,.95)';cx.strokeStyle='rgba(100,145,215,.8)';cx.lineWidth=1;
+   for(const f of fl){f.p+=.02;f.x+=Math.sin(f.p)*f.s;f.y+=f.v;if(f.y>H+6)Object.assign(f,mk(false));cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();cx.stroke()}
+   cx.restore()}
+  requestAnimationFrame(frame)}
+ function apply(){document.body.classList.toggle('xmas',on);if(on&&!run){run=true;requestAnimationFrame(frame)}else if(!on){run=false;cx.clearRect(0,0,W,H)}}
+ addEventListener('resize',fit);fit();apply();
+ window.xmasIsOn=()=>on;
+ window.xmasSet=v=>{on=!!v;try{localStorage.setItem('bi_xmas',on?'1':'0')}catch(e){}apply();if(window.legalRefresh)window.legalRefresh()};
 })();
 </script>
 </body>
