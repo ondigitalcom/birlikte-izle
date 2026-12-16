@@ -416,7 +416,7 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
 
 <div class="grid">
   <section class="card">
-    <div class="line"><input id="url" placeholder="Film/video linkini yapıştır (YouTube, Google, .mp4)"><button id="bLoad">Oynat</button></div>
+    <div class="line"><input id="url" placeholder="Video linkini yapıştır (YouTube, Google Drive, .mp4)"><button id="bLoad">Oynat</button></div>
     <div class="vid" id="vid"><div class="ph" id="phT"><div>Bir YouTube linki yapıştır<br><span class="mu">İkiniz de aynı anda izlersiniz</span></div></div><div id="shield"></div></div>
     <div class="ctl">
       <button class="alt guest-only" id="bMute">🔊 Ses açık</button>
@@ -476,7 +476,8 @@ function showRetry(){if(!isHost)$('retryBar').hidden=false}
 $('bRetry').onclick=()=>location.reload();
 let lastVs='',hp=false,useNC=false,vready=false,vt=0,dur=0,seen=Date.now(),peer,conn=null,link='',curId=null,cur=0,playing=false,ytReady=false,mute=0,muted=false,full=false,pend=0,remoteDev=null;
 const okId=s=>typeof s==='string'&&/^[\w-]{11}$/.test(s);
-const okSrc=s=>okId(s)||(typeof s==='string'&&s.length<600&&/^https:\/\/[^\s"'<>]+\.(mp4|webm|ogv|m4v|mov)(\?[^\s"'<>]*)?$/i.test(s));
+const okDrive=s=>typeof s==='string'&&/^https:\/\/drive\.usercontent\.google\.com\/download\?id=[\w-]{10,80}&export=download&confirm=t$/.test(s);
+const okSrc=s=>okId(s)||okDrive(s)||(typeof s==='string'&&s.length<600&&/^https:\/\/[^\s"'<>]+\.(mp4|webm|ogv|m4v|mov)(\?[^\s"'<>]*)?$/i.test(s));
 const isUrl=s=>s.length>11;
 const okImg=d=>typeof d==='string'&&d.length<3e6&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d);
 
@@ -785,6 +786,10 @@ function vidSrc(u){u=String(u||'').trim();const f=u.match(/https?:\/\/\S+/);if(f
   const g=/(^|\.)google\.[a-z.]+$/.test(o.hostname),q=o.searchParams.get('url')||o.searchParams.get('q');
   if(g&&q&&/^https?:\/\//i.test(q))u=q;else if(g&&/^\/amp\/s\//.test(o.pathname))u='https://'+o.pathname.slice(7);else break}
  u=u.replace(/^http:\/\//i,'https://');
+ /* Google Drive: paylaşım linkinden dosya kimliğini al, doğrudan akış adresine çevir */
+ try{const o=new URL(u);if(/^(drive|docs|drive\.usercontent)\.google\.com$/.test(o.hostname)){
+  const d=o.pathname.match(/\/(?:file\/d|d)\/([\w-]{10,80})/),i=d?d[1]:o.searchParams.get('id');
+  if(i&&/^[\w-]{10,80}$/.test(i))return 'https://drive.usercontent.google.com/download?id='+i+'&export=download&confirm=t'}}catch(e){}
  const m=u.match(/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/|\/v\/|\/vi\/)([\w-]{11})(?![\w-])/);
  if(m&&/youtu|ytimg/i.test(u))return m[1];
  if(okSrc(u))return u;
@@ -888,10 +893,10 @@ function onState(gen,s){
 function onErr(gen,c){
  if(gen!==vgen)return;
  vready=true;clearTimeout(vt);vs('HATA '+c);
- vmsg(c===101||c===150?'Bu videonun sahibi başka sitede oynatmaya izin vermiyor (hata '+c+').':c===100?'Video bulunamadı (hata 100).':'Video oynatılamadı (hata '+c+').',true)}
+ vmsg(c===101||c===150?'Bu videonun sahibi başka sitede oynatmaya izin vermiyor (hata '+c+').':c===100?'Video bulunamadı (hata 100).':'Video oynatılamadı (hata '+c+').'+(typeof curId==='string'&&curId.indexOf('drive.usercontent.google.com')>0?' Google Drive videosuysa dosyanın paylaşımı “Bağlantıya sahip olan herkes” olmalı; dosya MP4 (H.264) değilse veya Drive’ın günlük indirme sınırı dolduysa açılmaz.':''),true)}
 
 /* düğmeler */
-$('bLoad').onclick=()=>{const id=vidSrc($('url').value);if(!id)return alert('Geçerli bir video linki değil (YouTube, Google’dan kopyalanan link veya .mp4/.webm)');
+$('bLoad').onclick=()=>{const id=vidSrc($('url').value);if(!id)return alert('Geçerli bir video linki değil (YouTube, Google Drive paylaşım linki veya .mp4/.webm)');
  if(isHost){load(id,0,true);send({t:'load',id,time:0,p:true});log('Video açıldı')}
  else{if(send({t:'sug',id})){log('Öneri gönderildi, '+N(1)+' kabul ederse oynayacak');$('url').value=''}else log('Bağlı değilsin')}};
 $('bFs').onclick=()=>{const v=$('vid'),f=yp&&yp.getIframe?yp.getIframe():null;
@@ -1622,7 +1627,7 @@ const LEGAL={
  adres:'[açık adresinizi yazın]',
  mail:'opancial@icloud.com',
  tarih:'17 Aralık 2026',
- ver:'2026-12-17'
+ ver:'2026-12-17b'
 };
 const ph=s=>'<mark class="ph">'+s+'</mark>';
 const MAIL='<a href="mailto:'+LEGAL.mail+'">'+LEGAL.mail+'</a>';
@@ -1664,7 +1669,7 @@ aydinlatma:{tab:'Aydınlatma',title:'KVKK Aydınlatma Metni',html:()=>`
 <li><b>Google ve Twilio STUN sunucuları:</b> IP adresin, doğrudan bağlantı yolunu bulmak için.</li>
 <li><b>Metered Open Relay TURN:</b> doğrudan bağlantı kurulamazsa trafik bu sunucu üzerinden aktarılır.</li>
 <li><b>Herkese açık MQTT sunucuları (EMQX, HiveMQ, Eclipse Mosquitto):</b> <b>yedek hat</b>. Doğrudan bağlantı kurulamazsa mesajlar bu sunuculardan geçebilir. Bu hatta içerik uygulama düzeyinde ayrıca şifrelenmez ve sunucular herkese açıktır. Bu yüzden şifre, kimlik, kart bilgisi gibi hassas bilgiler paylaşma.</li>
-<li><b>Google (YouTube):</b> video oynatıcısı, video küçük resimleri ve (karta dokunursan) kanal sayfası. Google’ın kendi gizlilik politikası geçerlidir.</li>
+<li><b>Google (YouTube, Google Drive):</b> video oynatıcısı, video küçük resimleri, (karta dokunursan) kanal sayfası ve Google Drive’dan açtığın videonun akışı. Drive videosunda tarayıcın doğrudan Google’a bağlanır ve IP adresin Google’a görünür. Google’ın kendi gizlilik politikası geçerlidir.</li>
 <li><b>Open-Meteo:</b> yalnızca konum izni verdiysen, yaklaşık koordinat.</li>
 <li><b>jsDelivr (CDN):</b> sayfa açılırken gerekli yazılım kütüphanelerini yükler; IP adresin bu sağlayıcıya görünür.</li>
 <li><b>Yetkili kurumlar:</b> yalnızca mevzuat gereği talep gelirse.</li>
@@ -1706,7 +1711,7 @@ gizlilik:{tab:'Gizlilik',title:'Gizlilik Politikası',html:()=>`
 <h3>Çocuklar</h3>
 <p>Hizmet 18 yaş ve üzeri içindir. 18 yaşından küçükler yalnızca ebeveyn veya vasisinin bilgisi ve izniyle kullanabilir.</p>
 <h3>Üçüncü taraf servisler</h3>
-<p>YouTube gibi dış servisler (bildirim kartındaki kanal bağlantısı dahil) kendi gizlilik politikalarına tabidir; bunların içeriğinden ve uygulamalarından sorumlu değiliz.</p>
+<p>YouTube ve Google Drive gibi dış servisler (bildirim kartındaki kanal bağlantısı dahil) kendi gizlilik politikalarına tabidir; bunların içeriğinden ve uygulamalarından sorumlu değiliz.</p>
 <h3>Değişiklikler ve iletişim</h3>
 <p>Bu politika değişirse yeni tarihle yayımlanır. Sorular için: ${MAIL}</p>
 `},
@@ -1745,7 +1750,7 @@ kosullar:{tab:'Koşullar',title:'Kullanım Koşulları',html:()=>`
 <p>18 yaş ve üzeri kişiler. 18 yaşından küçükler ancak ebeveyn veya vasisinin bilgisi ve izniyle kullanabilir. Hizmeti kullanarak bu şartı sağladığını beyan edersin.</p>
 <h3>3. Kullanıcı yükümlülükleri</h3>
 <ul>
-<li>Yalnızca izleme hakkına sahip olduğun veya yasal yoldan erişilebilen içerikleri (YouTube’da resmi olarak yayımlanan, lisanslı, telifsiz vb.) paylaş. Korsan veya izinsiz yayın linkleri yasaktır.</li>
+<li>Yalnızca izleme hakkına sahip olduğun veya yasal yoldan erişilebilen içerikleri (YouTube’da resmi olarak yayımlanan, Google Drive’da kendi dosyan olan, lisanslı, telifsiz vb.) paylaş. Korsan veya izinsiz yayın linkleri yasaktır.</li>
 <li>Müstehcen, çıplak, şiddet içeren, nefret söylemi barındıran, taciz veya tehdit niteliğinde, çocukları istismar eden veya başka şekilde hukuka aykırı içerik gönderme.</li>
 <li>Başkalarının fotoğrafını veya kişisel verisini rızası olmadan paylaşma.</li>
 <li>Uygulamanın güvenliğini aşmaya, hizmeti bozmaya veya başkalarının kullanımını engellemeye çalışma.</li>
