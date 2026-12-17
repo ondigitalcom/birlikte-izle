@@ -263,7 +263,7 @@ footer button.lk,footer .btn.alt{flex:none;min-height:30px;min-width:0;padding:0
 #clr .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #clr .acts button{font-size:14px;padding:0 8px}
 html.lowc :is(#bLoad,#bCopy,#bRetry,#bSend,#bGame,#cbOk,#cgo,#clrOk,.m.me,button.sel){box-shadow:inset 0 0 0 1px rgba(127,127,127,.7)}
-/* ===== Uçan Kuş + Araba Yarışı ===== */
+/* ===== Uçan Kuş + Tokyo Drift ===== */
 #fbsc,#carsc,#seasc{display:grid;gap:4px;margin-bottom:8px}
 #fbc,#carc,#seac{display:block;margin:0 auto;width:min(100%,360px,44vh);height:auto;border-radius:10px;border:1px solid var(--bd);touch-action:none;cursor:pointer}
 #carctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:360px;margin:10px auto 0}
@@ -383,7 +383,7 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
 <button id="bGame" aria-label="Mini oyun" title="Mini oyun"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a5 5 0 0 1 4.9 4l.6 4.2a2.6 2.6 0 0 1-4.5 2.2L15.5 15h-7l-2 2.4A2.6 2.6 0 0 1 2 15.2L2.6 11a5 5 0 0 1 4.9-4z"/><path d="M8 9.5v3M6.5 11h3"/><g class="nk" fill="currentColor" stroke="none"><circle cx="15.2" cy="12" r="1.1"/><circle cx="17.6" cy="10" r="1.1"/></g><g class="hk" fill="currentColor" stroke="none"><path d="M16.4 13.4l-2.2-2.1c-1.2-1.4.8-3.1 2.2-1.6 1.4-1.5 3.4.2 2.2 1.6z"/></g></svg><i id="gdot" hidden></i></button>
 <div id="adult" hidden role="dialog" aria-modal="true"><div class="box"><div class="tag">+18</div><p>Müstehcen, çıplak, şiddet içeren veya rahatsız edici fotoğraf gönderme. Sadece uygun görseller paylaş.</p><div class="acts"><button class="alt" id="adNo">Vazgeç</button><button id="adYes">Anladım, seç</button></div></div></div>
 <div id="pv" hidden role="dialog" aria-modal="true"><div class="box"><div class="pw"><img id="pvi" class="pimg" alt="önizleme"></div><div class="tg"><button class="alt sel" id="pvOk">Uygun</button><button class="alt" id="pvAd">+18</button></div><div class="acts"><button class="alt" id="pvNo">İptal</button><button id="pvGo">Gönder</button></div></div></div>
-<div id="gm" hidden><div class="gbox"><div class="gtop"><div style="display:flex;align-items:center;gap:8px;min-width:0"><button class="alt" id="gback" hidden>‹ Oyunlar</button><b id="gtit">🎮 Mini oyunlar</b></div><button class="alt" id="gx">✕ Kapat</button></div><div id="gmenu"><button class="gcard" data-g="sea"><span class="ge">⛵</span><span>midlake<small id="gl_sea">Gece denizinde yıldız topla</small></span></button><button class="gcard" data-g="as"><span class="ge">🔥</span><span>Alev ve Su<small id="gl_as">İki kişi: 50 bölümü aşın</small></span></button><button class="gcard" data-g="hb"><span class="ge">⚽</span><span>Kafa Topu<small id="gl_hb">İlk 10 golü atan kazanır</small></span></button><button class="gcard" data-g="cat"><span class="ge">🐱</span><span>Kedi Giydirme<small id="gl_cat">Pembe &amp; mavi moda yarışması</small></span></button><button class="gcard" data-g="bb"><span class="ge">🏀</span><span>Basketbol<small id="gl_bb">45 saniyede en çok sayıyı at</small></span></button><button class="gcard" data-g="sp"><span class="ge">💅</span><span>Sivilce Temizliği<small id="gl_sp">Güzel el &amp; ayakları pırıl pırıl yap</small></span></button><button class="gcard" data-g="fb"><span class="ge">🐦</span><span>Uçan Kuş<small id="gl_fb">Boruların arasından geç</small></span></button><button class="gcard" data-g="car"><span class="ge">🏎️</span><span>Araba Yarışı<small id="gl_car">Trafikten kaç, en uzağa git</small></span></button></div><div id="gfb" hidden><div id="fbsc"></div><canvas id="fbc" width="360" height="480"></canvas><p class="mu">Kanat çırpmak için ekrana dokun veya Boşluk tuşuna bas. Skorlar canlı görünür.</p></div><div id="gcar" hidden><div id="carsc"></div><canvas id="carc" width="360" height="480"></canvas><div id="carctl"><button id="carL" aria-label="Sol şerit">◀</button><button id="carR" aria-label="Sağ şerit">▶</button></div><p class="mu">Ok tuşlarıyla, düğmelerle veya pistin soluna/sağına dokunarak şerit değiştir.</p></div><div id="gas" hidden style="text-align:center"><div id="asinfo" style="font-size:13px;font-weight:600;margin-bottom:6px"></div><div id="aslv" style="display:flex;gap:6px;overflow-x:auto;margin-bottom:6px;padding-bottom:4px"></div><canvas id="asc" width="360" height="450" style="width:100%;max-width:360px;max-height:55vh;object-fit:contain;border-radius:12px;touch-action:none"></canvas><div style="display:flex;gap:8px;justify-content:center;margin-top:8px;touch-action:none;user-select:none;-webkit-user-select:none"><button class="alt" data-k="l" aria-label="Sola">◀</button><button class="alt" data-k="r" aria-label="Sağa">▶</button><button class="alt" id="assw">🔥/💧 Değiştir</button><button class="alt" data-k="u" aria-label="Zıpla">▲ Zıpla</button></div><small>İkisi de Finish’e gelmeli. Kor suda söner, Damla lavda buharlaşır, dikenler ikisine de zarar verir. Klavye: Kor W A D, Damla ok tuşları.</small></div><div id="gsea" hidden><div id="seasc"></div><canvas id="seac" width="360" height="480"></canvas><p class="mu">Parmağını sağa sola sürükle veya ok tuşlarını kullan. Kayan yıldızları topla, şimşeklerden kaç. 3 canın var.</p></div><div id="ghb" hidden><canvas id="hc" width="1000" height="420"></canvas><div id="hctl"><div class="hg"><button data-k="l" aria-label="Sola">◀</button><button data-k="r" aria-label="Sağa">▶</button></div><div class="hg"><button data-k="j" aria-label="Zıpla">⤒</button><button data-k="k" aria-label="Vur">⚽</button></div></div><p class="mu" id="hinfo"></p></div><div id="gsp" hidden><div id="spt"><button id="spH" class="sel">🖐️ El</button><button id="spF">🦶 Ayak</button><span class="sw">💅 Oje <i id="spw"></i><i id="spw2" hidden></i></span></div><div id="spi"></div><div id="sps"></div><div id="spr" hidden></div><div class="crow" style="margin-top:8px"><button id="spn">🔄 Yeni tur (yeni oje)</button></div><p class="mu">Sivilcelere dokunup temizle. Sarı başlı olanlar iki dokunuş ister. Her turda oje rengi ve ten tonu değişir.</p></div><div id="gbb" hidden><div id="bbsc"></div><canvas id="bbc" width="600" height="340"></canvas><p class="mu">Ekranda geriye doğru sürükleyip bırak, top fırlasın. 45 saniyede en çok sayıyı yapan kazanır. İkiniz aynı anda oynayabilirsiniz, skorlar canlı görünür.</p></div><div id="gcat" hidden><div id="cth"><span id="cthn"></span><button class="alt" id="cnew">🔄 Yeni tur</button></div><div id="cst"></div><div id="csc"></div><div id="cres" hidden></div><div id="ctab"></div><div id="cit"></div><div id="ccol"></div><button id="cgo">🏁 Defileye çık!</button><div class="crow"><button class="alt" id="crnd">✨ Rastgele</button><button class="alt" id="crst">🧹 Sıfırla</button></div><div class="mu" id="cstat" style="text-align:center"></div></div></div></div>
+<div id="gm" hidden><div class="gbox"><div class="gtop"><div style="display:flex;align-items:center;gap:8px;min-width:0"><button class="alt" id="gback" hidden>‹ Oyunlar</button><b id="gtit">🎮 Mini oyunlar</b></div><button class="alt" id="gx">✕ Kapat</button></div><div id="gmenu"><button class="gcard" data-g="sea"><span class="ge">⛵</span><span>midlake<small id="gl_sea">Gece denizinde yıldız topla</small></span></button><button class="gcard" data-g="as"><span class="ge">🔥</span><span>Alev ve Su<small id="gl_as">İki kişi: 50 bölümü aşın</small></span></button><button class="gcard" data-g="hb"><span class="ge">⚽</span><span>Kafa Topu<small id="gl_hb">İlk 10 golü atan kazanır</small></span></button><button class="gcard" data-g="cat"><span class="ge">🐱</span><span>Kedi Giydirme<small id="gl_cat">Pembe &amp; mavi moda yarışması</small></span></button><button class="gcard" data-g="bb"><span class="ge">🏀</span><span>Basketbol<small id="gl_bb">45 saniyede en çok sayıyı at</small></span></button><button class="gcard" data-g="sp"><span class="ge">💅</span><span>Sivilce Temizliği<small id="gl_sp">Güzel el &amp; ayakları pırıl pırıl yap</small></span></button><button class="gcard" data-g="fb"><span class="ge">🐦</span><span>Uçan Kuş<small id="gl_fb">Boruların arasından geç</small></span></button><button class="gcard" data-g="car"><span class="ge">🏎️</span><span>Tokyo Drift<small id="gl_car">Gece yollarında drift at, çarpma</small></span></button></div><div id="gfb" hidden><div id="fbsc"></div><canvas id="fbc" width="360" height="480"></canvas><p class="mu">Kanat çırpmak için ekrana dokun veya Boşluk tuşuna bas. Skorlar canlı görünür.</p></div><div id="gcar" hidden><div id="carsc"></div><canvas id="carc" width="360" height="480"></canvas><div id="carctl"><button id="carL" aria-label="Sola dön">◀</button><button id="carR" aria-label="Sağa dön">▶</button></div><p class="mu">Ok tuşlarını, düğmeleri veya ekranın solunu/sağını basılı tutarak dön. Bariyerlere ve dubalara çarpma; drift ek puan verir.</p></div><div id="gas" hidden style="text-align:center"><div id="asinfo" style="font-size:13px;font-weight:600;margin-bottom:6px"></div><div id="aslv" style="display:flex;gap:6px;overflow-x:auto;margin-bottom:6px;padding-bottom:4px"></div><canvas id="asc" width="360" height="450" style="width:100%;max-width:360px;max-height:55vh;object-fit:contain;border-radius:12px;touch-action:none"></canvas><div style="display:flex;gap:8px;justify-content:center;margin-top:8px;touch-action:none;user-select:none;-webkit-user-select:none"><button class="alt" data-k="l" aria-label="Sola">◀</button><button class="alt" data-k="r" aria-label="Sağa">▶</button><button class="alt" id="assw">🔥/💧 Değiştir</button><button class="alt" data-k="u" aria-label="Zıpla">▲ Zıpla</button></div><small>İkisi de Finish’e gelmeli. Kor suda söner, Damla lavda buharlaşır, dikenler ikisine de zarar verir. Klavye: Kor W A D, Damla ok tuşları.</small></div><div id="gsea" hidden><div id="seasc"></div><canvas id="seac" width="360" height="480"></canvas><p class="mu">Parmağını sağa sola sürükle veya ok tuşlarını kullan. Kayan yıldızları topla, şimşeklerden kaç. 3 canın var.</p></div><div id="ghb" hidden><canvas id="hc" width="1000" height="420"></canvas><div id="hctl"><div class="hg"><button data-k="l" aria-label="Sola">◀</button><button data-k="r" aria-label="Sağa">▶</button></div><div class="hg"><button data-k="j" aria-label="Zıpla">⤒</button><button data-k="k" aria-label="Vur">⚽</button></div></div><p class="mu" id="hinfo"></p></div><div id="gsp" hidden><div id="spt"><button id="spH" class="sel">🖐️ El</button><button id="spF">🦶 Ayak</button><span class="sw">💅 Oje <i id="spw"></i><i id="spw2" hidden></i></span></div><div id="spi"></div><div id="sps"></div><div id="spr" hidden></div><div class="crow" style="margin-top:8px"><button id="spn">🔄 Yeni tur (yeni oje)</button></div><p class="mu">Sivilcelere dokunup temizle. Sarı başlı olanlar iki dokunuş ister. Her turda oje rengi ve ten tonu değişir.</p></div><div id="gbb" hidden><div id="bbsc"></div><canvas id="bbc" width="600" height="340"></canvas><p class="mu">Ekranda geriye doğru sürükleyip bırak, top fırlasın. 45 saniyede en çok sayıyı yapan kazanır. İkiniz aynı anda oynayabilirsiniz, skorlar canlı görünür.</p></div><div id="gcat" hidden><div id="cth"><span id="cthn"></span><button class="alt" id="cnew">🔄 Yeni tur</button></div><div id="cst"></div><div id="csc"></div><div id="cres" hidden></div><div id="ctab"></div><div id="cit"></div><div id="ccol"></div><button id="cgo">🏁 Defileye çık!</button><div class="crow"><button class="alt" id="crnd">✨ Rastgele</button><button class="alt" id="crst">🧹 Sıfırla</button></div><div class="mu" id="cstat" style="text-align:center"></div></div></div></div>
 <div id="clr" hidden role="dialog" aria-modal="true" aria-labelledby="clrT"><div class="box"><h2 id="clrT">🎨 Site rengi</h2><div class="sws" id="sws"></div><label class="anyc">İstediğin rengi seç<input type="color" id="clrIn" value="#e5322d"></label><div class="acts"><button class="alt" id="clrDef">↺ Kırmızıya dön</button><button id="clrOk">Tamam</button></div></div></div>
 <div id="lb"><img id="lbi" alt=""></div>
 <canvas id="rain" aria-hidden="true"></canvas>
@@ -1035,9 +1035,9 @@ setInterval(()=>{if(!document.hidden)ambTick()},6000);
 let gcol='#222',gbg='#fff';
 let gsel=null;
 function gShow(n){gsel=n;$('gmenu').hidden=n!=='menu';$('ghb').hidden=n!=='hb';$('gcat').hidden=n!=='cat';$('gbb').hidden=n!=='bb';$('gfb').hidden=n!=='fb';$('gcar').hidden=n!=='car';$('gsea').hidden=n!=='sea';$('gsp').hidden=n!=='sp';$('gas').hidden=n!=='as';$('gback').hidden=n==='menu';
- $('gtit').textContent=n==='fb'?'Uçan Kuş':n==='car'?'Araba Yarışı':n==='sea'?'midlake':n==='hb'?'Kafa Topu':n==='cat'?'Kedi Giydirme':n==='bb'?'Basketbol':n==='sp'?'Sivilce Temizliği':n==='as'?'Alev ve Su':'🎮 Mini oyunlar';if(n==='menu')glabels()}
+ $('gtit').textContent=n==='fb'?'Uçan Kuş':n==='car'?'Tokyo Drift':n==='sea'?'midlake':n==='hb'?'Kafa Topu':n==='cat'?'Kedi Giydirme':n==='bb'?'Basketbol':n==='sp'?'Sivilce Temizliği':n==='as'?'Alev ve Su':'🎮 Mini oyunlar';if(n==='menu')glabels()}
 function glabels(){const w=N(!isHost);
- [['hb',hbOn(),'İlk 10 golü atan kazanır'],['cat',catOn(),'Pembe & mavi moda yarışması'],['bb',BB.op.on,'45 saniyede en çok sayıyı at'],['sp',0,'Güzel el & ayakları pırıl pırıl yap'],['fb',FB.op.on,'Boruların arasından geç'],['car',CAR.op.on,'Trafikten kaç, en uzağa git'],['sea',SEA.op.on,'Gece denizinde yıldız topla'],['as',asTwo(),'İki kişi: 50 bölümü aşın']].forEach(([k,on,d])=>{const e=$('gl_'+k);e.textContent=on?w+' oyunda · katıl!':d;e.className=on?'on':''})}
+ [['hb',hbOn(),'İlk 10 golü atan kazanır'],['cat',catOn(),'Pembe & mavi moda yarışması'],['bb',BB.op.on,'45 saniyede en çok sayıyı at'],['sp',0,'Güzel el & ayakları pırıl pırıl yap'],['fb',FB.op.on,'Boruların arasından geç'],['car',CAR.op.on,'Gece yollarında drift at, çarpma'],['sea',SEA.op.on,'Gece denizinde yıldız topla'],['as',asTwo(),'İki kişi: 50 bölümü aşın']].forEach(([k,on,d])=>{const e=$('gl_'+k);e.textContent=on?w+' oyunda · katıl!':d;e.className=on?'on':''})}
 function gdotUp(){const on=hbOn()||catOn()||BB.op.on||FB.op.on||CAR.op.on||SEA.op.on||asTwo();$('gdot').hidden=!on;$('bGame').title='Mini oyun'+(on?' · '+N(!isHost)+' oyunda':'')}
 function gstop(){if(gsel==='as')asStop();if(gsel==='hb')hbStop();else if(gsel==='cat')catStop();else if(gsel==='bb')bbStop();else if(gsel==='sp')spStop();else if(gsel==='fb')arcStop(FB);else if(gsel==='car')arcStop(CAR);else if(gsel==='sea')arcStop(SEA)}
 $('bGame').onclick=()=>{try{document.activeElement.blur()}catch(e){}
@@ -1439,7 +1439,7 @@ addI('e',[
 $('crst').onclick=()=>{if(CAT.sub!==null)return;CAT.o={h:null,g:null,n:null,b:null,e:null};csave();csend();crender()};
 $('crnd').onclick=()=>{if(CAT.sub!==null)return;const o={};CS.forEach(([k])=>{const a=ITEMS[k];o[k]=Math.random()<.85?[a[Math.floor(Math.random()*a.length)].id,Object.keys(CC)[Math.floor(Math.random()*Object.keys(CC).length)]]:null});CAT.o=o;csave();csend();crender()};
 
-/* ===== MİNİ OYUNLAR: Uçan Kuş ve Araba Yarışı (iki kişi, canlı skor) ===== */
+/* ===== MİNİ OYUNLAR: Uçan Kuş ve Tokyo Drift (iki kişi, canlı skor) ===== */
 function arcMake(id,cv){const A={id,cv:$(cv),me:{s:0,b:0,on:0},op:{s:0,b:0,on:0},ph:0,raf:0,tl:0,sent:0,ls:0,end:0};
  A.c=A.cv.getContext('2d');try{A.me.b=+localStorage.getItem('bi_'+id)||0}catch(e){}return A}
 const FB=arcMake('fb','fbc'),CAR=arcMake('car','carc'),SEA=arcMake('sea','seac');
@@ -1584,40 +1584,56 @@ FB.draw=function(c){
 function fbTap(){if(FB.ph===1){FB.v=-390}else if(FB.ph===0||Date.now()-FB.end>500){arcBegin(FB);FB.v=-390}}
 FB.cv.addEventListener('pointerdown',e=>{e.preventDefault();fbTap()});
 
-/* --- Araba Yarışı --- */
-const LANE=[80,180,280];
-CAR.reset=function(){this.lane=1;this.x=180;this.cars=[];this.dist=0;this.nx=0;this.road=0};
+/* --- Tokyo Drift --- */
+CAR.reset=function(){this.x=180;this.a=0;this.va=0;this.dist=0;this.pts=0;this.k={};this.skid=[];this.cones=[];this.nx=900};
+CAR.mid=d=>180+(70*Math.sin(d/190)+30*Math.sin(d/83))*Math.min(1,Math.max(0,d-300)/700);
+CAR.half=d=>Math.max(68,100-d/450);
 CAR.step=function(dt){
- const sp=Math.min(480,210+this.dist/45);this.dist+=sp*dt;this.road=(this.road+sp*dt)%60;this.me.s=Math.floor(this.dist/20);
- this.x+=(LANE[this.lane]-this.x)*Math.min(1,dt*18);
- this.nx-=sp*dt;
- if(this.nx<=0){const free=Math.floor(Math.random()*3),two=Math.random()<Math.min(.6,.15+this.dist/30000);
-  const l=[0,1,2].filter(i=>i!==free).sort(()=>Math.random()-.5).slice(0,two?2:1);
-  l.forEach(i=>this.cars.push({x:LANE[i],y:-80,c:['#3b7ddd','#f2b632','#35a36b','#8a5cd1','#6d7380'][Math.floor(Math.random()*5)]}));
-  this.nx=270+Math.random()*90}
- for(const o of this.cars){o.y+=sp*dt;if(Math.abs(o.x-this.x)<40&&Math.abs(o.y-400)<68){arcOver(this);break}}
- this.cars=this.cars.filter(o=>o.y<560)};
-function carShape(c,x,y,col,me){
- c.fillStyle='#17171b';[[-27,-26],[19,-26],[-27,14],[19,14]].forEach(([a,b])=>c.fillRect(x+a,y+b,8,18));
- c.fillStyle=col;c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2;c.beginPath();
- if(c.roundRect)c.roundRect(x-22,y-36,44,72,13);else c.rect(x-22,y-36,44,72);c.fill();c.stroke();
- c.fillStyle='#bfe3ff';c.fillRect(x-15,y-(me?18:-4),30,14);
- c.fillStyle=me?'#ff5a4d':'#fff6b0';c.fillRect(x-16,y+29,9,4);c.fillRect(x+7,y+29,9,4)}
+ const sp=Math.min(330,175+this.dist/90),turn=(this.k.r?1:0)-(this.k.l?1:0);
+ this.a=turn?Math.max(-1.2,Math.min(1.2,this.a+turn*2.8*dt)):this.a*Math.max(0,1-1.6*dt);
+ this.va+=(this.a-this.va)*Math.min(1,dt*4); /* gidiş yönü burnu geriden izler: drift */
+ const slip=Math.abs(this.a-this.va);
+ this.x+=Math.sin(this.va)*sp*dt;this.dist+=Math.cos(this.va)*sp*dt;
+ this.pts+=slip>.18?slip*40*dt:0;this.me.s=Math.floor(this.dist/40+this.pts);
+ if(slip>.18)this.skid.push({x:this.x-Math.sin(this.a)*20,d:this.dist-Math.cos(this.a)*20,a:this.a});
+ this.skid=this.skid.filter(p=>this.dist-p.d<160);
+ while(this.nx<this.dist+460){const side=Math.random()<.5?-1:1;
+  this.cones.push({d:this.nx,x:this.mid(this.nx)+side*(this.half(this.nx)-22)});this.nx+=260+Math.random()*180}
+ this.cones=this.cones.filter(o=>this.dist-o.d<160);
+ for(const k of[-22,0,22]){const px=this.x+Math.sin(this.a)*k,d=this.dist+Math.cos(this.a)*k;
+  if(Math.abs(px-this.mid(d))>this.half(d)-7||this.cones.some(o=>Math.hypot(o.x-px,o.d-d)<19)){arcOver(this);return}}};
+function carShape(c,col){
+ c.fillStyle='#000';[[-16,-23],[10,-23],[-16,11],[10,11]].forEach(([a,b])=>c.fillRect(a,b,6,13));
+ c.fillStyle=col;c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();
+ if(c.roundRect)c.roundRect(-13,-27,26,54,8);else c.rect(-13,-27,26,54);c.fill();c.stroke();
+ c.fillStyle='#bfe3ff';c.fillRect(-9,-10,18,10);c.fillRect(-9,9,18,6);
+ c.fillStyle='#fff6b0';c.fillRect(-10,-26,6,4);c.fillRect(4,-26,6,4);
+ c.fillStyle='#ff2d55';c.fillRect(-10,22,6,4);c.fillRect(4,22,6,4);c.fillRect(-15,26,30,3)}
 CAR.draw=function(c){
- c.fillStyle='#4f9e47';c.fillRect(0,0,360,480);c.fillStyle='#4a4b52';c.fillRect(30,0,300,480);
- c.fillStyle='#fff';c.fillRect(30,0,4,480);c.fillRect(326,0,4,480);
- for(let y=-60+this.road;y<480;y+=60){c.fillRect(128,y,4,30);c.fillRect(228,y,4,30)}
- this.cars.forEach(o=>carShape(c,o.x,o.y,o.c,0));
- carShape(c,this.x,400,arcCol,1)};
-function carMove(d){if($('gm').hidden||gsel!=='car')return;
- if(CAR.ph===1)CAR.lane=Math.max(0,Math.min(2,CAR.lane+d));else if(CAR.ph===0||Date.now()-CAR.end>500)arcBegin(CAR)}
-CAR.cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=CAR.cv.getBoundingClientRect();carMove(e.clientX<r.left+r.width/2?-1:1)});
-$('carL').addEventListener('pointerdown',e=>{e.preventDefault();carMove(-1)});
-$('carR').addEventListener('pointerdown',e=>{e.preventDefault();carMove(1)});
+ const Y=360,D=this.dist;c.fillStyle='#0b0b1e';c.fillRect(0,0,360,480);
+ /* şehir ışıkları */
+ for(let i=Math.floor((D-130)/34);i<(D+380)/34;i++){const y=Y-(i*34-D),h=Math.abs(i*7919%97);
+  c.fillStyle=['#ff4fa3','#41e0ff','#ffd34d'][h%3];c.fillRect(h%40,y,5,8);c.fillRect(355-(h*3)%40,y+12,5,8)}
+ for(let y=-8;y<490;y+=8){const d=D+Y-y,m=this.mid(d),w=this.half(d);
+  c.fillStyle='#2b2b3a';c.fillRect(m-w,y,w*2,9);
+  c.fillStyle=Math.floor(d/32)%2?'#ff4fa3':'#41e0ff';c.fillRect(m-w-4,y,4,9);c.fillRect(m+w,y,4,9);
+  if(Math.floor(d/40)%2){c.fillStyle='#6a6a80';c.fillRect(m-2,y,4,9)}}
+ c.fillStyle='rgba(0,0,0,.55)';for(const p of this.skid){const y=Y+D-p.d,dx=Math.cos(p.a)*11,dy=Math.sin(p.a)*11;
+  c.fillRect(p.x-dx-2,y-dy-2,4,5);c.fillRect(p.x+dx-2,y+dy-2,4,5)}
+ for(const o of this.cones){const y=Y+D-o.d;c.fillStyle='#ff7a1a';c.beginPath();c.arc(o.x,y,11,0,7);c.fill();
+  c.fillStyle='#fff';c.beginPath();c.arc(o.x,y,5,0,7);c.fill()}
+ c.save();c.translate(this.x,Y);c.rotate(this.a);carShape(c,arcCol);c.restore()};
+function carHold(k,v){if($('gm').hidden||gsel!=='car')return;
+ if(v&&CAR.ph!==1){if(CAR.ph===0||Date.now()-CAR.end>500)arcBegin(CAR);else return}
+ CAR.k[k]=v}
+[[CAR.cv,e=>{const r=CAR.cv.getBoundingClientRect();return e.clientX<r.left+r.width/2?'l':'r'}],[$('carL'),()=>'l'],[$('carR'),()=>'r']].forEach(([el,side])=>{let k;
+ el.addEventListener('pointerdown',e=>{e.preventDefault();k=side(e);carHold(k,1)});
+ ['pointerup','pointercancel','pointerleave'].forEach(n=>el.addEventListener(n,()=>{if(k)CAR.k[k]=0;k=null}))});
+const carKey={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
 addEventListener('keydown',e=>{if($('gm').hidden)return;
  if(gsel==='fb'&&(e.code==='Space'||e.code==='ArrowUp')){e.preventDefault();if(!e.repeat)fbTap()}
- else if(gsel==='car'&&(e.code==='ArrowLeft'||e.code==='KeyA')){e.preventDefault();if(!e.repeat)carMove(-1)}
- else if(gsel==='car'&&(e.code==='ArrowRight'||e.code==='KeyD')){e.preventDefault();if(!e.repeat)carMove(1)}});
+ else if(gsel==='car'&&carKey[e.code]){e.preventDefault();if(!e.repeat)carHold(carKey[e.code],1)}});
+addEventListener('keyup',e=>{if(carKey[e.code]&&CAR.k)CAR.k[carKey[e.code]]=0});
 
 /* --- midlake (özgün sahne: kâğıt kayıktaki kedi) --- */
 const SEAST=Array.from({length:60},(_,i)=>({x:Math.random()*360,y:Math.random()*290,r:i%9?0.9:1.8}));
