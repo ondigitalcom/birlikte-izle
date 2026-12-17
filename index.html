@@ -6,7 +6,7 @@
 <title>Birlikte İzle</title>
 <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--tx:#1d1d1f;--mu:#6b6b70;--ac:#e5322d;--on:#fff;--at:#e5322d;--bd:#e2e0db;--you:#ecebe7;
+:root{--bg:#f6f5f2;--card:#fff;--tx:#1d1d1f;--mu:#6b6b70;--ac:#e30a17;--on:#fff;--at:#e30a17;--bd:#e2e0db;--you:#ecebe7;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg:#121214;--card:#1c1c20;--tx:#f2f2f3;--mu:#9a9aa2;--bd:#2c2c32;--you:#2a2a30}}
 :root{color-scheme:light dark}
@@ -281,6 +281,10 @@ html.pink h1::after{content:" 🍓"}
 html.pink #bGame{border:3px solid #fff;border-radius:22px;box-shadow:0 5px 0 #ff9fc4}
 html.pink #bGame .nk{display:none}
 html.pink #bGame .hk{display:inline}
+/* ===== Türk bayrağı teması: varsayılan kırmızı ===== */
+html.tr body{background-image:linear-gradient(#e30a17,#e30a17),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%202400%202400%22%3E%3Cdefs%3E%3Cmask%20id%3D%22m%22%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22400%22%20r%3D%22200%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22400%22%20r%3D%22160%22%20fill%3D%22%23000%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M583.33%20400%20764.24%20458.78%20652.43%20304.89V495.11L764.24%20341.22Z%22/%3E%3C/mask%3E%3C/defs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%23e30a17%22%20fill-opacity%3D%22.1%22%20mask%3D%22url%28%23m%29%22/%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%23e30a17%22%20fill-opacity%3D%22.1%22%20mask%3D%22url%28%23m%29%22%20transform%3D%22translate%281200%201200%29%22/%3E%3C/svg%3E");background-repeat:no-repeat,repeat;background-size:100% calc(6px + env(safe-area-inset-top,0px)),180px 180px}
+html.tr h1::before{content:"";display:inline-block;width:1.5em;height:1em;margin-right:.4em;vertical-align:-.12em;border-radius:3px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cpath%20fill%3D%22%23e30a17%22%20d%3D%22M0%200h1200v800H0z%22/%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22400%22%20r%3D%22200%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22400%22%20r%3D%22160%22%20fill%3D%22%23e30a17%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M583.33%20400%20764.24%20458.78%20652.43%20304.89V495.11L764.24%20341.22Z%22/%3E%3C/svg%3E") center/cover}
+html.tr .card{border-top:3px solid #e30a17}
 @media (prefers-color-scheme:dark){
 :root.pink{color-scheme:dark;--bg:#2a1220;--card:#3d1b2e;--tx:#ffe6f1;--mu:#e3a9c3;--bd:#7d3a5a;--you:#55263f}
 html.pink .card{box-shadow:0 6px 0 #5e2a45}
@@ -343,7 +347,7 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
 <script>
 /* site rengi: sayfa çizilmeden önce uygulanır; kayıt yoksa kırmızı */
 (function(){
- const DEF='#e5322d',root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
+ const DEF='#e30a17',root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
  const ok=c=>/^#[0-9a-f]{6}$/i.test(c||'');
  const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
  const lum=a=>{const v=a.map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
@@ -355,6 +359,7 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
    const h=!d?0:(60*(mx===a[0]?(a[1]-a[2])/d:mx===a[1]?(a[2]-a[0])/d+2:(a[0]-a[1])/d+4)+360)%360;
    const pink=d>80&&mx>170&&h>=300&&h<=345;
    root.classList.toggle('pink',pink);
+   root.classList.toggle('tr',cur===DEF||cur==='#e5322d');
    const cabin=h>=12&&h<=42&&mx>=60&&mx<=190&&d/mx>.3;
    root.classList.toggle('cabin',cabin);
    const vamp=mx<=80&&d<=30;
@@ -2038,7 +2043,7 @@ window.legalHasLoc=hasLoc;window.legalAskLoc=askLoc;window.legalBanner=showBanne
 /* ===== site rengi penceresi ===== */
 (function(){
  const box=$('clr'),inp=$('clrIn'),sws=$('sws');
- const P=[['#e5322d','Kırmızı'],['#e8590c','Turuncu'],['#f5c518','Sarı'],['#2f9e44','Yeşil'],['#0c8599','Turkuaz'],['#228be6','Mavi'],['#3b5bdb','Lacivert'],['#7048e8','Mor'],['#d6336c','Pembe'],['#8d5a3b','Kahverengi'],['#343a40','Siyah'],['#ffffff','Beyaz']];
+ const P=[['#e30a17','Türk bayrağı'],['#e8590c','Turuncu'],['#f5c518','Sarı'],['#2f9e44','Yeşil'],['#0c8599','Turkuaz'],['#228be6','Mavi'],['#3b5bdb','Lacivert'],['#7048e8','Mor'],['#d6336c','Pembe'],['#8d5a3b','Kahverengi'],['#343a40','Siyah'],['#ffffff','Beyaz']];
  function mark(){const c=siteColor.get();inp.value=c;[...sws.children].forEach(b=>b.classList.toggle('sel',b.dataset.c===c))}
  P.forEach(([c,n])=>{const b=document.createElement('button');b.type='button';b.dataset.c=c;b.style.background=c;b.title=n;b.setAttribute('aria-label',n);b.onclick=()=>{siteColor.set(c);mark()};sws.append(b)});
  const close=()=>{box.hidden=true;$('bColor').focus()};
