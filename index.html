@@ -283,6 +283,11 @@ html.pink h1::after{content:" 🍓"}
 html.pink #bGame{border:3px solid #fff;border-radius:22px;box-shadow:0 5px 0 #ff9fc4}
 html.pink #bGame .nk{display:none}
 html.pink #bGame .hk{display:inline}
+@media (prefers-color-scheme:dark){
+:root.pink{color-scheme:dark;--bg:#2a1220;--card:#3d1b2e;--tx:#ffe6f1;--mu:#e3a9c3;--bd:#7d3a5a;--you:#55263f}
+html.pink .card{box-shadow:0 6px 0 #5e2a45}
+html.pink #bGame{border-color:#ffd0e4;box-shadow:0 5px 0 #8c3a62}
+}
 :root.cabin{color-scheme:dark;--bg:#2a1a12;--card:#3a261b;--tx:#f6e9da;--mu:#cdb29a;--bd:#704a33;--you:#4d3222}
 html.cabin body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cg%20opacity%3D%22.17%22%3E%3Cg%20transform%3D%22translate%2820%2022%29%20rotate%2835%29%20scale%281%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2872%2014%29%20rotate%28-25%29%20scale%280.85%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28100%2066%29%20rotate%2870%29%20scale%281.1%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2846%2070%29%20rotate%28-50%29%20scale%281%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2814%20106%29%20rotate%2810%29%20scale%280.9%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2884%20106%29%20rotate%28-35%29%20scale%280.8%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),var(--bg)}
 html.cabin h1,html.cabin h2{font-family:Georgia,"Times New Roman",serif}
@@ -358,7 +363,7 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
    root.classList.toggle('vamp',vamp);
    const orman=h>=75&&h<=165&&d>40,karli=mn>=225&&d<=25;
    root.classList.toggle('orman',orman);root.classList.toggle('karli',karli);
-   const dark=(mq.matches&&!pink&&!karli)||vamp||orman,bg=rgb(orman?'#19301f':vamp?'#050506':cabin?'#3a261b':dark?'#1c1c20':'#ffffff'),tx=rgb(cabin?'#f6e9da':dark?'#f2f2f3':'#1d1d1f');
+   const dark=(mq.matches&&!karli)||vamp||orman,bg=rgb(orman?'#19301f':vamp?'#050506':cabin?'#3a261b':pink?(dark?'#3d1b2e':'#fffafc'):dark?'#1c1c20':'#ffffff'),tx=rgb(cabin?'#f6e9da':dark?'#f2f2f3':'#1d1d1f');
   let t=a;for(let k=1;k<=10&&cr(t,bg)<3;k++)t=a.map((x,i)=>Math.round(x+(tx[i]-x)*k/10));
   root.style.setProperty('--ac',cur);
   root.style.setProperty('--on',cr(a,[255,255,255])>=3?'#ffffff':'#141416');
@@ -1974,7 +1979,7 @@ window.legalHasLoc=hasLoc;window.legalAskLoc=askLoc;window.legalBanner=showBanne
   const dt=Math.min(.05,(now-last)/1000||0),t=now/1000;last=now;
   cx.clearRect(0,0,W,H);
   if(fl.length){
-   const v=$('vid').getBoundingClientRect(),c=document.documentElement.classList,img=c.contains('cabin')||c.contains('vamp')||c.contains('orman')||(!c.contains('karli')&&dm.matches&&!c.contains('pink'))?white:blue;
+   const v=$('vid').getBoundingClientRect(),c=document.documentElement.classList,img=c.contains('cabin')||c.contains('vamp')||c.contains('orman')||(!c.contains('karli')&&dm.matches)?white:blue;
    const wind=14*Math.sin(t*.23)+9*Math.sin(t*.61+1.7);
    cx.save();cx.beginPath();cx.rect(0,0,W,H);cx.rect(v.left-2,v.top-2,v.width+4,v.height+4);cx.clip('evenodd');
    for(const f of fl){
