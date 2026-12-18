@@ -456,7 +456,7 @@ const $=id=>document.getElementById(id);
 const room=(location.hash.match(/#r=([\w-]+)/)||[])[1];
 const isHost=!room;
 document.body.classList.add(isHost?'host':'guest');if(isHost){const t=document.getElementById('tc');if(t)t.remove()}
-const MAXP=4;let ME=isHost?0:1;const dName=i=>i===0?'Kurucu':i===1?'İzleyici':'İzleyici '+i;const DEMO=['🎬','🍿','🎮','🚀'];const PN=[0,1,2,3].map(dName),PE=DEMO.slice(),PD=['','','',''],PON=[1,0,0,0];const N=i=>PN[i]||'?';
+const MAXP=4;const MUTE=[0,0,0,0];let ME=isHost?0:1;const dName=i=>i===0?'Kurucu':i===1?'İzleyici':'İzleyici '+i;const DEMO=['🎬','🍿','🎮','🚀'];const PN=[0,1,2,3].map(dName),PE=DEMO.slice(),PD=['','','',''],PON=[1,0,0,0];const N=i=>PN[i]||'?';
 const cleanName=v=>String(v==null?'':v).replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
 let myName='';try{myName=cleanName(localStorage.getItem('bi_name'))}catch(e){}
 if(myName)PN[ME]=myName;
@@ -596,7 +596,7 @@ function send(o,to){
  if(isHost){let ok=false;for(let k=1;k<MAXP;k++){const c=conns[k];if(c&&c.open&&(to===undefined||to===k)){try{c.send(o);ok=true}catch(e){}}}return ok}
  if(conn&&conn.open){conn.send(o);return true}return false}
 const RELAY=new Set(['chat','imgc','edit','rx','bb','fb','car','sea','cat']);
-const MUTE=[0,0,0,0],MT=new Set(['chat','imgc','edit','rx','sug']);
+const MT=new Set(['chat','imgc','edit','rx','sug']);
 function muteToggle(k){MUTE[k]=MUTE[k]?0:1;send({t:'mute',on:MUTE[k]},k);log(N(k)+(MUTE[k]?' sessize alındı: mesajları ve önerileri gösterilmiyor':' sessizden çıkarıldı'));chips()}
 function pChange(){try{chips()}catch(e){}try{gRefresh()}catch(e){}try{gdotUp()}catch(e){}try{if(gsel==='menu')glabels()}catch(e){}}
 function roster(){PON[0]=1;for(let k=1;k<MAXP;k++)PON[k]=conns[k]&&conns[k].open?1:0;PN[0]=myName||dName(0);PE[0]=myEmo||DEMO[0];
