@@ -376,6 +376,24 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
 #ytn .ytm{font-size:14px;line-height:1.3;margin-top:1px;font-weight:600}
 #ytn .ytx{flex:none;width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;background:rgba(127,127,127,.18);color:var(--mu);font-size:15px;line-height:1}
 @media(prefers-reduced-motion:reduce){#ytn,#ytn.on .ytic{transition:opacity .3s;animation:none}}
+
+/* ===== oylama + kullanıcı menüsü ===== */
+#poll{border:1px solid var(--ac);border-radius:12px;padding:10px;margin-bottom:10px;background:var(--bg)}
+#poll .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+#poll .ph span{color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+#poll .pn{margin-top:4px;font-size:13px;color:var(--mu)}
+#poll .opt{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;width:100%;min-height:56px;margin-top:8px;padding:6px 10px 6px 6px;text-align:left;white-space:normal;font-weight:500;font-size:14px;overflow:hidden}
+#poll .opt .th{width:72px;height:42px;border-radius:8px;object-fit:cover;background:rgba(127,127,127,.18);display:flex;align-items:center;justify-content:center;font-size:20px}
+#poll .opt .lb{min-width:0;overflow-wrap:anywhere;line-height:1.3}
+#poll .opt .lb small{display:block;color:var(--mu);font-weight:400;font-size:12px}
+#poll .opt .cn{font-variant-numeric:tabular-nums;color:var(--mu);font-size:13px;white-space:nowrap}
+#poll .opt.sel{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+#poll .opt.win{border-color:#2e9d4f;box-shadow:inset 0 0 0 2px #2e9d4f}
+#um{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+#um .box{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:18px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#um h2{font-size:17px;margin:0 0 8px;overflow-wrap:anywhere}#um p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--mu)}
+#um .acts{display:grid;gap:8px}
+button.dng{background:#c62828;color:#fff;border:0}
 </style>
 <script>
 /* site rengi: sayfa çizilmeden önce uygulanır; kayıt yoksa kırmızı */
@@ -458,6 +476,7 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
 <div class="grid">
   <section class="card">
     <div class="line"><input id="url" placeholder="Video linkini yapıştır (YouTube, Google Drive, .mp4)"><button id="bLoad">Oynat</button></div>
+    <div id="poll" hidden></div>
     <div class="vid" id="vid"><div class="ph" id="phT"><div>Bir YouTube linki yapıştır<br><span class="mu">İkiniz de aynı anda izlersiniz</span></div></div><div id="shield"></div></div>
     <div class="ctl">
       <button class="alt guest-only" id="bMute">🔊 Ses açık</button>
@@ -466,7 +485,7 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
       <button class="alt adm-only" id="bAP" title="Videoyu oynat veya durdur">⏯ Oynat / Durdur</button>
       <button class="alt host-only" id="bLock" title="Kilitliyken Yeni link düğmesi çalışmaz"></button>
     </div>
-    <p class="mu note guest-only">Video kurucuyla birlikte oynar. Video sessiz başlar; videodaki “Dokun: sesi aç” düğmesine bas. Link yapıştırıp öneri de gönderebilirsin.</p>
+    <p class="mu note guest-only">Video kurucuyla birlikte oynar. Video sessiz başlar; videodaki “Dokun: sesi aç” düğmesine bas. Link yapıştırıp öneri gönderebilirsin; kurucu 3 dakika içinde cevap vermezse öneriler için oylama açılır.</p>
   </section>
   <section class="card chat">
     <div id="log"><div class="m sys">Arkadaşın linke tıklayınca yazışabilirsiniz.</div></div>
@@ -479,6 +498,7 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
 <footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">Şikâyet bildir</a><span>© 2026 OP-N Digital · v19</span><nav class="lgl" aria-label="Yasal metinler"><button class="lk" data-lg="aydinlatma">KVKK Aydınlatma</button><button class="lk" data-lg="gizlilik">Gizlilik</button><button class="lk" data-lg="cerez">Çerezler</button><button class="lk" data-lg="kosullar">Kullanım Koşulları</button><button class="lk" data-lg="tercih">Tercihlerim</button></nav><div class="ftx guest-only"><span id="admS" role="status"></span><span id="admBox"><input id="admC" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="kod" aria-label="Yönetici kodu"><button class="alt" id="admB">Gir</button></span></div><div class="cr">opancial &amp; midlake emeği ile hazırlanmıştır.</div></footer>
 </div>
 
+<div id="um" hidden role="dialog" aria-modal="true" aria-labelledby="umT"><div class="box"><h2 id="umT"></h2><p id="umP">Bu kişiyi sessize alabilir veya odadan atabilirsin. Atılan kişi 30 dakika boyunca bu odaya giremez.</p><div class="acts"><button class="alt" id="umMute"></button><button class="alt" id="umKick"></button><button class="alt" id="umX">Vazgeç</button></div></div></div>
 <div id="nd" hidden role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="box"><h2 id="ndT">👋 Adın ve emojin</h2><p>Hesap açmana gerek yok. Yazdığın ad sohbette ve oyunlarda görünür; yalnızca odadaki diğer kişiye gösterilir ve cihazında saklanır. Boş bırakırsan “Kurucu” veya “İzleyici” olarak görünürsün.</p><input id="ndIn" maxlength="20" autocomplete="nickname" placeholder="Adın veya takma adın"><div id="ndEmo" role="group" aria-label="Emoji seç"></div><div class="acts"><button class="alt" id="ndSkip">Şimdi değil</button><button id="ndOk">Kaydet</button></div></div></div>
 <div id="lg" hidden role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="lgb"><div class="lgh"><b id="lgT"></b><button class="alt" id="lgX" aria-label="Kapat">✕ Kapat</button></div><div class="lgt" id="lgt" role="tablist"></div><div class="lgc" id="lgC" tabindex="0"></div></div></div>
 <div id="lc" hidden role="dialog" aria-modal="true" aria-labelledby="lcT"><div class="box"><h2 id="lcT">📍 Konum izni (açık rıza)</h2><p>Hava durumunu ve yağmur efektini göstermek için cihazının yaklaşık konumu (yaklaşık 1 km hassasiyetle) Open-Meteo hava durumu servisine gönderilir. Konumun bizde saklanmaz. İzin vermezsen yalnızca hava durumu çalışmaz, diğer her şey aynen çalışır. İznini istediğin zaman <b>Tercihlerim</b> bölümünden geri alabilirsin.</p><p><button class="il" id="lcMore">Açık rıza metnini oku</button></p><div class="acts"><button class="alt" id="lcNo">Vazgeç</button><button id="lcYes">İzin veriyorum</button></div></div></div>
@@ -539,16 +559,17 @@ function chips(){for(let k=0;k<MAXP;k++){const el=$('c'+k),here=k===ME||!!PON[k]
  el.hidden=!here&&!isHost;el.textContent='';el.style.opacity=here?'':'.5';
  if(here){el.append(nm(k));if(me)el.append(' (sen)');if(isHost?MUTE[k]:ADMOK&&AMUTE[k])el.append(' 🔇');if(isHost){const i=k===0?devStr:PD[k];if(i)el.append(' · '+i)}}
  else el.append('Boş · bekleniyor');
- const mu=(isHost||ADMOK)&&!me&&here&&k>0,act=me?()=>{if(window.openNameDialog)window.openNameDialog()}:mu?()=>muteToggle(k):null;
+ const mu=(isHost||ADMOK)&&!me&&here&&k>0,act=me?()=>{if(window.openNameDialog)window.openNameDialog()}:mu?()=>openUm(k):null;
  el.classList.toggle('own',me);el.classList.toggle('mut',mu);el.tabIndex=act?0:-1;if(act)el.setAttribute('role','button');else el.removeAttribute('role');
- el.title=me?'Adını ve emojini değiştir':mu?((isHost?MUTE[k]:AMUTE[k])?'Sessizden çıkar':'Mesaj ve önerilerini sessize al'):'';
+ el.title=me?'Adını ve emojini değiştir':mu?'Sessize al veya odadan at':'';
  el.onclick=act;
- el.onkeydown=act?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}:null}}
+ el.onkeydown=act?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}:null}
+ try{umRefresh()}catch(e){}}
 chips();
 
 /* arayüz yardımcıları */
 function status(t,on){$('st').textContent=t;$('dot').classList.toggle('on',!!on)}
-function ui(on){if(!on){try{[FB,CAR,SEA].forEach(A=>{A.ops.forEach(p=>p.on=0);arcScore(A)})}catch(e){}try{BB.ops.forEach(p=>p.on=0);bbscore()}catch(e){}}
+function ui(on){if(!on&&!isHost){try{PV=null;pollDraw()}catch(e){}}if(!on){try{[FB,CAR,SEA].forEach(A=>{A.ops.forEach(p=>p.on=0);arcScore(A)})}catch(e){}try{BB.ops.forEach(p=>p.on=0);bbscore()}catch(e){}}
  $('msg').disabled=$('bSend').disabled=$('bPic').disabled=$('bEmo').disabled=!on}
 function add(el){$('log').appendChild(el);$('log').scrollTop=1e9}
 function log(t){const d=document.createElement('div');d.className='m sys';d.textContent=t;add(d)}
@@ -630,17 +651,17 @@ function send(o,to){
  if(isHost){let ok=false;for(let k=1;k<MAXP;k++){const c=conns[k];if(c&&c.open&&(to===undefined||to===k)){try{c.send(o);ok=true}catch(e){}}}return ok}
  if(conn&&conn.open){conn.send(o);return true}return false}
 const RELAY=new Set(['chat','imgc','edit','rx','bb','fb','car','sea']);
-const MT=new Set(['chat','imgc','edit','rx','sug']);
+const MT=new Set(['chat','imgc','edit','rx','sug','pv']);
 function muteToggle(k){if(!isHost){if(ADMOK)send({t:'adm',a:'mute',k});return}MUTE[k]=MUTE[k]?0:1;send({t:'mute',on:MUTE[k]},k);log(N(k)+(MUTE[k]?' sessize alındı: mesajları ve önerileri gösterilmiyor':' sessizden çıkarıldı'));chips()}
 function pChange(){try{chips()}catch(e){}try{gRefresh()}catch(e){}try{gdotUp()}catch(e){}try{if(gsel==='menu')glabels()}catch(e){}}
 function roster(){PON[0]=1;for(let k=1;k<MAXP;k++)PON[k]=conns[k]&&conns[k].open?1:0;PN[0]=myName||dName(0);PE[0]=myEmo||DEMO[0];
- send({t:'roster',n:PN,e:PE,on:PON});pChange()}
+ send({t:'roster',n:PN,e:PE,on:PON});pChange();try{pollCheck()}catch(e){}}
 function hostStat(){const n=PON.slice(1).filter(Boolean).length;status(n?'bağlı ('+(n+1)+'/4 kişi)':'izleyici bekleniyor',n>0)}
 function wire(c,k){
  const host=isHost;
  const ok=()=>{
   if(host){if(conns[k]!==c)return;send({t:'slot',s:k},k);roster();hostStat();log(N(k)+' bağlandı 🎉');
-   if(curId)send({t:'load',id:curId,time:cur,p:playing},k)}
+   if(curId)send({t:'load',id:curId,time:cur,p:playing},k);try{pollSync(k)}catch(e){}}
   else{if(conn!==c||full)return;seen=Date.now();$('retryBar').hidden=true;status('bağlı',true);send({t:'name',n:myName,e:myEmo});send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v20 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'});log('Bağlandınız! 🎉');chips()}
   ui(true)};
  c.on('open',ok);
@@ -728,6 +749,7 @@ function startHost(id,tries){
  peer.on('open',i=>{link=base+'#r='+i;$('bCopy').disabled=false;hostStat()});
  const accept=c=>{
   const tok=String((c.metadata&&c.metadata.tok)||'').slice(0,40);
+  if(tok&&banned(tok)){c.on('open',()=>{try{c.send({t:'kick',b:1})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},600)});return}
   let k=0;if(tok)for(let j=1;j<MAXP;j++)if(toks[j]===tok){k=j;break}
   if(!k&&vlock){c.on('open',()=>{c.send({t:'locked'});setTimeout(()=>{try{c.close()}catch(e){}},600)});if(Date.now()-lastLockLog>15000){lastLockLog=Date.now();log('Oda kilitli: yeni biri girmeye çalıştı, kilidi açınca alınacak.')}return}
   if(!k){
@@ -780,7 +802,7 @@ $('bCopy').onclick=async()=>{
  try{await navigator.clipboard.writeText(link)}catch(e){const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
  $('bCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('bCopy').textContent='🔗 Davet linkini kopyala',2000)};
 $('bNew').onclick=()=>{if(vlock||!confirm('Eski davet linki iptal olur ve bağlı olan kişiler çıkarılır. Devam?'))return;
- for(let k=1;k<MAXP;k++){toks[k]=null;MUTE[k]=0;ADM[k]=0;lastLeftS[k]=0;const o=conns[k];conns[k]=null;if(o){try{o.close()}catch(e){}}PON[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k]}const n=rid();try{localStorage.setItem('bi_room',n)}catch(e){}
+ for(let k=1;k<MAXP;k++){toks[k]=null;MUTE[k]=0;ADM[k]=0;lastLeftS[k]=0;const o=conns[k];conns[k]=null;if(o){try{o.close()}catch(e){}}PON[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k]}try{BAN={};banSave();sugClear()}catch(e){}const n=rid();try{localStorage.setItem('bi_room',n)}catch(e){}
  if(conn){try{conn.close()}catch(e){}conn=null}remoteDev=null;ui(false);chips();$('bCopy').disabled=true;
  try{peer.destroy()}catch(e){}startHost(n);log('Yeni davet linki hazır, eskisi artık çalışmaz.')};
 
@@ -985,9 +1007,9 @@ function setLock(on){vlock=!!on;$('bNew').disabled=vlock;const b=$('bLock');b.in
 $('bLock').onclick=()=>{if(!isHost){if(ADMOK)send({t:'adm',a:'lock'});return}setLock(!vlock);log(vlock?'Kilitlendi: yeni kimse odaya giremez (ayrılanlar geri dönebilir). Yeni link de yapılamaz.':'Kilit açıldı: yeni kişiler girebilir')};
 setLock(false);
 $('bLoad').onclick=()=>{const id=vidSrc($('url').value);if(!id)return alert('Geçerli bir video linki değil (YouTube, Google Drive paylaşım linki veya .mp4/.webm)');
- if(isHost){load(id,0,true);send({t:'load',id,time:0,p:true});log('Video açıldı')}
+ if(isHost){sugClear();load(id,0,true);send({t:'load',id,time:0,p:true});log('Video açıldı')}
  else if(ADMOK){if(send({t:'adm',a:'load',id})){$('url').value='';log('Video açılıyor…')}else log('Bağlı değilsin')}
- else{if(send({t:'sug',id})){log('Öneri gönderildi, '+N(0)+' kabul ederse oynayacak');$('url').value=''}else log('Bağlı değilsin')}};
+ else{if(send({t:'sug',id})){log('Öneri gönderildi, '+N(0)+' kabul ederse oynayacak. 3 dakika içinde cevap gelmezse oylama açılır.');$('url').value=''}else log('Bağlı değilsin')}};
 $('bFs').onclick=()=>{const v=$('vid'),f=yp&&yp.getIframe?yp.getIframe():null;
  const fn=v.requestFullscreen||v.webkitRequestFullscreen;
  if(fn)fn.call(v);else if(f&&(f.requestFullscreen||f.webkitRequestFullscreen))(f.requestFullscreen||f.webkitRequestFullscreen).call(f)};
@@ -1013,11 +1035,14 @@ function suggest(id,from){if(!okSrc(id)||pend>=5)return;pend++;
  const box=document.createElement('div'),im=document.createElement('img'),info=document.createElement('div'),row=document.createElement('div');
  if(!isUrl(id)){im.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';im.className='pic';im.style.cursor='default'}
  info.textContent='Bir video önerdi 🎬'+(isUrl(id)?' ('+new URL(id).hostname+')':'');row.className='row2';
- const fin=s=>{pend--;row.textContent=s};
+ let done=false,it=SUGS.find(s=>s.v===id);
+ const fin=s=>{if(done)return;done=true;pend--;row.textContent=s};
+ if(!it){it={v:id,f:from,cl:[]};SUGS.push(it)}
+ it.cl.push(fin);sugArm();
  const yes=document.createElement('button');yes.textContent='✓ Kabul et';
- yes.onclick=()=>{fin('✓ Kabul edildi');load(id,0,true);send({t:'load',id,time:0,p:true});send({t:'sugres',ok:true},from)};
+ yes.onclick=()=>{if(done)return;fin('✓ Kabul edildi');sugClear();load(id,0,true);send({t:'load',id,time:0,p:true});send({t:'sugres',ok:true},from)};
  const no=document.createElement('button');no.className='alt';no.textContent='✕ Reddet';
- no.onclick=()=>{fin('✕ Reddedildi');send({t:'sugres',ok:false},from)};
+ no.onclick=()=>{if(done)return;fin('✕ Reddedildi');send({t:'sugres',ok:false},from);sugDrop1(it,fin)};
  row.append(yes,no);box.append(...(isUrl(id)?[]:[im]),info,row);msg(from,false,box,{sn:'🎬 Video önerisi'})}
 
 /* gelen mesajlar: rol bazlı yetki */
@@ -1050,9 +1075,11 @@ function recv(m){
  if(t==='rx'){rxGet(m);return}
  if(t==='mute'){if(!isHost&&m.f===0)log(m.on?'Kurucu seni sessize aldı: mesajların ve önerilerin gösterilmiyor':'Kurucu seni sessizden çıkardı');return}
  if(isHost){ /* İzleyici sadece: ask, sug */
-  if(t==='ask')sendSync(true,m.f);else if(t==='sug')suggest(m.id,m.f);else if(t==='vs')log(N(m.f)+' · video: '+String(m.s).slice(0,80))}
+  if(t==='ask')sendSync(true,m.f);else if(t==='sug')suggest(m.id,m.f);else if(t==='pv')pollVote(m.f,m.i);else if(t==='vs')log(N(m.f)+' · video: '+String(m.s).slice(0,80))}
  else{ /* Kurucudan gelen komutlar */
   if(t==='play')hp=true;else if(t==='pause')hp=false;else if(t==='tick'||t==='load')hp=!!m.p;
+  if(t==='pl'){if(m.f===0)pollRecv(m);return}
+  if(t==='kick'){if(m.f===0)gotKick(m);return}
   if(t==='locked'){full=true;ui(false);status('oda kilitli, kurucu açınca girilecek');if(lockTries++===0)log('Oda kilitli: kurucu kilidi açınca otomatik girilecek.');if(lockTries<100)setTimeout(()=>{full=false;if(guestRedial)guestRedial()},8000)}
   else if(t==='full'){full=true;ui(false);status('oda dolu görünüyor, tekrar deneniyor...');
    if(fullTries++<12){if(fullTries===1)log('Oda şu an dolu görünüyor. Eski bağlantın temizlenince otomatik girilecek.');
@@ -1062,7 +1089,7 @@ function recv(m){
   else if(t==='play')apply(()=>{if(Math.abs(cur-m.time)>1.5)cmd('seekTo',[+m.time||0,true]);cmd('playVideo')});
   else if(t==='pause')apply(()=>{cmd('pauseVideo');cmd('seekTo',[+m.time||0,true])});
   else if(t==='tick')apply(()=>{if(m.force||Math.abs(cur-m.time)>2.5)cmd('seekTo',[+m.time||0,true]);if(m.force||!!m.p!==playing)cmd(m.p?'playVideo':'pauseVideo')});
-  else if(t==='sugres')log(m.ok?N(0)+' önerini kabul etti ✓':N(0)+' önerini kabul etmedi')}}
+  else if(t==='sugres')log(m.p?(m.ok?'🗳️ Önerin oylamayı kazandı, video açılıyor 🎉':'🗳️ Önerin oylamada seçilmedi'):(m.ok?N(0)+' önerini kabul etti ✓':N(0)+' önerini kabul etmedi'))}}
 
 /* bağlantı canlılık kontrolü */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t0=Date.now();
@@ -1854,7 +1881,7 @@ async function admHash(code){const c=String(code).toUpperCase().replace(/[^A-Z0-
  const k=await crypto.subtle.importKey('raw',en.encode(c),'PBKDF2',false,['deriveBits']);
  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:en.encode(ADM_SALT),iterations:150000},k,256);
  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function admPush(){for(let k=1;k<MAXP;k++)if(ADM[k]&&conns[k]&&conns[k].open)send({t:'adm',a:'st',m:MUTE.slice(),l:vlock?1:0},k)}
+function admPush(){for(let k=1;k<MAXP;k++)if(ADM[k]&&conns[k]&&conns[k].open)send({t:'adm',a:'st',m:MUTE.slice(),l:vlock?1:0,d:ADM.slice()},k)}
 async function admTry(k,code){
  const now=Date.now();admFail=admFail.filter(t=>now-t<60000);
  if(admFail.length>=8){send({t:'adm',a:'no',r:'Çok fazla deneme. Bir dakika sonra tekrar dene.'},k);return}
@@ -1867,14 +1894,15 @@ function admRecv(m){
  if(isHost){const k=m.f;if(!Number.isInteger(k)||k<1||k>=MAXP||typeof m.a!=='string')return;
   if(m.a==='code'){if(typeof m.c==='string')admTry(k,m.c.slice(0,40));return}
   if(!ADM[k])return;
-  if(m.a==='load'){if(okSrc(m.id)){load(m.id,0,true);send({t:'load',id:m.id,time:0,p:true});log('Video açıldı ('+N(k)+' · yönetici)')}}
+  if(m.a==='load'){if(okSrc(m.id)){sugClear();load(m.id,0,true);send({t:'load',id:m.id,time:0,p:true});log('Video açıldı ('+N(k)+' · yönetici)')}}
   else if(m.a==='pp'){if(playing)cmd('pauseVideo');else cmd('playVideo')}
   else if(m.a==='lock'){setLock(!vlock);log(vlock?'Kilitlendi ('+N(k)+' · yönetici)':'Kilit açıldı ('+N(k)+' · yönetici)');admPush()}
   else if(m.a==='mute'){const t=m.k;if(Number.isInteger(t)&&t>=1&&t<MAXP&&t!==k&&PON[t]){muteToggle(t);admPush()}}
+  else if(m.a==='kick'){const t=m.k;if(Number.isInteger(t)&&t>=1&&t<MAXP&&t!==k&&PON[t]){if(ADM[t])send({t:'adm',a:'no',r:'Başka bir yöneticiyi atamazsın.'},k);else{kick(t,k);admPush()}}}
   return}
  if(m.f!==0)return;
  if(m.a==='ok')admSet(true);
- else if(ADMOK&&m.a==='st'){for(let k=0;k<MAXP;k++)AMUTE[k]=m.m&&m.m[k]?1:0;setLock(!!m.l);chips()}
+ else if(ADMOK&&m.a==='st'){for(let k=0;k<MAXP;k++)AMUTE[k]=m.m&&m.m[k]?1:0;setLock(!!m.l);for(let i=0;i<MAXP;i++)AADM[i]=m.d&&m.d[i]?1:0;chips()}
  else if(m.a==='no')admMsg(String(m.r||'Olmadı').slice(0,80))}
 let admT=0;
 function admMsg(t,keep){const e=$('admS');e.textContent=t;e.className=keep?'ok':'';clearTimeout(admT);if(!keep)admT=setTimeout(()=>{e.textContent=''},4500)}
@@ -1887,6 +1915,134 @@ function admGo(){const c=$('admC').value.trim();if(!c)return;
 $('admB').onclick=admGo;$('admC').onkeydown=e=>{if(e.key==='Enter')admGo()};
 $('bAP').onclick=()=>{if(ADMOK)send({t:'adm',a:'pp'})};
 if(isHost)setInterval(()=>{for(let k=1;k<MAXP;k++)if(ADM[k]&&!PON[k])ADM[k]=0;if(ADM.some(Boolean))admPush()},3000);
+
+/* ===== video önerisi oylaması: kurucu 3 dk cevap vermezse izleyiciler oylar ===== */
+var SUG_MS=180000,POLL_MS=45000,BAN_MS=1800000;
+var SUGS=[],SUGT=0,SUGE=0,POLL=null,POLLT=0,PV=null,AADM=[0,0,0,0];
+function pollCounts(){return POLL.o.map((_,i)=>Object.keys(POLL.vt).filter(f=>POLL.vt[f]===i).length)}
+function pollMsg(k){
+ if(POLL){const m={a:'vote',id:POLL.id,o:POLL.o.map(x=>({v:x.v,b:x.b})),c:pollCounts(),ms:Math.max(0,POLL.end-Date.now())};if(k!==undefined)m.my=POLL.vt[k]===undefined?-1:POLL.vt[k];return m}
+ if(SUGS.length&&SUGT)return{a:'wait',n:SUGS.length,ms:Math.max(0,SUGE-Date.now())};
+ return{a:'off'}}
+function pollBroadcast(){const m=pollMsg();send(Object.assign({t:'pl'},m));pollRecv(m)}
+function pollSync(k){send(Object.assign({t:'pl'},pollMsg(k)),k)}
+function sugArm(){
+ if(!POLL&&!SUGT){SUGE=Date.now()+SUG_MS;SUGT=setTimeout(sugFire,SUG_MS);log('🗳️ Öneri geldi: 3 dakika içinde kabul veya reddetmezsen izleyiciler için oylama açılır.')}
+ if(!POLL)pollBroadcast()}
+function sugDrop1(it,fin){it.cl=it.cl.filter(f=>f!==fin);
+ if(!it.cl.length){SUGS=SUGS.filter(s=>s!==it);if(!SUGS.length&&!POLL){clearTimeout(SUGT);SUGT=0;pollBroadcast()}}}
+function sugClear(why){clearTimeout(SUGT);SUGT=0;clearTimeout(POLLT);const had=!!POLL||SUGS.length>0;POLL=null;
+ SUGS.forEach(s=>s.cl.slice().forEach(f=>f(why||'Başka bir video açıldı')));SUGS=[];if(had)pollBroadcast()}
+function sugDropFrom(k){if(POLL)delete POLL.vt[k];
+ SUGS.filter(s=>s.f===k).forEach(s=>s.cl.slice().forEach(f=>f('Öneren odadan çıkarıldı')));SUGS=SUGS.filter(s=>s.f!==k);
+ if(!SUGS.length&&!POLL&&SUGT){clearTimeout(SUGT);SUGT=0}pollBroadcast()}
+function sugFire(){SUGT=0;
+ if(playing){ /* video oynarken araya girme: durunca/bitince oylama açılır */
+  SUGE=Date.now();SUGT=setTimeout(sugFire,5000);pollBroadcast();return}
+ const live=SUGS.filter(s=>PON[s.f]&&conns[s.f]&&conns[s.f].open);
+ SUGS.filter(s=>!live.includes(s)).forEach(s=>s.cl.slice().forEach(f=>f('Öneren ayrıldı')));SUGS=live.slice();
+ if(!live.length){pollBroadcast();return}
+ const o=live.map(s=>({v:s.v,b:s.f,it:s}));
+ if(o.length===1){log('🗳️ Kurucu cevap vermedi, tek öneri vardı: otomatik açıldı');sugResolve(o,0,[0],false);return}
+ POLL={id:rid().slice(2,10),o,vt:{},end:Date.now()+POLL_MS};
+ POLLT=setTimeout(pollFinish,POLL_MS);log('🗳️ Kurucu cevap vermedi: '+o.length+' video için oylama başladı');pollBroadcast()}
+function pollVote(f,i){
+ if(!POLL||!Number.isInteger(f)||f<0||f>=MAXP||!Number.isInteger(i)||i<0||i>=POLL.o.length)return;
+ if(f>0&&!(conns[f]&&conns[f].open))return;
+ POLL.vt[f]=i;pollBroadcast();pollCheck()}
+function pollCheck(){if(!POLL)return;const el=[];
+ for(let k=1;k<MAXP;k++)if(PON[k]&&conns[k]&&conns[k].open&&!MUTE[k])el.push(k);
+ if(el.length&&el.every(k=>POLL.vt[k]!==undefined))pollFinish()}
+function pollFinish(){if(!POLL)return;clearTimeout(POLLT);const P=POLL,c=pollCounts(),mx=Math.max(...c),top=[];
+ c.forEach((n,i)=>{if(n===mx)top.push(i)});
+ const w=mx===0?0:top[Math.floor(Math.random()*top.length)];
+ POLL=null;sugResolve(P.o,w,c,true,P.id)}
+function sugResolve(o,w,c,poll,pid){const win=o[w];
+ SUGS=SUGS.filter(s=>!o.some(x=>x.it===s));
+ o.forEach((x,i)=>{x.it.cl.slice().forEach(f=>f(i===w?'✓ Seçildi':'✕ Seçilmedi'));send({t:'sugres',ok:i===w,p:1},x.b)});
+ load(win.v,0,true);send({t:'load',id:win.v,time:0,p:true});
+ if(poll){log('🗳️ Oylama bitti: '+N(win.b)+' kişinin önerdiği video açıldı ('+c[w]+' oy)');
+  const m={a:'end',id:pid,o:o.map(x=>({v:x.v,b:x.b})),c,w,ms:0};send(Object.assign({t:'pl'},m));pollRecv(m);
+  setTimeout(()=>{if(!POLL)pollBroadcast()},8000)}
+ else pollBroadcast();
+ if(SUGS.length&&!SUGT&&!POLL){SUGE=Date.now()+SUG_MS;SUGT=setTimeout(sugFire,SUG_MS)}}
+/* izleyici / ortak arayüz */
+function pollRecv(m){
+ if(!m||m.a==='off'){PV=null;pollDraw();return}
+ const end=Date.now()+Math.max(0,Math.min(36e5,+m.ms||0));
+ if(m.a==='wait'){PV={a:'wait',id:'',n:Math.max(1,Math.min(99,+m.n||1)),end,my:-1,o:[],c:[],w:-1}}
+ else if(m.a==='vote'||m.a==='end'){
+  const raw=Array.isArray(m.o)?m.o.slice(0,6):[];
+  const o=raw.map(x=>x&&okSrc(x.v)?{v:x.v,b:Number.isInteger(x.b)&&x.b>=0&&x.b<MAXP?x.b:0}:null);
+  if(!o.length||o.includes(null)){PV=null;pollDraw();return}
+  const c=o.map((_,i)=>{const n=+(m.c&&m.c[i]);return n>=0&&n<=9?n|0:0});
+  const id=String(m.id||'').slice(0,12),same=!!PV&&PV.id===id;
+  PV={a:m.a,id,o,c,end,n:o.length,w:Number.isInteger(m.w)?m.w:-1,my:same?PV.my:-1};
+  if(Number.isInteger(m.my))PV.my=m.my}
+ else{PV=null}
+ pollDraw()}
+function pollMine(i){if(!PV||PV.a!=='vote'||!(i>=0&&i<PV.o.length))return;
+ if(isHost)pollVote(0,i);else if(!send({t:'pv',i}))return;
+ if(PV)PV.my=i;pollDraw()}
+function pollDraw(){const el=$('poll');el.textContent='';
+ if(!PV){el.hidden=true;return}
+ el.hidden=false;
+ const h=document.createElement('div');h.className='ph';const b=document.createElement('b'),t=document.createElement('span');t.id='pollT';
+ if(PV.a==='wait'){b.textContent='🎬 '+PV.n+' video önerisi bekliyor';h.append(b,t);el.append(h);
+  const s=document.createElement('div');s.className='pn';s.id='pollS';el.append(s);pollTick();return}
+ b.textContent=PV.a==='end'?'✅ Oylama bitti':'🗳️ Hangi video açılsın?';h.append(b,t);el.append(h);
+ PV.o.forEach((x,i)=>{
+  const bt=document.createElement('button');bt.type='button';
+  bt.className='alt opt'+(PV.my===i?' sel':'')+(PV.a==='end'&&PV.w===i?' win':'');
+  let th;if(okId(x.v)){th=document.createElement('img');th.src='https://i.ytimg.com/vi/'+x.v+'/mqdefault.jpg';th.alt=''}else{th=document.createElement('div');th.textContent='🎞️'}
+  th.className='th';
+  const lb=document.createElement('div');lb.className='lb';lb.append('Öneren: ',nm(x.b));
+  const sm=document.createElement('small');let host='YouTube';if(!okId(x.v)){try{host=new URL(x.v).hostname}catch(e){host='video'}}sm.textContent=host;lb.append(sm);
+  const cn=document.createElement('span');cn.className='cn';cn.textContent=PV.c[i]+' oy'+(PV.my===i?' ✓':'');
+  bt.append(th,lb,cn);bt.onclick=()=>pollMine(i);el.append(bt)});
+ pollTick()}
+function pollTick(){if(!PV)return;const left=Math.max(0,PV.end-Date.now());
+ if(PV.a==='vote'){const t=$('pollT');if(t)t.textContent=Math.ceil(left/1000)+' sn'}
+ else if(PV.a==='wait'){const s=$('pollS');if(!s)return;
+  if(left>0){const sec=Math.ceil(left/1000);s.textContent='Kurucu cevap vermezse oylama '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' sonra açılır.'}
+  else s.textContent='Video durunca veya bitince oylama açılacak.'}}
+setInterval(pollTick,500);
+/* odadan atma */
+var BAN={};try{const j=JSON.parse(localStorage.getItem('bi_ban')||'{}');if(j&&typeof j==='object'&&!Array.isArray(j))BAN=j}catch(e){}
+function banSave(){try{localStorage.setItem('bi_ban',JSON.stringify(BAN))}catch(e){}}
+function banned(t){const e=Object.prototype.hasOwnProperty.call(BAN,t)?BAN[t]:0;if(e>Date.now())return true;if(e){delete BAN[t];banSave()}return false}
+function banAdd(t){if(!t)return;const n=Date.now();for(const x in BAN)if(!(BAN[x]>n))delete BAN[x];BAN[t]=n+BAN_MS;banSave()}
+function kick(k,by){
+ if(!isHost||!Number.isInteger(k)||k<1||k>=MAXP)return;
+ const c=conns[k];if(!c&&!PON[k])return;
+ const who=N(k)+' '+PE[k],byTxt=by?' ('+N(by)+' · yönetici)':'';
+ banAdd(toks[k]);
+ if(c){try{c.send({t:'kick'})}catch(e){}}
+ conns[k]=null;toks[k]=null;ADM[k]=0;MUTE[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k];lastLeftS[k]=0;PON[k]=0;
+ if(c)setTimeout(()=>{try{c.close()}catch(e){}},700);
+ try{sugDropFrom(k)}catch(e){}
+ roster();hostStat();log('🚪 '+who+' odadan atıldı'+byTxt+'. 30 dakika giremez.');
+ if(!isConn())ui(false)}
+function gotKick(m){full=true;ADMOK&&admSet(false);ui(false);status('odadan çıkarıldın');$('retryBar').hidden=true;PV=null;pollDraw();
+ log(m.b?'🚪 Bu odadan atılmıştın; bir süre tekrar giremezsin.':'🚪 Kurucu veya yönetici seni odadan çıkardı. 30 dakika boyunca bu odaya tekrar giremezsin.');
+ setTimeout(()=>{if(conn){const o=conn;conn=null;try{o.close()}catch(e){}}for(let i=0;i<MAXP;i++)PON[i]=0;pChange()},300)}
+/* kişi menüsü (sessize al / at) */
+var UMK=0,UMC=0,UMN='';
+function openUm(k){if(!(isHost||ADMOK)||!(k>=1&&k<MAXP)||!PON[k])return;UMK=k;UMC=0;UMN=PN[k];umDraw();$('um').hidden=false}
+function closeUm(){$('um').hidden=true;UMC=0}
+function umDraw(){const k=UMK,mt=isHost?MUTE[k]:AMUTE[k];
+ $('umT').textContent=N(k)+' '+PE[k];
+ $('umMute').textContent=mt?'🔊 Sessizden çıkar':'🔇 Mesaj ve önerilerini sessize al';
+ const noKick=!isHost&&AADM[k];$('umKick').hidden=!!noKick;
+ $('umKick').textContent=UMC?'⚠️ Emin misin? Evet, odadan at':'🚪 Odadan at';
+ $('umKick').className=UMC?'dng':'alt';
+ $('umP').textContent=noKick?'Bu kişi yönetici, atılamaz.':'Atılan kişi 30 dakika boyunca bu odaya giremez.'}
+function umRefresh(){if($('um').hidden)return;if(!(isHost||ADMOK)||!PON[UMK]||PN[UMK]!==UMN)closeUm();else umDraw()}
+$('umMute').onclick=()=>{const k=UMK;closeUm();muteToggle(k)};
+$('umKick').onclick=()=>{if(!UMC){UMC=1;umDraw();return}
+ const k=UMK;closeUm();if(isHost)kick(k);else if(ADMOK)send({t:'adm',a:'kick',k})};
+$('umX').onclick=closeUm;$('um').onclick=e=>{if(e.target===$('um'))closeUm()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('um').hidden)closeUm()});
 </script>
 <script>
 /* ===== YASAL METİNLER · KVKK · ÇEREZ · KONUM RIZASI ===== */
@@ -1993,6 +2149,7 @@ cerez:{tab:'Çerezler',title:'Çerez Politikası',html:()=>`
 <ul>
 <li><b>bi_tok</b>: odaya katılan cihazın kimlik belirteci. Aynı kişinin yeniden bağlanabilmesini sağlar.</li>
 <li><b>bi_room</b>: oda sahibinin oda kodu. Davet linkinin aynı kalmasını sağlar.</li>
+<li><b>bi_ban</b>: oda sahibinin cihazında, odadan atılan kişilerin kimlik belirteci ve engel bitiş zamanı (en çok 30 dakika).</li>
 <li><b>bi_name, bi_name_skip</b>: girdiğin ad ve ad sorusunu geçtiğine dair işaret.</li>
 <li><b>bi_xmas</b>: yılbaşı temasını kapattıysan bu tercih.</li>
 <li><b>bi_color</b>: seçtiğin site rengi.</li>
