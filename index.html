@@ -147,6 +147,17 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
 .gbox{max-height:100%;overflow:auto}
 #bbc{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--bd);touch-action:none;cursor:grab}
 
+/* ===== yönetici kodu ===== */
+.adm-only{display:none}
+body.admin .adm-only{display:inline-flex}
+body.guest.admin #bLock{display:inline-flex}
+.ftx{flex:0 0 100%;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;font-size:11px}
+.ftx #admBox{display:inline-flex;gap:6px}
+.ftx input{width:92px;min-height:28px;padding:0 8px;font-size:16px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx);opacity:.55}
+.ftx input:focus{opacity:1}
+.ftx button{min-height:28px;padding:0 10px;font-size:12px}
+.ftx .ok{color:#2bb673;font-weight:700}
+.cr{flex:0 0 100%;text-align:center;font-size:11px;opacity:.7;margin-top:2px}
 /* ===== masa oyunları: okey, pişti ===== */
 .cgb{display:grid;gap:8px}
 .cgi{display:flex;flex-wrap:wrap;gap:6px}
@@ -442,6 +453,7 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
       <button class="alt guest-only" id="bMute">🔊 Ses açık</button>
       <button class="alt" id="bFs">⛶ Tam ekran</button>
       <button class="alt" id="bSync">⟳ Eşitle</button>
+      <button class="alt adm-only" id="bAP" title="Videoyu oynat veya durdur">⏯ Oynat / Durdur</button>
       <button class="alt host-only" id="bLock" title="Kilitliyken Yeni link düğmesi çalışmaz"></button>
     </div>
     <p class="mu note guest-only">Video kurucuyla birlikte oynar. Video sessiz başlar; videodaki “Dokun: sesi aç” düğmesine bas. Link yapıştırıp öneri de gönderebilirsin.</p>
@@ -454,7 +466,7 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
     <input type="file" id="file" accept="image/*" style="display:none">
   </section>
 </div>
-<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">Şikâyet bildir</a><span>© 2026 OP-N Digital · v19</span><nav class="lgl" aria-label="Yasal metinler"><button class="lk" data-lg="aydinlatma">KVKK Aydınlatma</button><button class="lk" data-lg="gizlilik">Gizlilik</button><button class="lk" data-lg="cerez">Çerezler</button><button class="lk" data-lg="kosullar">Kullanım Koşulları</button><button class="lk" data-lg="tercih">Tercihlerim</button></nav></footer>
+<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">Şikâyet bildir</a><span>© 2026 OP-N Digital · v19</span><nav class="lgl" aria-label="Yasal metinler"><button class="lk" data-lg="aydinlatma">KVKK Aydınlatma</button><button class="lk" data-lg="gizlilik">Gizlilik</button><button class="lk" data-lg="cerez">Çerezler</button><button class="lk" data-lg="kosullar">Kullanım Koşulları</button><button class="lk" data-lg="tercih">Tercihlerim</button></nav><div class="ftx guest-only"><span id="admS" role="status"></span><span id="admBox"><input id="admC" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="kod" aria-label="Yönetici kodu"><button class="alt" id="admB">Gir</button></span></div><div class="cr">opancial &amp; midlake emeği ile hazırlanmıştır.</div></footer>
 </div>
 
 <div id="nd" hidden role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="box"><h2 id="ndT">👋 Adın ve emojin</h2><p>Hesap açmana gerek yok. Yazdığın ad sohbette ve oyunlarda görünür; yalnızca odadaki diğer kişiye gösterilir ve cihazında saklanır. Boş bırakırsan “Kurucu” veya “İzleyici” olarak görünürsün.</p><input id="ndIn" maxlength="20" autocomplete="nickname" placeholder="Adın veya takma adın"><div id="ndEmo" role="group" aria-label="Emoji seç"></div><div class="acts"><button class="alt" id="ndSkip">Şimdi değil</button><button id="ndOk">Kaydet</button></div></div></div>
@@ -515,11 +527,11 @@ let devStr=dev();
 try{navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues(['model']).then(v=>{if(v.model){devStr=v.model+' · '+devStr;chips()}}).catch(()=>{})}catch(e){}
 function chips(){for(let k=0;k<MAXP;k++){const el=$('c'+k),here=k===ME||!!PON[k],me=k===ME;
  el.hidden=!here&&!isHost;el.textContent='';el.style.opacity=here?'':'.5';
- if(here){el.append(nm(k));if(me)el.append(' (sen)');if(isHost&&MUTE[k])el.append(' 🔇');if(isHost){const i=k===0?devStr:PD[k];if(i)el.append(' · '+i)}}
+ if(here){el.append(nm(k));if(me)el.append(' (sen)');if(isHost?MUTE[k]:ADMOK&&AMUTE[k])el.append(' 🔇');if(isHost){const i=k===0?devStr:PD[k];if(i)el.append(' · '+i)}}
  else el.append('Boş · bekleniyor');
- const mu=isHost&&!me&&here&&k>0,act=me?()=>{if(window.openNameDialog)window.openNameDialog()}:mu?()=>muteToggle(k):null;
+ const mu=(isHost||ADMOK)&&!me&&here&&k>0,act=me?()=>{if(window.openNameDialog)window.openNameDialog()}:mu?()=>muteToggle(k):null;
  el.classList.toggle('own',me);el.classList.toggle('mut',mu);el.tabIndex=act?0:-1;if(act)el.setAttribute('role','button');else el.removeAttribute('role');
- el.title=me?'Adını ve emojini değiştir':mu?(MUTE[k]?'Sessizden çıkar':'Mesaj ve önerilerini sessize al'):'';
+ el.title=me?'Adını ve emojini değiştir':mu?((isHost?MUTE[k]:AMUTE[k])?'Sessizden çıkar':'Mesaj ve önerilerini sessize al'):'';
  el.onclick=act;
  el.onkeydown=act?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}:null}}
 chips();
@@ -609,7 +621,7 @@ function send(o,to){
  if(conn&&conn.open){conn.send(o);return true}return false}
 const RELAY=new Set(['chat','imgc','edit','rx','bb','fb','car','sea']);
 const MT=new Set(['chat','imgc','edit','rx','sug']);
-function muteToggle(k){MUTE[k]=MUTE[k]?0:1;send({t:'mute',on:MUTE[k]},k);log(N(k)+(MUTE[k]?' sessize alındı: mesajları ve önerileri gösterilmiyor':' sessizden çıkarıldı'));chips()}
+function muteToggle(k){if(!isHost){if(ADMOK)send({t:'adm',a:'mute',k});return}MUTE[k]=MUTE[k]?0:1;send({t:'mute',on:MUTE[k]},k);log(N(k)+(MUTE[k]?' sessize alındı: mesajları ve önerileri gösterilmiyor':' sessizden çıkarıldı'));chips()}
 function pChange(){try{chips()}catch(e){}try{gRefresh()}catch(e){}try{gdotUp()}catch(e){}try{if(gsel==='menu')glabels()}catch(e){}}
 function roster(){PON[0]=1;for(let k=1;k<MAXP;k++)PON[k]=conns[k]&&conns[k].open?1:0;PN[0]=myName||dName(0);PE[0]=myEmo||DEMO[0];
  send({t:'roster',n:PN,e:PE,on:PON});pChange()}
@@ -628,7 +640,7 @@ function wire(c,k){
    recv(d)}
   else if(conn===c){if(d&&typeof d==='object'){const f=d.f;d.f=(Number.isInteger(f)&&f>=0&&f<MAXP&&f!==ME)?f:0}recv(d)}});
  c.on('close',()=>{
-  if(host){if(conns[k]!==c)return;conns[k]=null;lastLeftS[k]=Date.now();PD[k]='';roster();hostStat();log(N(k)+' ayrıldı. Geri gelince otomatik bağlanacak.');if(!isConn())ui(false);return}
+  if(host){if(conns[k]!==c)return;conns[k]=null;ADM[k]=0;lastLeftS[k]=Date.now();PD[k]='';roster();hostStat();log(N(k)+' ayrıldı. Geri gelince otomatik bağlanacak.');if(!isConn())ui(false);return}
   if(conn!==c)return;conn=null;ui(false);chips();
   if(full)return;
   status(N(0)+' bekleniyor, yeniden bağlanılıyor...');log('Bağlantı koptu. Otomatik olarak yeniden bağlanılıyor...');if(guestRedial)guestRedial()});
@@ -711,7 +723,7 @@ function startHost(id,tries){
   if(!k){
    for(let j=1;j<MAXP;j++)if(!toks[j]){k=j;break}
    if(!k)for(let j=1;j<MAXP;j++)if(!conns[j]&&Date.now()-lastLeftS[j]>=120000){k=j;break}  /* ayrılan kişinin yeri 2 dk ayrılır */
-   if(k){toks[k]=tok;MUTE[k]=0;PN[k]=dName(k);PE[k]=DEMO[k];PD[k]=''}}
+   if(k){toks[k]=tok;MUTE[k]=0;ADM[k]=0;PN[k]=dName(k);PE[k]=DEMO[k];PD[k]=''}}
   if(!k){c.on('open',()=>{c.send({t:'full'});setTimeout(()=>{try{c.close()}catch(e){}},600)});return}  /* oda dolu */
   if(conns[k]){const o=conns[k];conns[k]=null;try{o.close()}catch(e){}}
   conns[k]=c;wire(c,k)};
@@ -758,7 +770,7 @@ $('bCopy').onclick=async()=>{
  try{await navigator.clipboard.writeText(link)}catch(e){const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
  $('bCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('bCopy').textContent='🔗 Davet linkini kopyala',2000)};
 $('bNew').onclick=()=>{if(vlock||!confirm('Eski davet linki iptal olur ve bağlı olan kişiler çıkarılır. Devam?'))return;
- for(let k=1;k<MAXP;k++){toks[k]=null;MUTE[k]=0;lastLeftS[k]=0;const o=conns[k];conns[k]=null;if(o){try{o.close()}catch(e){}}PON[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k]}const n=rid();try{localStorage.setItem('bi_room',n)}catch(e){}
+ for(let k=1;k<MAXP;k++){toks[k]=null;MUTE[k]=0;ADM[k]=0;lastLeftS[k]=0;const o=conns[k];conns[k]=null;if(o){try{o.close()}catch(e){}}PON[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k]}const n=rid();try{localStorage.setItem('bi_room',n)}catch(e){}
  if(conn){try{conn.close()}catch(e){}conn=null}remoteDev=null;ui(false);chips();$('bCopy').disabled=true;
  try{peer.destroy()}catch(e){}startHost(n);log('Yeni davet linki hazır, eskisi artık çalışmaz.')};
 
@@ -960,10 +972,11 @@ function onErr(gen,c){
 const lockIc=o=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" fill-opacity=".18"/>'+(o?'<path d="M8 11V8a4 4 0 0 1 7.6-1.7"/>':'<path d="M8 11V8a4 4 0 0 1 8 0v3"/>')+'</svg>';
 var vlock=false;
 function setLock(on){vlock=!!on;$('bNew').disabled=vlock;const b=$('bLock');b.innerHTML=lockIc(!vlock)+'<span>'+(vlock?'Kilitli':'Kilitle')+'</span>';b.classList.toggle('alt',!vlock);}
-$('bLock').onclick=()=>{setLock(!vlock);log(vlock?'Kilitlendi: yeni kimse odaya giremez (ayrılanlar geri dönebilir). Yeni link de yapılamaz.':'Kilit açıldı: yeni kişiler girebilir')};
+$('bLock').onclick=()=>{if(!isHost){if(ADMOK)send({t:'adm',a:'lock'});return}setLock(!vlock);log(vlock?'Kilitlendi: yeni kimse odaya giremez (ayrılanlar geri dönebilir). Yeni link de yapılamaz.':'Kilit açıldı: yeni kişiler girebilir')};
 setLock(false);
 $('bLoad').onclick=()=>{const id=vidSrc($('url').value);if(!id)return alert('Geçerli bir video linki değil (YouTube, Google Drive paylaşım linki veya .mp4/.webm)');
  if(isHost){load(id,0,true);send({t:'load',id,time:0,p:true});log('Video açıldı')}
+ else if(ADMOK){if(send({t:'adm',a:'load',id})){$('url').value='';log('Video açılıyor…')}else log('Bağlı değilsin')}
  else{if(send({t:'sug',id})){log('Öneri gönderildi, '+N(0)+' kabul ederse oynayacak');$('url').value=''}else log('Bağlı değilsin')}};
 $('bFs').onclick=()=>{const v=$('vid'),f=yp&&yp.getIframe?yp.getIframe():null;
  const fn=v.requestFullscreen||v.webkitRequestFullscreen;
@@ -1003,7 +1016,7 @@ function recv(m){
  if(!m||typeof m!=='object')return;seen=Date.now();const t=m.t;if(t==='p')return;
  if(isHost&&MT.has(t)&&MUTE[m.f])return;
  if(t==='name'){if(isHost&&m.f>=1){PN[m.f]=cleanName(m.n)||dName(m.f);PE[m.f]=okEmo(m.e,DEMO[m.f]);roster()}return}
- if(t==='slot'){lockTries=0;if(!isHost&&Number.isInteger(m.s)&&m.s>=1&&m.s<MAXP){ME=m.s;PN[ME]=myName||dName(ME);PE[ME]=myEmo||DEMO[ME];PON[ME]=1;chips()}return}
+ if(t==='slot'){lockTries=0;if(ADMOK)admSet(false);if(!isHost&&Number.isInteger(m.s)&&m.s>=1&&m.s<MAXP){ME=m.s;PN[ME]=myName||dName(ME);PE[ME]=myEmo||DEMO[ME];PON[ME]=1;chips()}return}
  if(t==='roster'){if(isHost)return;for(let k=0;k<MAXP;k++){PN[k]=cleanName(m.n&&m.n[k])||dName(k);PE[k]=okEmo(m.e&&m.e[k],DEMO[k]);PON[k]=m.on&&m.on[k]?1:0}PON[ME]=1;pChange();return}
  if(t==='hi'){if(isHost&&m.f>=1){PD[m.f]=String(m.dev||'').slice(0,60);chips()}return}
  if(t==='chat'){if(MOD(String(m.x||'').slice(0,1000))){log('🚫 Uygunsuz bir mesaj gizlendi');return}hug(String(m.x||'').slice(0,1000));msg(m.f,false,txt(String(m.x||'').slice(0,1000)),{id:String(m.i||'').slice(0,20)||undefined,ts:okTs(m.ts),r:okR(m.r),tx:1});return}
@@ -1019,6 +1032,7 @@ function recv(m){
   applyEdit(d,x);return}
  if(t==='bb'){bbop(m);return}
  if(t==='cg'){cgRecv(m);return}
+ if(t==='adm'){admRecv(m);return}
  if(t==='fb'){arcOp(FB,m);return}
  if(t==='car'){arcOp(CAR,m);return}
  if(t==='sea'){arcOp(SEA,m);return}
@@ -1088,7 +1102,7 @@ setInterval(()=>{if(!document.hidden)ambTick()},6000);
 
 /* mini oyun menüsü */
 let gcol='#222',gbg='#fff';
-let gsel=null;var CGW={ok:[],ps:[]};
+let gsel=null;var CGW={ok:[],ps:[]},ADM=[0,0,0,0],ADMOK=false,AMUTE=[0,0,0,0];
 function gShow(n){gsel=n;$('gmenu').hidden=n!=='menu';$('ghb').hidden=n!=='hb';$('gbb').hidden=n!=='bb';$('gfb').hidden=n!=='fb';$('gcar').hidden=n!=='car';$('gsea').hidden=n!=='sea';$('gsp').hidden=n!=='sp';$('gok').hidden=n!=='ok';$('gps').hidden=n!=='ps';$('gback').hidden=n==='menu';
 
  $('gtit').textContent=n==='fb'?'Uçan Kuş':n==='car'?'Tokyo Drift':n==='sea'?'midlake':n==='hb'?'Kafa Topu':n==='bb'?'Basketbol':n==='sp'?'Sivilce Temizliği':n==='ok'?'🀄 Okey':n==='ps'?'🃏 Pişti':'🎮 Mini oyunlar';if(n==='menu')glabels()}
@@ -1821,6 +1835,47 @@ function gNotify(d){if($('gm').hidden)return;gnHide();
  let y0=null;e.addEventListener('pointerdown',ev=>{if(ev.target.closest('.gnx'))return;y0=ev.clientY});
  e.addEventListener('pointermove',ev=>{if(y0!==null&&ev.clientY-y0<-30){y0=null;gnHide()}});
  e.addEventListener('pointerup',()=>{y0=null})}
+
+/* ===== YÖNETİCİ KODU: kodu giren izleyiciye kurucu yetkileri (kontrolü yalnızca kurucu yapar) ===== */
+const ADM_SALT='birlikte-izle-adm-v1',ADM_H='e0ccf7a733b42f614894c81dc403e798ef468be7953b751565937dc772ba83dd';
+let admFail=[];
+async function admHash(code){const c=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,32),en=new TextEncoder();
+ const k=await crypto.subtle.importKey('raw',en.encode(c),'PBKDF2',false,['deriveBits']);
+ const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:en.encode(ADM_SALT),iterations:150000},k,256);
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function admPush(){for(let k=1;k<MAXP;k++)if(ADM[k]&&conns[k]&&conns[k].open)send({t:'adm',a:'st',m:MUTE.slice(),l:vlock?1:0},k)}
+async function admTry(k,code){
+ const now=Date.now();admFail=admFail.filter(t=>now-t<60000);
+ if(admFail.length>=8){send({t:'adm',a:'no',r:'Çok fazla deneme. Bir dakika sonra tekrar dene.'},k);return}
+ let ok=false;
+ try{ok=(await admHash(code))===ADM_H}catch(e){}
+ const c=conns[k];if(!c||!c.open)return;
+ if(ok){ADM[k]=1;log('🛡️ '+N(k)+' yönetici kodunu girdi: yönetici oldu');send({t:'adm',a:'ok'},k);admPush()}
+ else{admFail.push(Date.now());send({t:'adm',a:'no',r:'Kod yanlış.'},k)}}
+function admRecv(m){
+ if(isHost){const k=m.f;if(!Number.isInteger(k)||k<1||k>=MAXP||typeof m.a!=='string')return;
+  if(m.a==='code'){if(typeof m.c==='string')admTry(k,m.c.slice(0,40));return}
+  if(!ADM[k])return;
+  if(m.a==='load'){if(okSrc(m.id)){load(m.id,0,true);send({t:'load',id:m.id,time:0,p:true});log('Video açıldı ('+N(k)+' · yönetici)')}}
+  else if(m.a==='pp'){if(playing)cmd('pauseVideo');else cmd('playVideo')}
+  else if(m.a==='lock'){setLock(!vlock);log(vlock?'Kilitlendi ('+N(k)+' · yönetici)':'Kilit açıldı ('+N(k)+' · yönetici)');admPush()}
+  else if(m.a==='mute'){const t=m.k;if(Number.isInteger(t)&&t>=1&&t<MAXP&&t!==k&&PON[t]){muteToggle(t);admPush()}}
+  return}
+ if(m.f!==0)return;
+ if(m.a==='ok')admSet(true);
+ else if(ADMOK&&m.a==='st'){for(let k=0;k<MAXP;k++)AMUTE[k]=m.m&&m.m[k]?1:0;setLock(!!m.l);chips()}
+ else if(m.a==='no')admMsg(String(m.r||'Olmadı').slice(0,80))}
+let admT=0;
+function admMsg(t,keep){const e=$('admS');e.textContent=t;e.className=keep?'ok':'';clearTimeout(admT);if(!keep)admT=setTimeout(()=>{e.textContent=''},4500)}
+function admSet(on){ADMOK=!!on;document.body.classList.toggle('admin',ADMOK);$('admBox').hidden=ADMOK;
+ if(ADMOK){admMsg('🛡️ Yönetici modu açık',1);log('🛡️ Yönetici modu açıldı: video açma, oynat/durdur, kilitleme ve sessize alma sende.')}
+ else{AMUTE=[0,0,0,0];$('admS').textContent='';$('admC').value='';chips()}}
+function admGo(){const c=$('admC').value.trim();if(!c)return;
+ if(!isConn()){admMsg('Önce odaya bağlan.');return}
+ send({t:'adm',a:'code',c});$('admC').value='';admMsg('Kontrol ediliyor…')}
+$('admB').onclick=admGo;$('admC').onkeydown=e=>{if(e.key==='Enter')admGo()};
+$('bAP').onclick=()=>{if(ADMOK)send({t:'adm',a:'pp'})};
+if(isHost)setInterval(()=>{for(let k=1;k<MAXP;k++)if(ADM[k]&&!PON[k])ADM[k]=0;if(ADM.some(Boolean))admPush()},3000);
 </script>
 <script>
 /* ===== YASAL METİNLER · KVKK · ÇEREZ · KONUM RIZASI ===== */
