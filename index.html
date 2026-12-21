@@ -585,7 +585,7 @@ try{if(!/bi_tok=/.test(window.name))window.name+=' bi_tok='+myTok}catch(e){}
 let fullTries=0,lockTries=0,lastLockLog=0;
 function showRetry(){if(!isHost)$('retryBar').hidden=false}
 $('bRetry').onclick=()=>location.reload();
-let lastVs='',hp=false,useNC=false,vready=false,vt=0,dur=0,seen=Date.now(),peer,conn=null,link='',curId=null,cur=0,playing=false,ytReady=false,mute=0,muted=false,full=false,pend=0,remoteDev=null;
+let lastVs='',hp=false,useNC=false,vready=false,vt=0,dur=0,seen=Date.now(),peer,conn=null,link='',curId=null,cur=0,playing=false,ytReady=false,mute=0,muted=false,full=false,pend=0;
 const okId=s=>typeof s==='string'&&/^[\w-]{11}$/.test(s);
 const okDrive=s=>typeof s==='string'&&/^https:\/\/drive\.usercontent\.google\.com\/download\?id=[\w-]{10,80}&export=download&confirm=t$/.test(s);
 const okSrc=s=>okId(s)||okDrive(s)||(typeof s==='string'&&s.length<600&&/^https:\/\/[^\s"'<>]+\.(mp4|webm|ogv|m4v|mov)(\?[^\s"'<>]*)?$/i.test(s));
@@ -709,8 +709,8 @@ function wire(c,k){
  const ok=()=>{
   if(host){if(conns[k]!==c)return;send({t:'slot',s:k},k);roster();hostStat();log(N(k)+' bağlandı 🎉');
    if(curId)send({t:'load',id:curId,time:cur,p:playing},k);try{pollSync(k)}catch(e){}}
-  else{if(conn!==c||full)return;seen=Date.now();$('retryBar').hidden=true;status('bağlı',true);send({t:'name',n:myName,e:myEmo});send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v20 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'});log('Bağlandınız! 🎉');chips()}
-  ui(true)};
+  else{if(conn!==c||full)return;seen=Date.now();send({t:'name',n:myName,e:myEmo});send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v20 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'});}
+  if(host)ui(true)};
  c.on('open',ok);
  c.on('data',d=>{
   if(host){if(conns[k]!==c)return;
@@ -818,7 +818,7 @@ function startHost(id,tries){
 function startGuest(){
  let tries=0,max=20;status('bağlanıyor...');
  peer=hasPeer?new Peer(undefined,{config:ICE}):NOPEER;
- const dial=()=>{if(conn||full||peer.destroyed)return;
+ const dial=()=>{if(conn||full||kicked||peer.destroyed)return;
   const direct=hasPeer&&peer.open;
   if(direct){conn=peer.connect(room,{reliable:true,metadata:{tok:myTok}});wire(conn)}
   setTimeout(()=>{if(full||(conn&&(conn.open||conn.mq)))return;
@@ -850,7 +850,7 @@ $('bCopy').onclick=async()=>{
  $('bCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('bCopy').textContent='🔗 Davet linkini kopyala',2000)};
 $('bNew').onclick=()=>{if(vlock||!confirm('Eski davet linki iptal olur ve bağlı olan kişiler çıkarılır. Devam?'))return;
  for(let k=1;k<MAXP;k++){toks[k]=null;MUTE[k]=0;ADM[k]=0;lastLeftS[k]=0;const o=conns[k];conns[k]=null;if(o){try{o.close()}catch(e){}}PON[k]=0;BDG[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k]}try{BAN={};banSave();sugClear()}catch(e){}const n=rid();try{localStorage.setItem('bi_room',n)}catch(e){}
- if(conn){try{conn.close()}catch(e){}conn=null}remoteDev=null;ui(false);chips();$('bCopy').disabled=true;
+ if(conn){try{conn.close()}catch(e){}conn=null}ui(false);chips();$('bCopy').disabled=true;
  try{peer.destroy()}catch(e){}startHost(n);log('Yeni davet linki hazır, eskisi artık çalışmaz.')};
 
 /* içerik filtresi: dini, siyasi, ırkçı kötü yorumlar */
@@ -1051,8 +1051,13 @@ function onErr(gen,c){
 const lockIc=o=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" fill-opacity=".18"/>'+(o?'<path d="M8 11V8a4 4 0 0 1 7.6-1.7"/>':'<path d="M8 11V8a4 4 0 0 1 8 0v3"/>')+'</svg>';
 var vlock=false;
 function setLock(on){vlock=!!on;$('bNew').disabled=vlock;const b=$('bLock');b.innerHTML=lockIc(!vlock)+'<span>'+(vlock?'Kilitli':'Kilitle')+'</span>';b.classList.toggle('alt',!vlock);}
-$('bLock').onclick=()=>{if(!isHost){if(ADMOK)send({t:'adm',a:'lock'});return}setLock(!vlock);log(vlock?'Kilitlendi: yeni kimse odaya giremez (ayrılanlar geri dönebilir). Yeni link de yapılamaz.':'Kilit açıldı: yeni kişiler girebilir')};
-setLock(false);
+$('bLock').onclick=()=>{if(!isHost){if(ADMOK)send({t:'adm',a:'lock'});return}setLock(!vlock);lockSave();admPush();log(vlock?'Kilitlendi: yeni kimse odaya giremez (ayrılanlar geri dönebilir). Yeni link de yapılamaz.':'Kilit açıldı: yeni kişiler girebilir')};
+/* kurucu sayfayı yenilese de kilit ve odadakilerin yerleri korunur */
+function lockSave(){if(!isHost)return;try{if(vlock)localStorage.setItem('bi_lock',JSON.stringify({r:hostId,t:toks}));else localStorage.removeItem('bi_lock')}catch(e){}}
+let lockOld=null;try{if(isHost)lockOld=JSON.parse(localStorage.getItem('bi_lock'))}catch(e){}
+const relock=!!(lockOld&&hostId&&lockOld.r===hostId&&Array.isArray(lockOld.t));
+if(relock)for(let k=1;k<MAXP;k++)toks[k]=typeof lockOld.t[k]==='string'?lockOld.t[k]:null;
+setLock(relock);
 $('bLoad').onclick=()=>{const id=vidSrc($('url').value);if(!id)return alert('Geçerli bir video linki değil (YouTube, Google Drive paylaşım linki veya .mp4/.webm)');
  if(isHost){sugClear();load(id,0,true);send({t:'load',id,time:0,p:true});log('Video açıldı')}
  else if(ADMOK){if(send({t:'adm',a:'load',id})){$('url').value='';log('Video açılıyor…')}else log('Bağlı değilsin')}
@@ -1095,10 +1100,10 @@ function suggest(id,from){if(!okSrc(id)||pend>=5)return;pend++;
 /* gelen mesajlar: rol bazlı yetki */
 let asm={};
 function recv(m){
- if(!m||typeof m!=='object')return;seen=Date.now();const t=m.t;if(t==='p')return;
+ if(kicked||!m||typeof m!=='object')return;seen=Date.now();const t=m.t;if(t==='p')return;
  if(isHost&&MT.has(t)&&MUTE[m.f])return;
  if(t==='name'){if(isHost&&m.f>=1){PN[m.f]=cleanName(m.n)||dName(m.f);PEB[m.f]=okEmo(m.e,DEMO[m.f]);roster()}return}
- if(t==='slot'){lockTries=0;if(ADMOK)admSet(false);if(!isHost&&Number.isInteger(m.s)&&m.s>=1&&m.s<MAXP){ME=m.s;PN[ME]=myName||dName(ME);PE[ME]=myEmo||DEMO[ME];PON[ME]=1;chips()}return}
+ if(t==='slot'){lockTries=0;fullTries=0;if(ADMOK)admSet(false);if(!isHost&&Number.isInteger(m.s)&&m.s>=1&&m.s<MAXP){ME=m.s;PN[ME]=myName||dName(ME);PE[ME]=myEmo||DEMO[ME];PON[ME]=1;chips();$('retryBar').hidden=true;status('bağlı',true);ui(true);log('Bağlandınız! 🎉')}return}
  if(t==='roster'){if(isHost)return;for(let k=0;k<MAXP;k++){PN[k]=cleanName(m.n&&m.n[k])||dName(k);PEB[k]=okEmo(m.e&&m.e[k],DEMO[k]);BDG[k]=m.b&&m.b[k]?1:0;PON[k]=m.on&&m.on[k]?1:0}PON[ME]=1;pChange();return}
  if(t==='hi'){if(isHost&&m.f>=1){PD[m.f]=String(m.dev||'').slice(0,60);chips()}return}
  if(t==='chat'){if(MOD(String(m.x||'').slice(0,1000))){log('🚫 Uygunsuz bir mesaj gizlendi');return}hug(String(m.x||'').slice(0,1000));msg(m.f,false,txt(String(m.x||'').slice(0,1000)),{id:String(m.i||'').slice(0,20)||undefined,ts:okTs(m.ts),r:okR(m.r),tx:1});return}
@@ -1127,7 +1132,7 @@ function recv(m){
   if(t==='play')hp=true;else if(t==='pause')hp=false;else if(t==='tick'||t==='load')hp=!!m.p;
   if(t==='pl'){if(m.f===0)pollRecv(m);return}
   if(t==='kick'){if(m.f===0)gotKick(m);return}
-  if(t==='locked'){full=true;ui(false);status('oda kilitli, kurucu açınca girilecek');if(lockTries++===0)log('Oda kilitli: kurucu kilidi açınca otomatik girilecek.');if(lockTries<100)setTimeout(()=>{full=false;if(guestRedial)guestRedial()},8000)}
+  if(t==='locked'){full=true;ui(false);status('oda kilitli, kurucu açınca girilecek');if(lockTries++===0)log('Oda kilitli: kurucu kilidi açınca otomatik girilecek.');setTimeout(()=>{full=false;if(guestRedial)guestRedial()},8000)}
   else if(t==='full'){full=true;ui(false);status('oda dolu görünüyor, tekrar deneniyor...');
    if(fullTries++<12){if(fullTries===1)log('Oda şu an dolu görünüyor. Eski bağlantın temizlenince otomatik girilecek.');
     setTimeout(()=>{full=false;if(guestRedial)guestRedial()},10000)}
@@ -2072,7 +2077,7 @@ const DRG={
    else v.res=st.res}
   return v}};
 CGH.dr=DRG;
-let drEnd=0,drAuto=0,drPh='',drKey='',drFree=0;
+let drEnd=0,drAuto=0,drPh='',drKey='';
 CGU.dr=function(v){
  const inf=$('drinfo'),lob=$('drlob'),sh=$('drsh'),ed=$('dred'),only=(a,b,c,d)=>{inf.hidden=!a;lob.hidden=!b;sh.hidden=!c;ed.hidden=!d};
  if(!v){lob.innerHTML='<p class="mu" style="text-align:center">Masa hazırlanıyor…</p>';only(0,1,0,0);return}
@@ -2112,8 +2117,8 @@ setInterval(()=>{if($('gm').hidden||gsel!=='dr')return;const v=CGV.dr;if(!v||v.p
  const left=drEnd-Date.now(),t=$('drtm');if(t)t.textContent='⏱ '+Math.max(0,Math.ceil(left/1000))+' sn';
  if(left<=0&&v.me>=0&&v.seats[v.me]&&!v.seats[v.me].rd&&!drAuto){drAuto=1;cgAct('dr',{a:'ready',r:1,o:DR})}},500);
 function drStart(){gShow('dr');CGV.dr=null;drKey='';drPh='';
- if(!isHost&&!isConn()){drFree=1;$('drinfo').hidden=true;$('drsh').hidden=true;$('dred').hidden=false;$('dred').classList.remove('lk');$('drlob').hidden=false;$('drlob').innerHTML='<p class="mu" style="text-align:center">Kurucuya bağlı değilsin; defile için bağlanman gerekir. Şimdilik Rapunzel’ini serbestçe giydirebilirsin.</p>';drUI();return}
- drFree=0;cgDraw('dr');cgAct('dr',{a:'join'});drUI()}
+ if(!isHost&&!isConn()){$('drinfo').hidden=true;$('drsh').hidden=true;$('dred').hidden=false;$('dred').classList.remove('lk');$('drlob').hidden=false;$('drlob').innerHTML='<p class="mu" style="text-align:center">Kurucuya bağlı değilsin; defile için bağlanman gerekir. Şimdilik Rapunzel’ini serbestçe giydirebilirsin.</p>';drUI();return}
+ cgDraw('dr');cgAct('dr',{a:'join'});drUI()}
 
 
 /* ===== oyun içindeyken gelen mesajlar: üstten bildirim, dokununca yanıtlanır ===== */
@@ -2159,7 +2164,7 @@ function admRecv(m){
   if(!ADM[k])return;
   if(m.a==='load'){if(okSrc(m.id)){sugClear();load(m.id,0,true);send({t:'load',id:m.id,time:0,p:true});log('Video açıldı ('+N(k)+' · yönetici)')}}
   else if(m.a==='pp'){if(playing)cmd('pauseVideo');else cmd('playVideo')}
-  else if(m.a==='lock'){setLock(!vlock);log(vlock?'Kilitlendi ('+N(k)+' · yönetici)':'Kilit açıldı ('+N(k)+' · yönetici)');admPush()}
+  else if(m.a==='lock'){setLock(!vlock);lockSave();log(vlock?'Kilitlendi ('+N(k)+' · yönetici)':'Kilit açıldı ('+N(k)+' · yönetici)');admPush()}
   else if(m.a==='mute'){const t=m.k;if(Number.isInteger(t)&&t>=1&&t<MAXP&&t!==k&&PON[t]){muteToggle(t);admPush()}}
   else if(m.a==='kick'){const t=m.k;if(Number.isInteger(t)&&t>=1&&t<MAXP&&t!==k&&PON[t]){if(ADM[t])send({t:'adm',a:'no',r:'Başka bir yöneticiyi atamazsın.'},k);else{kick(t,k);admPush()}}}
   return}
@@ -2281,12 +2286,25 @@ function kick(k,by){
  const who=N(k)+' '+PE[k],byTxt=by?' ('+N(by)+' · yönetici)':'';
  banAdd(toks[k]);
  if(c){try{c.send({t:'kick'})}catch(e){}}
- conns[k]=null;toks[k]=null;ADM[k]=0;MUTE[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k];lastLeftS[k]=0;PON[k]=0;
+ conns[k]=null;toks[k]=null;ADM[k]=0;MUTE[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k];lastLeftS[k]=0;PON[k]=0;lockSave();
  if(c)setTimeout(()=>{try{c.close()}catch(e){}},700);
  try{sugDropFrom(k)}catch(e){}
  roster();hostStat();log('🚪 '+who+' odadan atıldı'+byTxt+'. 30 dakika giremez.');
  if(!isConn())ui(false)}
-function gotKick(m){full=true;ADMOK&&admSet(false);ui(false);status('odadan çıkarıldın');$('retryBar').hidden=true;PV=null;pollDraw();
+var kicked=false;
+function kickClose(){
+ vgen++;clearTimeout(vt);if(yp){try{yp.destroy()}catch(e){}yp=null}
+ const b=$('ytbox');if(b)b.remove();curId=null;cur=0;hp=false;playing=false;ytReady=false;hideTap();vmsg('');
+ document.body.classList.remove('hasvid');
+ try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+ try{gclose()}catch(e){}
+ $('log').textContent='';
+ if($('kicked'))return;
+ const d=document.createElement('div');d.id='kicked';d.setAttribute('role','alertdialog');
+ d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px';
+ d.textContent='🚪 Bu odadan çıkarıldın. 30 dakika boyunca tekrar giremezsin.';
+ document.body.appendChild(d)}
+function gotKick(m){kicked=true;full=true;kickClose();ADMOK&&admSet(false);ui(false);status('odadan çıkarıldın');$('retryBar').hidden=true;PV=null;pollDraw();
  log(m.b?'🚪 Bu odadan atılmıştın; bir süre tekrar giremezsin.':'🚪 Kurucu veya yönetici seni odadan çıkardı. 30 dakika boyunca bu odaya tekrar giremezsin.');
  setTimeout(()=>{if(conn){const o=conn;conn=null;try{o.close()}catch(e){}}for(let i=0;i<MAXP;i++)PON[i]=0;pChange()},300)}
 /* kişi menüsü (sessize al / at) */
@@ -2412,7 +2430,8 @@ cerez:{tab:'Çerezler',title:'Çerez Politikası',html:()=>`
 <ul>
 <li><b>bi_tok</b>: odaya katılan cihazın kimlik belirteci. Aynı kişinin yeniden bağlanabilmesini sağlar.</li>
 <li><b>bi_room</b>: oda sahibinin oda kodu. Davet linkinin aynı kalmasını sağlar.</li>
-<li><b>bi_ban</b>: oda sahibinin cihazında, odadan atılan kişilerin kimlik belirteci ve engel bitiş zamanı (en çok 30 dakika).</li>
+<li><b>bi_lock</b>: oda kilitliyken oda sahibinin cihazında oda kodu ve odaya alınmış cihazların kimlik belirteçleri. Kilit açılınca silinir.</li>
+ <li><b>bi_ban</b>: oda sahibinin cihazında, odadan atılan kişilerin kimlik belirteci ve engel bitiş zamanı (en çok 30 dakika).</li>
 <li><b>bi_name, bi_name_skip</b>: girdiğin ad ve ad sorusunu geçtiğine dair işaret.</li>
 <li><b>bi_xmas</b>: yılbaşı temasını kapattıysan bu tercih.</li>
 <li><b>bi_color</b>: seçtiğin site rengi.</li>
